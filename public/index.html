@@ -257,11 +257,13 @@ $('#verify').onclick=async()=>{
 $('#goChat').onclick=()=>{closeLogin();toggleChat(true)};
 
 const msgs=$('#msgs');let lastCount=-1;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtMsg=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^[-*]\s+/gm,'• ').replace(/\n/g,'<br>');
 function paint(list){
   if(list.length===lastCount)return;lastCount=list.length;
   msgs.textContent='';
   const all=[{from:'team',text:'Hi! I’m the BoxBhar team. Ask us anything about sharing truck space, verification or payments.'},...list];
-  for(const m of all){const d=document.createElement('div');d.className='m '+(m.from==='visitor'?'u':'t');d.textContent=m.text;msgs.appendChild(d)}
+  for(const m of all){const d=document.createElement('div');d.className='m '+(m.from==='visitor'?'u':'t');d.innerHTML=fmtMsg(m.text);msgs.appendChild(d)}
   msgs.scrollTop=msgs.scrollHeight}
 async function load(){try{paint((await api('chat/messages')).msgs)}catch(e){if(e.status===401)logout()}}
 function logout(){token=null;user=null;store.del('bb_token');store.del('bb_phone');$('#loginBtn').textContent='Log in';toggleChat(false)}

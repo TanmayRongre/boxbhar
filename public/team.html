@@ -98,7 +98,7 @@ let render=function(){
     <div class="card thread">${cur?`
       <div class="row" style="margin:0 0 8px;justify-content:space-between;align-items:center"><div><h3>${esc(cur.name)}</h3><span style="color:var(--muted);font-size:14px">${esc(cur.phone)} · ${esc(cur.topic)}</span></div>
         <div class="row" style="margin:0"><button class="btn l" data-st="open">Reopen</button><button class="btn l" data-st="closed">Close</button></div></div>
-      <div class="msgs" id="ms">${cur.msgs.map(m=>`<div class="m ${m.from}">${esc(m.text)}<small>${m.from==='team'?'Team':'Visitor'} · ${ago(m.ts)}</small></div>`).join('')}</div>
+      <div class="msgs" id="ms">${cur.msgs.map(m=>`<div class="m ${m.from}">${esc(m.text).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^[-*]\s+/gm,'• ').replace(/\n/g,'<br>')}<small>${m.from==='team'?'Team':'Visitor'} · ${ago(m.ts)}</small></div>`).join('')}</div>
       <div class="row">${QUICK.map((q,i)=>`<button class="chip" data-q="${i}">${esc(q.slice(0,28))}…</button>`).join('')}</div>
       <form class="row" id="rf"><input type="text" id="ri" aria-label="Reply" placeholder="Write a reply" autocomplete="off"><button class="btn" type="submit">Send reply</button></form>`:'<div class="empty">Select a conversation to read and reply.</div>'}</div>
   </div>`;
