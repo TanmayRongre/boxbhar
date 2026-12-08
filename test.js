@@ -1,6 +1,6 @@
 // End-to-end check: node test.js  (starts the server on a temp DB, no SMS is sent)
 process.env.DB_FILE = require('path').join(require('os').tmpdir(), 'bb-test-' + Date.now() + '.db');
-process.env.NODE_ENV = 'development'; process.env.SMS_PROVIDER = 'console';
+process.env.NODE_ENV = 'development'; process.env.SMS_PROVIDER = 'console'; process.env.GROQ_API_KEY = '';
 process.env.TEAM_PASSWORD = 'pw-test';
 const assert = require('assert');
 const app = require('./server');
