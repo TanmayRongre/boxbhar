@@ -221,7 +221,8 @@ app.post('/api/team/chats/:id/read', teamAuth, (req, res) => {
 // ---------- MVP marketplace (spec v1.0) ----------
 require('./src/mvp')(app, { db, auth, env, PROD });
 
-// ---------- Static pages ----------
+// ---------- Health & Static pages ----------
+app.get('/health', (_, res) => res.json({ ok: true }));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.get('/team', (_, res) => res.sendFile(path.join(__dirname, 'public', 'team.html')));
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
