@@ -123,7 +123,7 @@ async function groqReply(convId) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.GROQ_API_KEY },
-    body: JSON.stringify({ model: env.GROQ_MODEL || 'llama-3.3-70b-versatile', messages, temperature: 0.3, max_tokens: 300 }),
+    body: JSON.stringify({ model: env.GROQ_MODEL || 'openai/gpt-oss-120b', messages, temperature: 0.3, max_tokens: 300 }),
     signal: AbortSignal.timeout(12000)
   });
   if (!r.ok) return null;
