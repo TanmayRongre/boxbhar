@@ -1976,6 +1976,120 @@ body:not(.app) #chat[hidden] {
   overflow: auto
 }
 
+/* ---------- control-tower /app & /driver ---------- */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.35fr .95fr;
+  gap: 20px;
+  align-items: start
+}
+
+.sticky-pane {
+  position: sticky;
+  top: 118px
+}
+
+.route-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0
+}
+
+.route-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 13px var(--font-h);
+  color: var(--ink)
+}
+
+.route-node i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  display: inline-block
+}
+
+.route-node.mid i {
+  background: var(--info)
+}
+
+.route-sep {
+  flex: 1 0 18px;
+  height: 1px;
+  background: var(--line-2);
+  max-width: 48px
+}
+
+.cap-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s)
+}
+
+.cap-item {
+  font-size: 13px
+}
+
+.cap-item .row {
+  font-variant-numeric: tabular-nums
+}
+
+.drv-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0 6px
+}
+
+.drv-steps span {
+  font: 700 10.5px var(--font-h);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-radius: var(--r-s);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center
+}
+
+.drv-steps span.on {
+  background: var(--signal-wash);
+  border-color: color-mix(in srgb, var(--signal) 35%, transparent);
+  color: var(--signal)
+}
+
+@media (max-width:860px) {
+  .checkout-grid {
+    grid-template-columns: 1fr
+  }
+  .sticky-pane {
+    position: static
+  }
+  .cap-bars {
+    grid-template-columns: 1fr
+  }
+}
+
+@media (max-width:720px) {
+  .hero {
+    padding: 32px 0 44px
+  }
+  .nav-in {
+    height: 58px;
+    gap: 8px
+  }
+}
+
 .rv [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
