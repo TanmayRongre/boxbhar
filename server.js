@@ -114,6 +114,22 @@ function auth(req, res, next) {
 // ---------- Visitor chat ----------
 const TOPICS = [['Verification', /verif|genuine|trust|inspect/i], ['Payments', /pay|escrow|money|refund/i], ['Transporters', /transport|driver|list.*truck|my truck/i], ['Languages', /hindi|marathi|language/i], ['Getting started', /cbm|join|start|sign|small|space|share|kolhapur|pune|nashik/i]];
 const topicOf = t => (TOPICS.find(([, re]) => re.test(t)) || ['General'])[0];
+const GROQ_SYS = 'You are the BoxBhar support assistant. BoxBhar is a B2B marketplace (not a carrier) for booking shared space on road trucks and containers by kg or CBM, starting in Western Maharashtra. Facts: volumetric weight = L*W*H/6000 (cm); chargeable weight = max(actual, volumetric, trip minimum); Traders verify via GSTIN/PAN/IEC; Transporters pass document & vehicle inspection; 25% slot token locks space (15-min hold), 75% balance + variance due before dispatch; e-Way bill required above Rs 50,000; digital lorry receipt (e-LR) with QR issued at loading; driver page supports English, Hindi, Marathi. Keep replies concise, accurate, and friendly. If asked for account-specific help or a human, say a BoxBhar team member will reply here.';
+
+async function groqReply(convId) {
+  if (!env.GROQ_API_KEY) return null;
+  const hist = db.prepare('SELECT sender, text FROM msgs WHERE conv_id=? ORDER BY ts DESC, id DESC LIMIT 10').all(convId).reverse();
+  const messages = [{ role: 'system', content: GROQ_SYS }, ...hist.map(m => ({ role: m.sender === 'visitor' ? 'user' : 'assistant', content: m.text }))];
+  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.GROQ_API_KEY },
+    body: JSON.stringify({ model: env.GROQ_MODEL || 'llama-3.3-70b-versatile', messages, temperature: 0.3, max_tokens: 300 }),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!r.ok) return null;
+  const j = await r.json();
+  return j.choices?.[0]?.message?.content?.trim().slice(0, 1000) || null;
+}
 
 app.get('/api/chat/messages', auth, (req, res) => {
   const c = db.prepare('SELECT id FROM convs WHERE user_id=?').get(req.userId);
@@ -121,14 +137,25 @@ app.get('/api/chat/messages', auth, (req, res) => {
   res.json({ msgs });
 });
 
-app.post('/api/chat/messages', auth, limit('chat', 30, 600e3), (req, res) => {
+app.post('/api/chat/messages', auth, limit('chat', 30, 600e3), async (req, res) => {
   const text = String(req.body.text || '').trim().slice(0, 1000);
   if (!text) return res.status(400).json({ error: 'Type a message first.' });
   const t = now();
-  let c = db.prepare('SELECT id FROM convs WHERE user_id=?').get(req.userId);
-  if (!c) c = { id: db.prepare('INSERT INTO convs(user_id,topic,started,last_msg) VALUES(?,?,?,?)').run(req.userId, topicOf(text), t, t).lastInsertRowid };
+  let c = db.prepare('SELECT id, first_reply FROM convs WHERE user_id=?').get(req.userId);
+  if (!c) c = { id: db.prepare('INSERT INTO convs(user_id,topic,started,last_msg) VALUES(?,?,?,?)').run(req.userId, topicOf(text), t, t).lastInsertRowid, first_reply: null };
   db.prepare('INSERT INTO msgs(conv_id,sender,text,ts) VALUES(?,?,?,?)').run(c.id, 'visitor', text, t);
   db.prepare("UPDATE convs SET status='open', unread=1, last_msg=? WHERE id=?").run(t, c.id);
+  const wantHuman = /\b(human|agent|person|support|call me|team member)\b/i.test(text);
+  if (env.GROQ_API_KEY && !c.first_reply && !wantHuman) {
+    try {
+      const reply = await groqReply(c.id);
+      if (reply) {
+        const rt = now();
+        db.prepare('INSERT INTO msgs(conv_id,sender,text,ts) VALUES(?,?,?,?)').run(c.id, 'team', reply, rt);
+        db.prepare("UPDATE convs SET status='answered', unread=0, last_msg=? WHERE id=?").run(rt, c.id);
+      }
+    } catch (e) { console.error('Groq error:', e.message); }
+  }
   res.json({ ok: true });
 });
 
