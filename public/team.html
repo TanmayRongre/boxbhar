@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BoxBhar team console</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand.css">
+<style>
+header{background:var(--steel);color:var(--on-steel);padding:14px 20px;border-bottom:1px solid var(--line-inv)}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header .w{padding:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+main{padding:24px 20px 64px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}
+.kpi b{display:block;font:800 30px var(--font-h);font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:13.5px}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.fun{display:grid;grid-template-columns:125px 1fr 48px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.fb{height:10px;border-radius:1px;background:var(--info)}
+.days{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:12px}
+.days div{flex:1;background:var(--signal);border-radius:var(--r-s) var(--r-s) 0 0;min-height:3px}
+.dl{display:flex;gap:8px;font-size:12px;color:var(--muted);margin-top:4px}.dl span{flex:1;text-align:center}
+.inbox{display:grid;grid-template-columns:320px 1fr;gap:16px;min-height:460px}
+.list{overflow:auto;max-height:560px}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:12px;cursor:pointer;font:inherit}
+.item:hover{background:var(--surface-2)}
+.item[aria-current=true]{background:var(--signal-wash);border-left:3px solid var(--signal)}
+.item small{color:var(--muted);display:block}
+.tag{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:var(--r-s);padding:2px 7px;margin-left:6px}
+.tag.open{background:var(--alarm-wash);color:var(--alarm)}.tag.answered{background:var(--info-wash);color:var(--info)}.tag.closed{background:var(--surface-3);color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-right:6px}
+.thread{display:flex;flex-direction:column}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0;max-height:360px}
+.m{max-width:80%;padding:8px 12px;border-radius:var(--r);font-size:14.5px}
+.m.visitor{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line)}
+.m.team{align-self:flex-end;background:var(--steel);color:var(--on-steel)}
+.m small{display:block;opacity:.72;font-size:11px;margin-top:2px}
+.chip{font:600 13px var(--font);border:1px solid var(--line-2);background:transparent;color:var(--ink);border-radius:var(--r-s);padding:4px 10px;cursor:pointer}
+.chip:hover{border-color:var(--ink);background:var(--surface-2)}
+.empty{color:var(--muted);text-align:center;padding:28px 8px}
+#rf input{flex:1;min-width:0;width:auto}
+@media(max-width:760px){.two,.inbox{grid-template-columns:1fr}.list{max-height:240px}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logo"><svg class="logo-svg" style="height:30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 479 100" role="img" aria-label="BoxBhar"><path fill="#EA580C" class="bb-accent" d="M18 19L32 5H38V54C32 57 25 58.5 18 59Z"/><path fill="currentColor" d="M42 5H77L94 21V37L82 47L68 45L78 35V27L70 20H42Z"/><path fill="currentColor" d="M18 62C40 59 55 47 77 49C60 57 52 74 43 95H30L18 83ZM25 82L31 75L35 77L30 86ZM36 70L43 63L46 65L41 73ZM48 59L56 54L58 56L52 62Z" fill-rule="evenodd"/><path fill="#EA580C" class="bb-accent" d="M81 50C65 60 57 76 48 95H60C67 78 73 64 91 54Z"/><path fill="currentColor" d="M64 95H79L96 80V63L90 57L79 64L83 69V74L74 81H69Z"/><path fill="currentColor" d="M117.23 60 128.03 6H155.33Q164.55 6 169.3 9.26Q174.05 12.52 174.05 18.62Q174.05 23.66 171.28 27.13Q168.51 30.6 163.8 32.4Q159.09 34.2 153.23 34.2L155.4 30.56Q162.89 30.56 167.29 33.77Q171.68 36.98 171.68 42.87Q171.68 48.71 168.39 52.52Q165.11 56.33 159.52 58.16Q153.93 60 146.94 60ZM134.51 49H147.82Q151.79 49 154.15 47.38Q156.51 45.76 156.51 42.57Q156.51 40.15 154.72 39.07Q152.94 38 150.16 38H135.41L137.49 27.47H149.82Q152.5 27.47 154.37 26.75Q156.23 26.03 157.17 24.64Q158.11 23.25 158.11 21.26Q158.11 19.06 156.42 18.03Q154.73 17 151.7 17H140.89ZM198.58 60.68Q191.95 60.68 187.02 58.31Q182.09 55.94 179.39 51.66Q176.7 47.38 176.7 41.66Q176.7 34.72 180.01 29.25Q183.32 23.79 189.11 20.64Q194.91 17.49 202.35 17.49Q209.04 17.49 213.94 19.84Q218.84 22.2 221.54 26.45Q224.24 30.7 224.24 36.5Q224.24 43.42 220.93 48.9Q217.62 54.37 211.86 57.52Q206.1 60.68 198.58 60.68ZM199.44 49.01Q202.4 49.01 204.62 47.54Q206.85 46.07 208.12 43.42Q209.4 40.76 209.4 37.21Q209.4 33.76 207.35 31.46Q205.29 29.15 201.5 29.15Q198.61 29.15 196.35 30.62Q194.09 32.09 192.81 34.74Q191.54 37.4 191.54 40.96Q191.54 44.61 193.61 46.81Q195.69 49.01 199.44 49.01ZM220.98 60 245.73 34.63 243.74 42.01 230.87 18.16H246.2L254.18 33.44L247.43 33.41L261.72 18.16H277.82L254.13 42.79L255.41 35.13L268.95 60H253.4L245.25 44.27L252.19 44.3L237.61 60Z"/><path fill="#EA580C" class="bb-accent" d="M274.11 60 284.91 6H312.21Q321.42 6 326.17 9.26Q330.93 12.52 330.93 18.62Q330.93 23.66 328.15 27.13Q325.38 30.6 320.67 32.4Q315.97 34.2 310.1 34.2L312.28 30.56Q319.76 30.56 324.16 33.77Q328.56 36.98 328.56 42.87Q328.56 48.71 325.27 52.52Q321.98 56.33 316.39 58.16Q310.8 60 303.81 60ZM291.39 49H304.69Q308.66 49 311.02 47.38Q313.38 45.76 313.38 42.57Q313.38 40.15 311.6 39.07Q309.82 38 307.04 38H292.28L294.36 27.47H306.7Q309.38 27.47 311.24 26.75Q313.11 26.03 314.05 24.64Q314.99 23.25 314.99 21.26Q314.99 19.06 313.3 18.03Q311.61 17 308.58 17H297.77ZM366.73 17.49Q371.87 17.49 375.61 19.67Q379.36 21.86 380.97 26.17Q382.58 30.48 381.29 36.87L376.68 60H362.03L366.37 38.28Q367.18 34.26 365.84 32.1Q364.5 29.94 360.89 29.94Q357.12 29.94 354.59 32.24Q352.06 34.55 351.06 39.33L346.9 60H332.25L343.66 2.76H358.32L352.92 29.83L350.22 26.53Q353.21 21.84 357.64 19.66Q362.08 17.49 366.73 17.49ZM404.46 60.68Q399.98 60.68 395.92 58.45Q391.86 56.22 389.34 51.97Q386.81 47.72 386.81 41.66Q386.81 36.42 388.58 32.02Q390.34 27.62 393.48 24.35Q396.61 21.09 400.72 19.29Q404.83 17.49 409.53 17.49Q414.56 17.49 418.22 19.44Q421.88 21.4 423.6 25.79Q425.31 30.17 424.4 37.52Q423.66 44.6 421.06 49.82Q418.47 55.05 414.3 57.86Q410.13 60.68 404.46 60.68ZM409.56 48.91Q412.52 48.91 414.74 47.44Q416.96 45.97 418.24 43.34Q419.51 40.71 419.51 37.21Q419.51 33.6 417.44 31.43Q415.36 29.25 411.61 29.25Q408.73 29.25 406.47 30.73Q404.21 32.2 402.93 34.82Q401.66 37.45 401.66 40.96Q401.66 44.56 403.73 46.73Q405.81 48.91 409.56 48.91ZM415.77 60 417.2 52.97 419.95 39.15 421.86 25.38 423.3 18.16H437.96L429.62 60ZM438.55 60 446.89 18.16H460.73L458.37 30.05L457.01 26.65Q459.73 21.64 464.3 19.56Q468.87 17.49 474.98 17.49L472.38 30.69Q471.46 30.56 470.7 30.49Q469.93 30.43 469.1 30.43Q464.3 30.43 461.27 32.73Q458.24 35.03 457.19 40.22L453.21 60Z"/><path fill="currentColor" d="M121.69 88.16Q120.79 88.16 119.94 87.99Q119.09 87.81 118.39 87.5Q117.69 87.2 117.23 86.82L118.14 85.14Q118.62 85.53 119.23 85.81Q119.84 86.09 120.51 86.24Q121.19 86.39 121.89 86.39Q122.73 86.39 123.35 86.2Q123.97 86 124.31 85.64Q124.65 85.27 124.65 84.76Q124.65 84.3 124.33 84.01Q124.01 83.73 123.5 83.54Q122.99 83.35 122.37 83.18Q121.75 83.01 121.13 82.79Q120.51 82.57 119.99 82.23Q119.48 81.89 119.16 81.37Q118.85 80.84 118.85 80.04Q118.85 78.91 119.48 78.08Q120.11 77.25 121.24 76.79Q122.37 76.34 123.86 76.34Q124.97 76.34 125.97 76.58Q126.97 76.83 127.69 77.31L126.87 79Q126.22 78.56 125.42 78.34Q124.61 78.11 123.74 78.11Q122.88 78.11 122.26 78.32Q121.64 78.54 121.31 78.92Q120.98 79.3 120.96 79.81Q120.96 80.27 121.27 80.57Q121.58 80.86 122.1 81.06Q122.61 81.25 123.23 81.43Q123.85 81.6 124.47 81.81Q125.09 82.03 125.61 82.35Q126.13 82.67 126.45 83.17Q126.77 83.68 126.77 84.43Q126.77 85.57 126.13 86.41Q125.5 87.25 124.35 87.71Q123.21 88.16 121.69 88.16ZM141.72 76.5H143.86L141.56 88H139.42ZM133.48 88H131.35L133.65 76.5H135.78ZM140.58 83.07H134.32L134.67 81.25H140.95ZM146.11 88 153.59 76.5H155.7L158.57 88H156.44L154.04 77.6H154.9L148.4 88ZM149.04 85.34 149.94 83.66H156.14L156.41 85.34ZM163.14 88 165.44 76.5H169.91Q171.99 76.5 173.13 77.42Q174.28 78.33 174.28 79.96Q174.28 81.41 173.61 82.46Q172.95 83.51 171.71 84.07Q170.48 84.64 168.79 84.64H165.03L166.14 83.67L165.28 88ZM170.7 88 168.35 83.83H170.61L172.96 88ZM166.09 83.91 165.37 82.87H168.86Q170.41 82.87 171.26 82.18Q172.12 81.49 172.12 80.17Q172.12 79.23 171.49 78.77Q170.85 78.3 169.68 78.3H166.33L167.44 77.24ZM181.54 81.29H187.27L186.92 83.04H181.2ZM180.72 86.21H187.21L186.85 88H178.23L180.53 76.5H188.92L188.56 78.29H182.3ZM202.28 88 204.21 78.3H200.4L200.77 76.5H210.52L210.16 78.3H206.35L204.41 88ZM212.93 88 215.23 76.5H219.7Q221.79 76.5 222.93 77.42Q224.07 78.33 224.07 79.96Q224.07 81.41 223.4 82.46Q222.74 83.51 221.5 84.07Q220.27 84.64 218.58 84.64H214.83L215.94 83.67L215.08 88ZM220.49 88 218.14 83.83H220.4L222.76 88ZM215.88 83.91 215.16 82.87H218.65Q220.2 82.87 221.06 82.18Q221.92 81.49 221.92 80.17Q221.92 79.23 221.28 78.77Q220.64 78.3 219.47 78.3H216.12L217.23 77.24ZM233.12 88.16Q231.48 88.16 230.4 87.52Q229.33 86.88 228.89 85.73Q228.45 84.57 228.77 82.98L230.06 76.5H232.19L230.9 82.96Q230.57 84.63 231.22 85.47Q231.87 86.3 233.33 86.3Q234.7 86.3 235.54 85.5Q236.37 84.7 236.72 82.95L238.01 76.5H240.11L238.79 83.09Q238.29 85.63 236.86 86.89Q235.43 88.16 233.12 88.16ZM249.57 88.16Q247.83 88.16 246.57 87.54Q245.32 86.92 244.66 85.81Q243.99 84.71 243.99 83.25Q243.99 81.8 244.49 80.54Q245 79.28 245.93 78.34Q246.87 77.4 248.17 76.87Q249.47 76.34 251.08 76.34Q252.57 76.34 253.7 76.83Q254.84 77.32 255.44 78.25L253.9 79.55Q253.43 78.89 252.69 78.55Q251.95 78.2 250.93 78.2Q249.83 78.2 248.94 78.59Q248.05 78.97 247.43 79.65Q246.8 80.33 246.47 81.23Q246.14 82.12 246.14 83.12Q246.14 84.06 246.55 84.78Q246.96 85.5 247.77 85.9Q248.57 86.3 249.74 86.3Q250.71 86.3 251.54 85.96Q252.36 85.63 253.01 84.95L254.27 86.31Q253.43 87.26 252.22 87.71Q251.01 88.16 249.57 88.16ZM261.28 85.25 261.56 82.73 268.71 76.5H271.4L265.26 81.84L263.89 82.98ZM258.78 88 261.08 76.5H263.2L260.9 88ZM266.94 88 263.42 82.76 264.88 81.31 269.33 88ZM277.61 88.16Q276.71 88.16 275.86 87.99Q275.01 87.81 274.31 87.5Q273.61 87.2 273.15 86.82L274.06 85.14Q274.54 85.53 275.15 85.81Q275.75 86.09 276.43 86.24Q277.11 86.39 277.8 86.39Q278.64 86.39 279.27 86.2Q279.89 86 280.23 85.64Q280.56 85.27 280.56 84.76Q280.56 84.3 280.25 84.01Q279.93 83.73 279.42 83.54Q278.9 83.35 278.28 83.18Q277.66 83.01 277.04 82.79Q276.42 82.57 275.91 82.23Q275.4 81.89 275.08 81.37Q274.76 80.84 274.76 80.04Q274.76 78.91 275.4 78.08Q276.03 77.25 277.16 76.79Q278.29 76.34 279.78 76.34Q280.89 76.34 281.89 76.58Q282.89 76.83 283.61 77.31L282.79 79Q282.14 78.56 281.33 78.34Q280.53 78.11 279.66 78.11Q278.8 78.11 278.18 78.32Q277.56 78.54 277.23 78.92Q276.9 79.3 276.88 79.81Q276.88 80.27 277.19 80.57Q277.5 80.86 278.02 81.06Q278.53 81.25 279.15 81.43Q279.77 81.6 280.39 81.81Q281.01 82.03 281.53 82.35Q282.05 82.67 282.37 83.17Q282.68 83.68 282.68 84.43Q282.68 85.57 282.05 86.41Q281.41 87.25 280.27 87.71Q279.13 88.16 277.61 88.16ZM309.61 88 311.91 76.5H316.56Q318.31 76.5 319.56 77.08Q320.81 77.67 321.47 78.73Q322.14 79.8 322.14 81.25Q322.14 82.78 321.62 84.02Q321.11 85.27 320.17 86.15Q319.22 87.04 317.9 87.52Q316.59 88 314.98 88ZM312.11 86.19H315.04Q316.59 86.19 317.7 85.56Q318.81 84.93 319.4 83.85Q319.99 82.76 319.99 81.38Q319.99 80.44 319.58 79.75Q319.17 79.06 318.36 78.68Q317.55 78.31 316.33 78.31H313.68ZM329.57 81.29H335.3L334.96 83.04H329.23ZM328.75 86.21H335.25L334.89 88H326.27L328.57 76.5H336.96L336.59 78.29H330.33ZM340.36 88 342.66 76.5H344.8L342.86 86.2H348.87L348.5 88ZM353.29 88 355.59 76.5H357.72L355.42 88ZM365.01 88 362.29 76.5H364.49L366.9 86.9H365.54L372.2 76.5H374.42L367.1 88ZM379.99 81.29H385.72L385.37 83.04H379.65ZM379.17 86.21H385.66L385.3 88H376.68L378.98 76.5H387.37L387.01 78.29H380.75ZM390.78 88 393.08 76.5H397.55Q399.63 76.5 400.78 77.42Q401.92 78.33 401.92 79.96Q401.92 81.41 401.25 82.46Q400.59 83.51 399.35 84.07Q398.12 84.64 396.43 84.64H392.68L393.79 83.67L392.93 88ZM398.34 88 395.99 83.83H398.25L400.61 88ZM393.73 83.91 393.01 82.87H396.5Q398.05 82.87 398.91 82.18Q399.76 81.49 399.76 80.17Q399.76 79.23 399.13 78.77Q398.49 78.3 397.32 78.3H393.97L395.08 77.24ZM413.5 88 415.8 76.5H417.54L420.9 84.92L419.98 84.91L426.54 76.5H428.38L426.08 88H424.05L425.72 79.62L426.2 79.64L420.65 86.69H419.68L416.78 79.61L417.19 79.68L415.53 88ZM438.02 88.16Q436.29 88.16 435.05 87.54Q433.82 86.92 433.17 85.81Q432.52 84.7 432.52 83.25Q432.52 81.79 433.01 80.54Q433.51 79.28 434.45 78.34Q435.38 77.4 436.67 76.87Q437.97 76.34 439.56 76.34Q441.29 76.34 442.53 76.96Q443.76 77.58 444.41 78.69Q445.06 79.8 445.06 81.25Q445.06 82.71 444.57 83.96Q444.07 85.22 443.13 86.16Q442.2 87.1 440.91 87.63Q439.61 88.16 438.02 88.16ZM438.21 86.3Q439.29 86.3 440.16 85.91Q441.03 85.52 441.65 84.84Q442.26 84.15 442.59 83.26Q442.91 82.37 442.91 81.38Q442.91 80.44 442.51 79.72Q442.1 79 441.31 78.6Q440.53 78.2 439.38 78.2Q438.3 78.2 437.42 78.59Q436.55 78.98 435.93 79.66Q435.32 80.35 434.99 81.24Q434.67 82.13 434.67 83.12Q434.67 84.06 435.07 84.78Q435.48 85.5 436.27 85.9Q437.06 86.3 438.21 86.3ZM449.2 88 451.5 76.5H455.97Q458.05 76.5 459.19 77.42Q460.33 78.33 460.33 79.96Q460.33 81.41 459.67 82.46Q459.01 83.51 457.77 84.07Q456.54 84.64 454.85 84.64H451.09L452.2 83.67L451.34 88ZM456.76 88 454.41 83.83H456.67L459.02 88ZM452.15 83.91 451.43 82.87H454.92Q456.47 82.87 457.32 82.18Q458.18 81.49 458.18 80.17Q458.18 79.23 457.55 78.77Q456.91 78.3 455.74 78.3H452.39L453.5 77.24ZM467.6 81.29H473.33L472.98 83.04H467.26ZM466.78 86.21H473.27L472.91 88H464.29L466.59 76.5H474.98L474.62 78.29H468.36Z"/><circle fill="#EA580C" class="bb-accent" cx="296.61" cy="82.25" r="3.6"/></svg><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-steel-mut)">team console</span></div><span id="who" style="color:var(--on-steel-mut);font-size:14px"></span></div></header>
+<main class="w" id="app"><div class="empty">Loading…</div></main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let chats=[],stats=null,sel=null,filter='all',query='',db=null,loaded=false;
+const QUICK=['Thanks for reaching out. A team member is looking into this.','Every transporter passes document checks and a vehicle inspection before listing.','Payments are held in escrow and released after delivery is confirmed.','Could you share your pickup location and approximate CBM?'];
+
+const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const dur=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':(m/60).toFixed(1)+' h'};
+
+let render=function(){
+  const app=$('#app');
+  if(!loaded){return}
+  const sample=chats.some(c=>c.sample);
+  const open=chats.filter(c=>c.status==='open').length;
+  const fr=chats.filter(c=>c.firstReplyAt).map(c=>c.firstReplyAt-c.started);
+  const avg=fr.length?dur(fr.reduce((a,b)=>a+b,0)/fr.length):'No replies yet';
+  const s=stats||{visits:0,sliderUsers:0,signups:0,chats:0,daily:[0,0,0,0,0,0,0]};
+  const pct=(n,d)=>d?Math.round(n/d*100):0;
+  const max=Math.max(1,...s.daily);
+  const days=s.labels||['','','','','','','']; 
+  const topics={};chats.forEach(c=>topics[c.topic]=(topics[c.topic]||0)+1);
+  const unread=chats.filter(c=>c.unread).length;
+  const q=query.trim().toLowerCase();
+  const list=chats.filter(c=>(filter==='all'||c.status===filter)&&(!q||c.name.toLowerCase().includes(q)||c.phone.toLowerCase().includes(q)||c.topic.toLowerCase().includes(q)||c.msgs.some(m=>m.text.toLowerCase().includes(q)))).sort((a,b)=>b.lastMsgAt-a.lastMsgAt);
+  const cur=chats.find(c=>c.id===sel);
+  app.innerHTML=`
+  ${sample?'<div class="banner">Showing sample data so you can see how the console works. It is not real visitor activity.</div>':''}
+  <div class="kpis">
+    <div class="card kpi"><b>${s.visits}</b><span>Website visits</span></div>
+    <div class="card kpi"><b>${s.signups}</b><span>Verified sign-ins</span></div>
+    <div class="card kpi"><b>${chats.length}</b><span>Conversations</span></div>
+    <div class="card kpi"><b>${open}</b><span>Waiting for a reply</span></div>
+    <div class="card kpi"><b>${esc(avg)}</b><span>Average first reply</span></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Visitor journey</h3>
+      ${[['Visited',s.visits],['Tried the slider',s.sliderUsers],['Signed in',s.signups],['Started a chat',s.chats]].map(([l,n])=>`<div class="fun"><span>${l}</span><div class="fb" style="width:${pct(n,s.visits)}%"></div><b>${pct(n,s.visits)}%</b></div>`).join('')}
+      <p style="color:var(--muted);font-size:14px;margin:8px 0 0">Share of all visitors who reached each step.</p></div>
+    <div class="card"><h3>Visits, last 7 days</h3>
+      <div class="days" role="img" aria-label="Daily visits">${s.daily.map((v,i)=>`<div style="height:${v/max*100}%" title="${days[i]}: ${v}"></div>`).join('')}</div>
+      <div class="dl">${days.map(d=>`<span>${d}</span>`).join('')}</div>
+      <p style="color:var(--muted);font-size:14px;margin:8px 0 0">Topics asked about: ${Object.entries(topics).map(([k,v])=>esc(k)+' ('+v+')').join(', ')||'none yet'}</p></div>
+  </div>
+  <div class="row sp" style="margin:8px 0 12px"><h2 style="font-size:22px">Inbox</h2>${unread?`<span class="badge o">${unread} unread</span>`:''}</div>
+  <div class="inbox">
+    <div class="card list" style="padding:0">
+      <div style="padding:10px;border-bottom:1px solid var(--line)"><input id="inq" type="search" placeholder="Search phone, topic or message…" value="${esc(query)}" aria-label="Search conversations" style="min-height:36px;padding:7px 10px;font-size:13.5px"><div class="row" style="margin-top:8px">${['all','open','answered','closed'].map(f=>`<button class="chip" data-f="${f}" aria-pressed="${filter===f}" style="${filter===f?'background:var(--steel);color:var(--on-steel);border-color:var(--steel)':''}">${f[0].toUpperCase()+f.slice(1)}${f==='open'&&open?` (${open})`:''}</button>`).join('')}</div></div>
+      ${list.length?list.map(c=>`<button class="item" data-id="${esc(c.id)}" aria-current="${c.id===sel}">${c.unread?'<span class="dot" title="Unread"></span>':''}<b>${esc(c.name)}</b><span class="tag ${esc(c.status)}">${esc(c.status)}</span><small>${esc(c.topic)} · ${ago(c.lastMsgAt)}</small><small>${esc(c.msgs[c.msgs.length-1].text.slice(0,60))}</small></button>`).join(''):'<div class="empty">No conversations here yet.</div>'}
+    </div>
+    <div class="card thread">${cur?`
+      <div class="row" style="margin:0 0 8px;justify-content:space-between;align-items:center"><div><h3>${esc(cur.name)}</h3><span style="color:var(--muted);font-size:14px">${esc(cur.phone)} · ${esc(cur.topic)}</span></div>
+        <div class="row" style="margin:0"><button class="btn l" data-st="open">Reopen</button><button class="btn l" data-st="closed">Close</button></div></div>
+      <div class="msgs" id="ms">${cur.msgs.map(m=>`<div class="m ${m.from}">${esc(m.text)}<small>${m.from==='team'?'Team':'Visitor'} · ${ago(m.ts)}</small></div>`).join('')}</div>
+      <div class="row">${QUICK.map((q,i)=>`<button class="chip" data-q="${i}">${esc(q.slice(0,28))}…</button>`).join('')}</div>
+      <form class="row" id="rf"><input type="text" id="ri" aria-label="Reply" placeholder="Write a reply" autocomplete="off"><button class="btn" type="submit">Send reply</button></form>`:'<div class="empty">Select a conversation to read and reply.</div>'}</div>
+  </div>`;
+  const ms=$('#ms');if(ms)ms.scrollTop=ms.scrollHeight;
+}
+
+let tok=null;try{tok=sessionStorage.getItem('bb_team')}catch(e){}
+async function api(path,body){
+  const r=await fetch('/api/team/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){tok=null;try{sessionStorage.removeItem('bb_team')}catch(e){}showLogin('Please log in again.');throw new Error('auth')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j}
+
+const render0=render;
+render=function(){const el=$('#ri'),sq=$('#inq');const v=el?el.value:null,f=el&&document.activeElement===el,fq=sq&&document.activeElement===sq,qs=sq?sq.selectionStart:null;render0();const n=$('#ri'),nq=$('#inq');if(n&&v!==null){n.value=v;if(f)n.focus()}if(nq&&fq){nq.focus();if(qs!=null)nq.setSelectionRange(qs,qs)}};
+let last='';
+async function refresh(){
+  try{const [c,s]=await Promise.all([api('chats'),api('overview')]);
+    const snap=JSON.stringify([c,s]);if(snap===last&&loaded)return;last=snap;
+    chats=c;stats=s;loaded=true;render()}
+  catch(e){if(e.message!=='auth'&&!loaded)$('#app').innerHTML='<div class="empty">Could not load data. Check the server and try again.</div>'}}
+let timer=null;
+function start(){$('#who').innerHTML='<button class="btn l" id="out" style="color:#fff;border-color:#ffffff66">Log out</button>';$('#out').onclick=()=>{tok=null;try{sessionStorage.removeItem('bb_team')}catch(e){}clearInterval(timer);showLogin()};
+  $('#app').innerHTML='<div class="empty">Loading…</div>';loaded=false;last='';refresh();timer=setInterval(refresh,5000)}
+function showLogin(msg){clearInterval(timer);$('#who').textContent='';
+  $('#app').innerHTML=`<form class="card" id="lf" style="max-width:360px;margin:40px auto"><h2 style="font-size:22px;margin-bottom:12px">Team login</h2><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"><p class="err" id="le">${esc(msg||'')}</p><button class="btn" type="submit" style="margin-top:10px">Log in</button></form>`;
+  $('#pw').focus()}
+document.addEventListener('submit',async e=>{
+  if(e.target.id==='lf'){e.preventDefault();
+    try{const r=await fetch('/api/team/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});const j=await r.json();
+      if(!r.ok){$('#le').textContent=j.error||'Could not log in.';return}
+      tok=j.token;try{sessionStorage.setItem('bb_team',tok)}catch(x){}start()}catch(x){$('#le').textContent='Could not reach the server.'}}
+  if(e.target.id==='rf'){e.preventDefault();const t=$('#ri').value.trim();if(!t||!sel)return;$('#ri').value='';
+    try{await api('chats/'+sel+'/reply',{text:t});last='';await refresh()}catch(x){if(x.message!=='auth'){$('#ri').value=t;alert(x.message)}}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='inq'){query=e.target.value;render()}});
+document.addEventListener('click',async e=>{
+  const i=e.target.closest('[data-id]');if(i){sel=i.dataset.id;render();const c=chats.find(x=>x.id===sel);if(c&&c.unread){try{await api('chats/'+sel+'/read',{});last='';refresh()}catch(x){}}}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;render()}
+  const st=e.target.closest('[data-st]');if(st&&sel){try{await api('chats/'+sel+'/status',{status:st.dataset.st});last='';refresh()}catch(x){}}
+  const q=e.target.closest('[data-q]');if(q){const inp=$('#ri');inp.value=QUICK[+q.dataset.q];inp.focus()}
+});
+tok?start():showLogin();
+</script>
+</body>
+</html>

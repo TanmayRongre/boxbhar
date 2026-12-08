@@ -1,0 +1,6 @@
+node_modules/
+.env
+boxbhar.db
+boxbhar.db-shm
+boxbhar.db-wal
+uploads/

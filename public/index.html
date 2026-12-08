@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BoxBhar – Book space on shared trucks, by the cubic metre</title>
+<meta name="description" content="BoxBhar is a verified marketplace where small exporters and MSME shippers book just the truck space they need, and transporters fill every truck.">
+<meta name="theme-color" content="#16222C">
+<meta property="og:title" content="BoxBhar – Fill every box"><meta property="og:description" content="Book space on partly filled trucks near you. Verified transporters, digital lorry receipts, one booking from pickup to drop-off.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM19 14v6M14 20h3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.2-3 1-3 2.3 1.3 2 3 2 3-.8 3-2M12 6v1.5M12 16.5V18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-nav"><div class="container nav-in">
+  <a class="logo" href="/" aria-label="BoxBhar home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 479 100" role="img" aria-label="BoxBhar"><path fill="#EA580C" class="bb-accent" d="M18 19L32 5H38V54C32 57 25 58.5 18 59Z"/><path fill="currentColor" d="M42 5H77L94 21V37L82 47L68 45L78 35V27L70 20H42Z"/><path fill="currentColor" d="M18 62C40 59 55 47 77 49C60 57 52 74 43 95H30L18 83ZM25 82L31 75L35 77L30 86ZM36 70L43 63L46 65L41 73ZM48 59L56 54L58 56L52 62Z" fill-rule="evenodd"/><path fill="#EA580C" class="bb-accent" d="M81 50C65 60 57 76 48 95H60C67 78 73 64 91 54Z"/><path fill="currentColor" d="M64 95H79L96 80V63L90 57L79 64L83 69V74L74 81H69Z"/><path fill="currentColor" d="M117.23 60 128.03 6H155.33Q164.55 6 169.3 9.26Q174.05 12.52 174.05 18.62Q174.05 23.66 171.28 27.13Q168.51 30.6 163.8 32.4Q159.09 34.2 153.23 34.2L155.4 30.56Q162.89 30.56 167.29 33.77Q171.68 36.98 171.68 42.87Q171.68 48.71 168.39 52.52Q165.11 56.33 159.52 58.16Q153.93 60 146.94 60ZM134.51 49H147.82Q151.79 49 154.15 47.38Q156.51 45.76 156.51 42.57Q156.51 40.15 154.72 39.07Q152.94 38 150.16 38H135.41L137.49 27.47H149.82Q152.5 27.47 154.37 26.75Q156.23 26.03 157.17 24.64Q158.11 23.25 158.11 21.26Q158.11 19.06 156.42 18.03Q154.73 17 151.7 17H140.89ZM198.58 60.68Q191.95 60.68 187.02 58.31Q182.09 55.94 179.39 51.66Q176.7 47.38 176.7 41.66Q176.7 34.72 180.01 29.25Q183.32 23.79 189.11 20.64Q194.91 17.49 202.35 17.49Q209.04 17.49 213.94 19.84Q218.84 22.2 221.54 26.45Q224.24 30.7 224.24 36.5Q224.24 43.42 220.93 48.9Q217.62 54.37 211.86 57.52Q206.1 60.68 198.58 60.68ZM199.44 49.01Q202.4 49.01 204.62 47.54Q206.85 46.07 208.12 43.42Q209.4 40.76 209.4 37.21Q209.4 33.76 207.35 31.46Q205.29 29.15 201.5 29.15Q198.61 29.15 196.35 30.62Q194.09 32.09 192.81 34.74Q191.54 37.4 191.54 40.96Q191.54 44.61 193.61 46.81Q195.69 49.01 199.44 49.01ZM220.98 60 245.73 34.63 243.74 42.01 230.87 18.16H246.2L254.18 33.44L247.43 33.41L261.72 18.16H277.82L254.13 42.79L255.41 35.13L268.95 60H253.4L245.25 44.27L252.19 44.3L237.61 60Z"/><path fill="#EA580C" class="bb-accent" d="M274.11 60 284.91 6H312.21Q321.42 6 326.17 9.26Q330.93 12.52 330.93 18.62Q330.93 23.66 328.15 27.13Q325.38 30.6 320.67 32.4Q315.97 34.2 310.1 34.2L312.28 30.56Q319.76 30.56 324.16 33.77Q328.56 36.98 328.56 42.87Q328.56 48.71 325.27 52.52Q321.98 56.33 316.39 58.16Q310.8 60 303.81 60ZM291.39 49H304.69Q308.66 49 311.02 47.38Q313.38 45.76 313.38 42.57Q313.38 40.15 311.6 39.07Q309.82 38 307.04 38H292.28L294.36 27.47H306.7Q309.38 27.47 311.24 26.75Q313.11 26.03 314.05 24.64Q314.99 23.25 314.99 21.26Q314.99 19.06 313.3 18.03Q311.61 17 308.58 17H297.77ZM366.73 17.49Q371.87 17.49 375.61 19.67Q379.36 21.86 380.97 26.17Q382.58 30.48 381.29 36.87L376.68 60H362.03L366.37 38.28Q367.18 34.26 365.84 32.1Q364.5 29.94 360.89 29.94Q357.12 29.94 354.59 32.24Q352.06 34.55 351.06 39.33L346.9 60H332.25L343.66 2.76H358.32L352.92 29.83L350.22 26.53Q353.21 21.84 357.64 19.66Q362.08 17.49 366.73 17.49ZM404.46 60.68Q399.98 60.68 395.92 58.45Q391.86 56.22 389.34 51.97Q386.81 47.72 386.81 41.66Q386.81 36.42 388.58 32.02Q390.34 27.62 393.48 24.35Q396.61 21.09 400.72 19.29Q404.83 17.49 409.53 17.49Q414.56 17.49 418.22 19.44Q421.88 21.4 423.6 25.79Q425.31 30.17 424.4 37.52Q423.66 44.6 421.06 49.82Q418.47 55.05 414.3 57.86Q410.13 60.68 404.46 60.68ZM409.56 48.91Q412.52 48.91 414.74 47.44Q416.96 45.97 418.24 43.34Q419.51 40.71 419.51 37.21Q419.51 33.6 417.44 31.43Q415.36 29.25 411.61 29.25Q408.73 29.25 406.47 30.73Q404.21 32.2 402.93 34.82Q401.66 37.45 401.66 40.96Q401.66 44.56 403.73 46.73Q405.81 48.91 409.56 48.91ZM415.77 60 417.2 52.97 419.95 39.15 421.86 25.38 423.3 18.16H437.96L429.62 60ZM438.55 60 446.89 18.16H460.73L458.37 30.05L457.01 26.65Q459.73 21.64 464.3 19.56Q468.87 17.49 474.98 17.49L472.38 30.69Q471.46 30.56 470.7 30.49Q469.93 30.43 469.1 30.43Q464.3 30.43 461.27 32.73Q458.24 35.03 457.19 40.22L453.21 60Z"/><path fill="currentColor" d="M121.69 88.16Q120.79 88.16 119.94 87.99Q119.09 87.81 118.39 87.5Q117.69 87.2 117.23 86.82L118.14 85.14Q118.62 85.53 119.23 85.81Q119.84 86.09 120.51 86.24Q121.19 86.39 121.89 86.39Q122.73 86.39 123.35 86.2Q123.97 86 124.31 85.64Q124.65 85.27 124.65 84.76Q124.65 84.3 124.33 84.01Q124.01 83.73 123.5 83.54Q122.99 83.35 122.37 83.18Q121.75 83.01 121.13 82.79Q120.51 82.57 119.99 82.23Q119.48 81.89 119.16 81.37Q118.85 80.84 118.85 80.04Q118.85 78.91 119.48 78.08Q120.11 77.25 121.24 76.79Q122.37 76.34 123.86 76.34Q124.97 76.34 125.97 76.58Q126.97 76.83 127.69 77.31L126.87 79Q126.22 78.56 125.42 78.34Q124.61 78.11 123.74 78.11Q122.88 78.11 122.26 78.32Q121.64 78.54 121.31 78.92Q120.98 79.3 120.96 79.81Q120.96 80.27 121.27 80.57Q121.58 80.86 122.1 81.06Q122.61 81.25 123.23 81.43Q123.85 81.6 124.47 81.81Q125.09 82.03 125.61 82.35Q126.13 82.67 126.45 83.17Q126.77 83.68 126.77 84.43Q126.77 85.57 126.13 86.41Q125.5 87.25 124.35 87.71Q123.21 88.16 121.69 88.16ZM141.72 76.5H143.86L141.56 88H139.42ZM133.48 88H131.35L133.65 76.5H135.78ZM140.58 83.07H134.32L134.67 81.25H140.95ZM146.11 88 153.59 76.5H155.7L158.57 88H156.44L154.04 77.6H154.9L148.4 88ZM149.04 85.34 149.94 83.66H156.14L156.41 85.34ZM163.14 88 165.44 76.5H169.91Q171.99 76.5 173.13 77.42Q174.28 78.33 174.28 79.96Q174.28 81.41 173.61 82.46Q172.95 83.51 171.71 84.07Q170.48 84.64 168.79 84.64H165.03L166.14 83.67L165.28 88ZM170.7 88 168.35 83.83H170.61L172.96 88ZM166.09 83.91 165.37 82.87H168.86Q170.41 82.87 171.26 82.18Q172.12 81.49 172.12 80.17Q172.12 79.23 171.49 78.77Q170.85 78.3 169.68 78.3H166.33L167.44 77.24ZM181.54 81.29H187.27L186.92 83.04H181.2ZM180.72 86.21H187.21L186.85 88H178.23L180.53 76.5H188.92L188.56 78.29H182.3ZM202.28 88 204.21 78.3H200.4L200.77 76.5H210.52L210.16 78.3H206.35L204.41 88ZM212.93 88 215.23 76.5H219.7Q221.79 76.5 222.93 77.42Q224.07 78.33 224.07 79.96Q224.07 81.41 223.4 82.46Q222.74 83.51 221.5 84.07Q220.27 84.64 218.58 84.64H214.83L215.94 83.67L215.08 88ZM220.49 88 218.14 83.83H220.4L222.76 88ZM215.88 83.91 215.16 82.87H218.65Q220.2 82.87 221.06 82.18Q221.92 81.49 221.92 80.17Q221.92 79.23 221.28 78.77Q220.64 78.3 219.47 78.3H216.12L217.23 77.24ZM233.12 88.16Q231.48 88.16 230.4 87.52Q229.33 86.88 228.89 85.73Q228.45 84.57 228.77 82.98L230.06 76.5H232.19L230.9 82.96Q230.57 84.63 231.22 85.47Q231.87 86.3 233.33 86.3Q234.7 86.3 235.54 85.5Q236.37 84.7 236.72 82.95L238.01 76.5H240.11L238.79 83.09Q238.29 85.63 236.86 86.89Q235.43 88.16 233.12 88.16ZM249.57 88.16Q247.83 88.16 246.57 87.54Q245.32 86.92 244.66 85.81Q243.99 84.71 243.99 83.25Q243.99 81.8 244.49 80.54Q245 79.28 245.93 78.34Q246.87 77.4 248.17 76.87Q249.47 76.34 251.08 76.34Q252.57 76.34 253.7 76.83Q254.84 77.32 255.44 78.25L253.9 79.55Q253.43 78.89 252.69 78.55Q251.95 78.2 250.93 78.2Q249.83 78.2 248.94 78.59Q248.05 78.97 247.43 79.65Q246.8 80.33 246.47 81.23Q246.14 82.12 246.14 83.12Q246.14 84.06 246.55 84.78Q246.96 85.5 247.77 85.9Q248.57 86.3 249.74 86.3Q250.71 86.3 251.54 85.96Q252.36 85.63 253.01 84.95L254.27 86.31Q253.43 87.26 252.22 87.71Q251.01 88.16 249.57 88.16ZM261.28 85.25 261.56 82.73 268.71 76.5H271.4L265.26 81.84L263.89 82.98ZM258.78 88 261.08 76.5H263.2L260.9 88ZM266.94 88 263.42 82.76 264.88 81.31 269.33 88ZM277.61 88.16Q276.71 88.16 275.86 87.99Q275.01 87.81 274.31 87.5Q273.61 87.2 273.15 86.82L274.06 85.14Q274.54 85.53 275.15 85.81Q275.75 86.09 276.43 86.24Q277.11 86.39 277.8 86.39Q278.64 86.39 279.27 86.2Q279.89 86 280.23 85.64Q280.56 85.27 280.56 84.76Q280.56 84.3 280.25 84.01Q279.93 83.73 279.42 83.54Q278.9 83.35 278.28 83.18Q277.66 83.01 277.04 82.79Q276.42 82.57 275.91 82.23Q275.4 81.89 275.08 81.37Q274.76 80.84 274.76 80.04Q274.76 78.91 275.4 78.08Q276.03 77.25 277.16 76.79Q278.29 76.34 279.78 76.34Q280.89 76.34 281.89 76.58Q282.89 76.83 283.61 77.31L282.79 79Q282.14 78.56 281.33 78.34Q280.53 78.11 279.66 78.11Q278.8 78.11 278.18 78.32Q277.56 78.54 277.23 78.92Q276.9 79.3 276.88 79.81Q276.88 80.27 277.19 80.57Q277.5 80.86 278.02 81.06Q278.53 81.25 279.15 81.43Q279.77 81.6 280.39 81.81Q281.01 82.03 281.53 82.35Q282.05 82.67 282.37 83.17Q282.68 83.68 282.68 84.43Q282.68 85.57 282.05 86.41Q281.41 87.25 280.27 87.71Q279.13 88.16 277.61 88.16ZM309.61 88 311.91 76.5H316.56Q318.31 76.5 319.56 77.08Q320.81 77.67 321.47 78.73Q322.14 79.8 322.14 81.25Q322.14 82.78 321.62 84.02Q321.11 85.27 320.17 86.15Q319.22 87.04 317.9 87.52Q316.59 88 314.98 88ZM312.11 86.19H315.04Q316.59 86.19 317.7 85.56Q318.81 84.93 319.4 83.85Q319.99 82.76 319.99 81.38Q319.99 80.44 319.58 79.75Q319.17 79.06 318.36 78.68Q317.55 78.31 316.33 78.31H313.68ZM329.57 81.29H335.3L334.96 83.04H329.23ZM328.75 86.21H335.25L334.89 88H326.27L328.57 76.5H336.96L336.59 78.29H330.33ZM340.36 88 342.66 76.5H344.8L342.86 86.2H348.87L348.5 88ZM353.29 88 355.59 76.5H357.72L355.42 88ZM365.01 88 362.29 76.5H364.49L366.9 86.9H365.54L372.2 76.5H374.42L367.1 88ZM379.99 81.29H385.72L385.37 83.04H379.65ZM379.17 86.21H385.66L385.3 88H376.68L378.98 76.5H387.37L387.01 78.29H380.75ZM390.78 88 393.08 76.5H397.55Q399.63 76.5 400.78 77.42Q401.92 78.33 401.92 79.96Q401.92 81.41 401.25 82.46Q400.59 83.51 399.35 84.07Q398.12 84.64 396.43 84.64H392.68L393.79 83.67L392.93 88ZM398.34 88 395.99 83.83H398.25L400.61 88ZM393.73 83.91 393.01 82.87H396.5Q398.05 82.87 398.91 82.18Q399.76 81.49 399.76 80.17Q399.76 79.23 399.13 78.77Q398.49 78.3 397.32 78.3H393.97L395.08 77.24ZM413.5 88 415.8 76.5H417.54L420.9 84.92L419.98 84.91L426.54 76.5H428.38L426.08 88H424.05L425.72 79.62L426.2 79.64L420.65 86.69H419.68L416.78 79.61L417.19 79.68L415.53 88ZM438.02 88.16Q436.29 88.16 435.05 87.54Q433.82 86.92 433.17 85.81Q432.52 84.7 432.52 83.25Q432.52 81.79 433.01 80.54Q433.51 79.28 434.45 78.34Q435.38 77.4 436.67 76.87Q437.97 76.34 439.56 76.34Q441.29 76.34 442.53 76.96Q443.76 77.58 444.41 78.69Q445.06 79.8 445.06 81.25Q445.06 82.71 444.57 83.96Q444.07 85.22 443.13 86.16Q442.2 87.1 440.91 87.63Q439.61 88.16 438.02 88.16ZM438.21 86.3Q439.29 86.3 440.16 85.91Q441.03 85.52 441.65 84.84Q442.26 84.15 442.59 83.26Q442.91 82.37 442.91 81.38Q442.91 80.44 442.51 79.72Q442.1 79 441.31 78.6Q440.53 78.2 439.38 78.2Q438.3 78.2 437.42 78.59Q436.55 78.98 435.93 79.66Q435.32 80.35 434.99 81.24Q434.67 82.13 434.67 83.12Q434.67 84.06 435.07 84.78Q435.48 85.5 436.27 85.9Q437.06 86.3 438.21 86.3ZM449.2 88 451.5 76.5H455.97Q458.05 76.5 459.19 77.42Q460.33 78.33 460.33 79.96Q460.33 81.41 459.67 82.46Q459.01 83.51 457.77 84.07Q456.54 84.64 454.85 84.64H451.09L452.2 83.67L451.34 88ZM456.76 88 454.41 83.83H456.67L459.02 88ZM452.15 83.91 451.43 82.87H454.92Q456.47 82.87 457.32 82.18Q458.18 81.49 458.18 80.17Q458.18 79.23 457.55 78.77Q456.91 78.3 455.74 78.3H452.39L453.5 77.24ZM467.6 81.29H473.33L472.98 83.04H467.26ZM466.78 86.21H473.27L472.91 88H464.29L466.59 76.5H474.98L474.62 78.29H468.36Z"/><circle fill="#EA580C" class="bb-accent" cx="296.61" cy="82.25" r="3.6"/></svg></a>
+  <nav class="nav-links" id="navlinks" aria-label="Main"><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#calc">Try the calculator</a><a href="#trust">Trust</a><a href="#faq">FAQ</a></nav>
+  <div class="nav-cta"><button class="btn ghost s" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle theme">Theme</button><button class="btn ghost s hide-m" id="loginBtn">Log in</button><a class="btn s" href="/app">Open the app</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="container hero-grid">
+  <div>
+    <span class="eyebrow"><svg class="ic" style="width:16px;height:16px"><use href="#i-truck"/></svg>Shared truck space for small exporters</span>
+    <h1>Fill every <em>box.</em></h1>
+    <p class="lead">BoxBhar is a verified marketplace where small exporters and MSME shippers book only the space they need on a truck already going their way, and transporters fill every truck they send out.</p>
+    <div class="hero-cta"><a class="btn lg" href="/app">Find truck space <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn lg ghost" href="/app">List your truck</a></div>
+    <div class="chips"><span><svg class="ic"><use href="#i-shield"/></svg>Verified transporters</span><span><svg class="ic"><use href="#i-qr"/></svg>Digital lorry receipt</span><span><svg class="ic"><use href="#i-lock"/></svg>Protected payments</span></div>
+  </div>
+  <div class="demo" aria-labelledby="dh">
+    <h3 id="dh">How much of a truck do you need?</h3>
+    <p class="sub">Slide to set your shipment size in cubic metres (CBM).</p>
+    <div class="seg" role="group" aria-label="Booking style"><button id="m-whole" aria-pressed="false">Book a whole truck</button><button id="m-share" aria-pressed="true">Share a truck</button></div>
+    <div class="truck-wrap"><div class="truck" id="tr" role="img" aria-label="Truck space diagram"></div><div class="cab" aria-hidden="true"></div></div>
+    <div class="wheels" aria-hidden="true"><i></i><i></i><i></i></div>
+    <label for="cbm" style="margin-top:16px;display:flex;justify-content:space-between"><span>Your cargo</span><span><b id="cv">4</b> CBM</span></label>
+    <input type="range" id="cbm" min="1" max="15" value="4">
+    <div class="readout"><div><b id="r1">0%</b><span>of the truck is working</span></div><div><b id="r2">0</b><span id="r2l">CBM still open</span></div></div>
+    <p class="cap-note" id="cap"></p>
+  </div>
+</div></section>
+
+<section class="sec problem" id="problem"><div class="container">
+  <div class="sec-head"><span class="eyebrow">The problem</span><h2>Small exporters are stuck with big trucks</h2><p>A typical small shipment is 2 to 15 CBM. A whole truck is far more than that, so exporters pay for empty space or wait for someone to club their load.</p></div>
+  <div class="grid g4">
+    <div class="fcard"><div class="icon-b r"><svg class="ic"><use href="#i-eye"/></svg></div><h3>No visibility</h3><p>Brokers and transporters are reached one call or WhatsApp at a time. Nobody sees which truck on the route has space.</p></div>
+    <div class="fcard"><div class="icon-b"><svg class="ic"><use href="#i-box"/></svg></div><h3>Paying for air</h3><p>Booking a whole truck for a few cubic metres means paying for space that travels empty.</p></div>
+    <div class="fcard"><div class="icon-b y"><svg class="ic"><use href="#i-clock"/></svg></div><h3>Waiting</h3><p>Clubbed loads sit until the transporter finds enough cargo to make the trip worthwhile.</p></div>
+    <div class="fcard"><div class="icon-b t"><svg class="ic"><use href="#i-x"/></svg></div><h3>Lost orders</h3><p>Some exporters turn small orders down because shipping them is too much trouble. Transporters lose too: part-empty trucks and costly load hunting.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="how"><div class="container">
+  <div class="sec-head"><span class="eyebrow">How it works</span><h2>One booking, from pickup to drop-off</h2><p>BoxBhar is a marketplace, not a carrier. Verified transporters carry the cargo and issue the lorry receipt.</p></div>
+  <div class="tabs-w" role="tablist" aria-label="Choose your role"><button role="tab" id="tb-t" aria-selected="true" data-r="t">I’m a trader</button><button role="tab" id="tb-l" aria-selected="false" data-r="l">I’m a transporter</button><button role="tab" id="tb-d" aria-selected="false" data-r="d">I’m a driver</button></div>
+  <ol class="flow" id="flow" role="tabpanel" aria-live="polite"></ol>
+</div></section>
+
+<section class="sec" id="calc"><div class="container calc">
+  <div>
+    <span class="eyebrow">Try it yourself</span><h2>See how your shipment is measured</h2>
+    <p style="color:var(--muted);font-size:18px;margin-top:12px">Light, bulky cargo takes up more of a truck than its weight suggests. BoxBhar measures both and uses the larger one, so everyone knows what a shipment really occupies.</p>
+    <ul class="check"><li><svg class="ic"><use href="#i-check"/></svg><span><b>Volumetric weight</b> = length × width × height (cm) ÷ 6000, for each box.</span></li><li><svg class="ic"><use href="#i-check"/></svg><span><b>Chargeable weight</b> = the largest of actual weight, volumetric weight and the trip’s minimum.</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>The driver confirms the real weight at loading, so there are no surprises later.</span></li></ul>
+  </div>
+  <div class="calc-card"><h3>Weight calculator</h3><p class="mut">Enter one box size and how many you have.</p>
+    <div class="g" style="margin-top:6px">
+      <div><label for="c_l">Length (cm)</label><input id="c_l" type="number" value="50" min="1"></div><div><label for="c_w">Width (cm)</label><input id="c_w" type="number" value="40" min="1"></div>
+      <div><label for="c_h">Height (cm)</label><input id="c_h" type="number" value="30" min="1"></div><div><label for="c_q">Number of boxes</label><input id="c_q" type="number" value="10" min="1"></div>
+      <div><label for="c_kg">Actual weight (kg)</label><input id="c_kg" type="number" value="80" min="0"></div><div><label for="c_min">Trip minimum (kg)</label><input id="c_min" type="number" value="100" min="0"></div>
+    </div>
+    <div class="res" aria-live="polite"><span class="mut" style="color:var(--on-steel-mut)">Chargeable weight</span><div class="big" id="o_c">100 kg</div><p id="o_t"></p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="features"><div class="container">
+  <div class="sec-head"><span class="eyebrow">What you get</span><h2>Built for trust on every trip</h2></div>
+  <div class="grid g3">
+    <div class="fcard"><div class="icon-b t"><svg class="ic"><use href="#i-board"/></svg></div><h3>Live space board</h3><p>Every truck shows its route, departure time, cutoff and free weight and volume, updated live.</p></div>
+    <div class="fcard"><div class="icon-b g"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Verified transporters</h3><p>Approved only after document checks and a vehicle inspection. Unverified trucks never appear in search.</p></div>
+    <div class="fcard"><div class="icon-b"><svg class="ic"><use href="#i-lock"/></svg></div><h3>Protected payments</h3><p>Hold your space with a small token, pay the balance before dispatch. Transporters are paid in stages as cargo moves.</p></div>
+    <div class="fcard"><div class="icon-b y"><svg class="ic"><use href="#i-doc"/></svg></div><h3>e-Way bill checks</h3><p>Pickup is unlocked only after your e-Way bill is in, protecting shared loads from being held up on the road.</p></div>
+    <div class="fcard"><div class="icon-b t"><svg class="ic"><use href="#i-qr"/></svg></div><h3>Digital lorry receipt</h3><p>An LR with a verification QR is created when your cargo is loaded. Print it or save it as a PDF.</p></div>
+    <div class="fcard"><div class="icon-b r"><svg class="ic"><use href="#i-chat"/></svg></div><h3>Chat on every booking</h3><p>One private chat per booking. Contact details stay hidden until your space is locked.</p></div>
+    <div class="fcard"><div class="icon-b g"><svg class="ic"><use href="#i-gauge"/></svg></div><h3>Accuracy score</h3><p>Checks what a transporter listed against what actually happened. Low scores lose ranking and listings.</p></div>
+    <div class="fcard"><div class="icon-b"><svg class="ic"><use href="#i-globe"/></svg></div><h3>English, Hindi, Marathi</h3><p>The driver page works in all three languages and is built for slow mobile connections.</p></div>
+    <div class="fcard"><div class="icon-b y"><svg class="ic"><use href="#i-eye"/></svg></div><h3>Proof at every step</h3><p>OTPs at pickup and delivery, loading photos and a signed delivery receipt create a clear record.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="board"><div class="container">
+  <div class="sec-head"><span class="eyebrow">Cluster pooling</span><h2>Share a truck with exporters near you</h2><p>Small exporters from one area share one truck, booked by the CBM, so every truck leaves full. Here is what a listing looks like.</p></div>
+  <div class="board" aria-label="Example truck listings">
+    <div class="trow"><div><b>Pune MIDC → JNPT</b><div class="mut">Closed container · door pickup</div></div><div><span class="badge g">Verified Accurate</span><div class="mut">Departs tomorrow, 6:00 pm</div></div><div><div class="mini" aria-hidden="true"><i style="width:60%"></i></div><div class="mut" style="margin-top:4px">18 of 30 CBM booked</div></div><span class="badge">Example</span></div>
+    <div class="trow"><div><b>Nashik → JNPT</b><div class="mut">Open body · hub to hub</div></div><div><span class="badge">Verified LSP</span><div class="mut">Departs Saturday, 9:00 pm</div></div><div><div class="mini" aria-hidden="true"><i style="width:35%"></i></div><div class="mut" style="margin-top:4px">11 of 30 CBM booked</div></div><span class="badge">Example</span></div>
+    <div class="trow"><div><b>Kolhapur → Pipavav</b><div class="mut">Closed container · door pickup</div></div><div><span class="badge g">Verified Accurate</span><div class="mut">Departs Monday, 4:00 pm</div></div><div><div class="mini" aria-hidden="true"><i style="width:85%"></i></div><div class="mut" style="margin-top:4px">31 of 36 CBM booked</div></div><span class="badge">Example</span></div>
+  </div>
+  <p class="fine">Illustrative examples, not live listings. We are starting with truck routes in Western Maharashtra.</p>
+</div></section>
+
+<section class="sec dark" id="trust"><div class="container split">
+  <div>
+    <span class="eyebrow" style="color:#FF9C7E">Trust and safety</span><h2>Honest listings, scored</h2>
+    <p style="color:var(--on-steel-mut);font-size:18px;margin-top:12px">Every transporter has a data accuracy score from 0 to 100. Above 85 earns a “Verified Accurate” badge and better placement. Below 50, listings are paused.</p>
+    <ul class="check"><li><svg class="ic"><use href="#i-check"/></svg><span>Documents checked and vehicles inspected before the first trip is published.</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Cancelling a booked trip lowers a transporter’s score right away.</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Weight disagreements go to a BoxBhar team member, with photos as evidence.</span></li></ul>
+  </div>
+  <div class="score-card"><h3>How the score is built</h3><p class="mut">Weights used for every transporter.</p>
+    <div class="meter"><div><span>Capacity accuracy</span><i style="--w:40%"></i><b>40%</b></div><div><span>Punctuality</span><i style="--w:35%"></i><b>35%</b></div><div><span>Fulfilment</span><i style="--w:25%"></i><b>25%</b></div></div>
+    <p class="fine">Capacity accuracy compares listed space with the load actually accepted. Punctuality compares departure with the published time. Fulfilment penalises cancellations.</p></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="container" style="max-width:820px">
+  <div class="sec-head"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
+  <details class="faq"><summary>Is BoxBhar a transport company?</summary><p>No. BoxBhar is a marketplace. Verified transporters carry your cargo and issue the lorry receipt. We provide the live space board, payments, compliance checks and support.</p></details>
+  <details class="faq"><summary>Who can use it?</summary><p>Traders (exporters, importers and domestic MSME shippers) who ship a few cubic metres at a time, and transporters with space on trucks they already run.</p></details>
+  <details class="faq"><summary>How do I know a transporter is genuine?</summary><p>Every transporter passes document checks and a vehicle inspection before publishing trips, and carries a public accuracy score that affects their ranking.</p></details>
+  <details class="faq"><summary>How does payment work?</summary><p>You hold your space with a small token. The balance is paid online before the truck leaves, after the driver records the real weight. Transporters are paid in stages as cargo is loaded and delivered.</p></details>
+  <details class="faq"><summary>Do I need an e-Way bill?</summary><p>For consignments above the statutory value, yes. Pickup is unlocked only after it is uploaded, which protects you and the other exporters sharing the truck.</p></details>
+  <details class="faq"><summary>What can I ship?</summary><p>Non-hazardous, non-restricted commercial goods that comply with national transport laws. You confirm this declaration at booking.</p></details>
+  <details class="faq"><summary>Which routes are covered?</summary><p>We are starting with road routes in Western Maharashtra and will add more export hubs over time. Sea, rail and air are planned for later.</p></details>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="container"><div class="cta-band">
+  <h2>Ready to fill every box?</h2><p>Log in with your mobile number, or chat with our team if you would like to know more before you start.</p>
+  <div class="row"><a class="btn lg" href="/app">Open the app</a><button class="btn lg ghost" id="cta2">Talk to us</button></div>
+</div></div></section>
+</main>
+
+<footer class="site"><div class="container">
+  <div class="foot">
+    <div><a class="logo" href="/" style="margin-bottom:12px" aria-label="BoxBhar home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 479 100" role="img" aria-label="BoxBhar"><path fill="#EA580C" class="bb-accent" d="M18 19L32 5H38V54C32 57 25 58.5 18 59Z"/><path fill="currentColor" d="M42 5H77L94 21V37L82 47L68 45L78 35V27L70 20H42Z"/><path fill="currentColor" d="M18 62C40 59 55 47 77 49C60 57 52 74 43 95H30L18 83ZM25 82L31 75L35 77L30 86ZM36 70L43 63L46 65L41 73ZM48 59L56 54L58 56L52 62Z" fill-rule="evenodd"/><path fill="#EA580C" class="bb-accent" d="M81 50C65 60 57 76 48 95H60C67 78 73 64 91 54Z"/><path fill="currentColor" d="M64 95H79L96 80V63L90 57L79 64L83 69V74L74 81H69Z"/><path fill="currentColor" d="M117.23 60 128.03 6H155.33Q164.55 6 169.3 9.26Q174.05 12.52 174.05 18.62Q174.05 23.66 171.28 27.13Q168.51 30.6 163.8 32.4Q159.09 34.2 153.23 34.2L155.4 30.56Q162.89 30.56 167.29 33.77Q171.68 36.98 171.68 42.87Q171.68 48.71 168.39 52.52Q165.11 56.33 159.52 58.16Q153.93 60 146.94 60ZM134.51 49H147.82Q151.79 49 154.15 47.38Q156.51 45.76 156.51 42.57Q156.51 40.15 154.72 39.07Q152.94 38 150.16 38H135.41L137.49 27.47H149.82Q152.5 27.47 154.37 26.75Q156.23 26.03 157.17 24.64Q158.11 23.25 158.11 21.26Q158.11 19.06 156.42 18.03Q154.73 17 151.7 17H140.89ZM198.58 60.68Q191.95 60.68 187.02 58.31Q182.09 55.94 179.39 51.66Q176.7 47.38 176.7 41.66Q176.7 34.72 180.01 29.25Q183.32 23.79 189.11 20.64Q194.91 17.49 202.35 17.49Q209.04 17.49 213.94 19.84Q218.84 22.2 221.54 26.45Q224.24 30.7 224.24 36.5Q224.24 43.42 220.93 48.9Q217.62 54.37 211.86 57.52Q206.1 60.68 198.58 60.68ZM199.44 49.01Q202.4 49.01 204.62 47.54Q206.85 46.07 208.12 43.42Q209.4 40.76 209.4 37.21Q209.4 33.76 207.35 31.46Q205.29 29.15 201.5 29.15Q198.61 29.15 196.35 30.62Q194.09 32.09 192.81 34.74Q191.54 37.4 191.54 40.96Q191.54 44.61 193.61 46.81Q195.69 49.01 199.44 49.01ZM220.98 60 245.73 34.63 243.74 42.01 230.87 18.16H246.2L254.18 33.44L247.43 33.41L261.72 18.16H277.82L254.13 42.79L255.41 35.13L268.95 60H253.4L245.25 44.27L252.19 44.3L237.61 60Z"/><path fill="#EA580C" class="bb-accent" d="M274.11 60 284.91 6H312.21Q321.42 6 326.17 9.26Q330.93 12.52 330.93 18.62Q330.93 23.66 328.15 27.13Q325.38 30.6 320.67 32.4Q315.97 34.2 310.1 34.2L312.28 30.56Q319.76 30.56 324.16 33.77Q328.56 36.98 328.56 42.87Q328.56 48.71 325.27 52.52Q321.98 56.33 316.39 58.16Q310.8 60 303.81 60ZM291.39 49H304.69Q308.66 49 311.02 47.38Q313.38 45.76 313.38 42.57Q313.38 40.15 311.6 39.07Q309.82 38 307.04 38H292.28L294.36 27.47H306.7Q309.38 27.47 311.24 26.75Q313.11 26.03 314.05 24.64Q314.99 23.25 314.99 21.26Q314.99 19.06 313.3 18.03Q311.61 17 308.58 17H297.77ZM366.73 17.49Q371.87 17.49 375.61 19.67Q379.36 21.86 380.97 26.17Q382.58 30.48 381.29 36.87L376.68 60H362.03L366.37 38.28Q367.18 34.26 365.84 32.1Q364.5 29.94 360.89 29.94Q357.12 29.94 354.59 32.24Q352.06 34.55 351.06 39.33L346.9 60H332.25L343.66 2.76H358.32L352.92 29.83L350.22 26.53Q353.21 21.84 357.64 19.66Q362.08 17.49 366.73 17.49ZM404.46 60.68Q399.98 60.68 395.92 58.45Q391.86 56.22 389.34 51.97Q386.81 47.72 386.81 41.66Q386.81 36.42 388.58 32.02Q390.34 27.62 393.48 24.35Q396.61 21.09 400.72 19.29Q404.83 17.49 409.53 17.49Q414.56 17.49 418.22 19.44Q421.88 21.4 423.6 25.79Q425.31 30.17 424.4 37.52Q423.66 44.6 421.06 49.82Q418.47 55.05 414.3 57.86Q410.13 60.68 404.46 60.68ZM409.56 48.91Q412.52 48.91 414.74 47.44Q416.96 45.97 418.24 43.34Q419.51 40.71 419.51 37.21Q419.51 33.6 417.44 31.43Q415.36 29.25 411.61 29.25Q408.73 29.25 406.47 30.73Q404.21 32.2 402.93 34.82Q401.66 37.45 401.66 40.96Q401.66 44.56 403.73 46.73Q405.81 48.91 409.56 48.91ZM415.77 60 417.2 52.97 419.95 39.15 421.86 25.38 423.3 18.16H437.96L429.62 60ZM438.55 60 446.89 18.16H460.73L458.37 30.05L457.01 26.65Q459.73 21.64 464.3 19.56Q468.87 17.49 474.98 17.49L472.38 30.69Q471.46 30.56 470.7 30.49Q469.93 30.43 469.1 30.43Q464.3 30.43 461.27 32.73Q458.24 35.03 457.19 40.22L453.21 60Z"/><path fill="currentColor" d="M121.69 88.16Q120.79 88.16 119.94 87.99Q119.09 87.81 118.39 87.5Q117.69 87.2 117.23 86.82L118.14 85.14Q118.62 85.53 119.23 85.81Q119.84 86.09 120.51 86.24Q121.19 86.39 121.89 86.39Q122.73 86.39 123.35 86.2Q123.97 86 124.31 85.64Q124.65 85.27 124.65 84.76Q124.65 84.3 124.33 84.01Q124.01 83.73 123.5 83.54Q122.99 83.35 122.37 83.18Q121.75 83.01 121.13 82.79Q120.51 82.57 119.99 82.23Q119.48 81.89 119.16 81.37Q118.85 80.84 118.85 80.04Q118.85 78.91 119.48 78.08Q120.11 77.25 121.24 76.79Q122.37 76.34 123.86 76.34Q124.97 76.34 125.97 76.58Q126.97 76.83 127.69 77.31L126.87 79Q126.22 78.56 125.42 78.34Q124.61 78.11 123.74 78.11Q122.88 78.11 122.26 78.32Q121.64 78.54 121.31 78.92Q120.98 79.3 120.96 79.81Q120.96 80.27 121.27 80.57Q121.58 80.86 122.1 81.06Q122.61 81.25 123.23 81.43Q123.85 81.6 124.47 81.81Q125.09 82.03 125.61 82.35Q126.13 82.67 126.45 83.17Q126.77 83.68 126.77 84.43Q126.77 85.57 126.13 86.41Q125.5 87.25 124.35 87.71Q123.21 88.16 121.69 88.16ZM141.72 76.5H143.86L141.56 88H139.42ZM133.48 88H131.35L133.65 76.5H135.78ZM140.58 83.07H134.32L134.67 81.25H140.95ZM146.11 88 153.59 76.5H155.7L158.57 88H156.44L154.04 77.6H154.9L148.4 88ZM149.04 85.34 149.94 83.66H156.14L156.41 85.34ZM163.14 88 165.44 76.5H169.91Q171.99 76.5 173.13 77.42Q174.28 78.33 174.28 79.96Q174.28 81.41 173.61 82.46Q172.95 83.51 171.71 84.07Q170.48 84.64 168.79 84.64H165.03L166.14 83.67L165.28 88ZM170.7 88 168.35 83.83H170.61L172.96 88ZM166.09 83.91 165.37 82.87H168.86Q170.41 82.87 171.26 82.18Q172.12 81.49 172.12 80.17Q172.12 79.23 171.49 78.77Q170.85 78.3 169.68 78.3H166.33L167.44 77.24ZM181.54 81.29H187.27L186.92 83.04H181.2ZM180.72 86.21H187.21L186.85 88H178.23L180.53 76.5H188.92L188.56 78.29H182.3ZM202.28 88 204.21 78.3H200.4L200.77 76.5H210.52L210.16 78.3H206.35L204.41 88ZM212.93 88 215.23 76.5H219.7Q221.79 76.5 222.93 77.42Q224.07 78.33 224.07 79.96Q224.07 81.41 223.4 82.46Q222.74 83.51 221.5 84.07Q220.27 84.64 218.58 84.64H214.83L215.94 83.67L215.08 88ZM220.49 88 218.14 83.83H220.4L222.76 88ZM215.88 83.91 215.16 82.87H218.65Q220.2 82.87 221.06 82.18Q221.92 81.49 221.92 80.17Q221.92 79.23 221.28 78.77Q220.64 78.3 219.47 78.3H216.12L217.23 77.24ZM233.12 88.16Q231.48 88.16 230.4 87.52Q229.33 86.88 228.89 85.73Q228.45 84.57 228.77 82.98L230.06 76.5H232.19L230.9 82.96Q230.57 84.63 231.22 85.47Q231.87 86.3 233.33 86.3Q234.7 86.3 235.54 85.5Q236.37 84.7 236.72 82.95L238.01 76.5H240.11L238.79 83.09Q238.29 85.63 236.86 86.89Q235.43 88.16 233.12 88.16ZM249.57 88.16Q247.83 88.16 246.57 87.54Q245.32 86.92 244.66 85.81Q243.99 84.71 243.99 83.25Q243.99 81.8 244.49 80.54Q245 79.28 245.93 78.34Q246.87 77.4 248.17 76.87Q249.47 76.34 251.08 76.34Q252.57 76.34 253.7 76.83Q254.84 77.32 255.44 78.25L253.9 79.55Q253.43 78.89 252.69 78.55Q251.95 78.2 250.93 78.2Q249.83 78.2 248.94 78.59Q248.05 78.97 247.43 79.65Q246.8 80.33 246.47 81.23Q246.14 82.12 246.14 83.12Q246.14 84.06 246.55 84.78Q246.96 85.5 247.77 85.9Q248.57 86.3 249.74 86.3Q250.71 86.3 251.54 85.96Q252.36 85.63 253.01 84.95L254.27 86.31Q253.43 87.26 252.22 87.71Q251.01 88.16 249.57 88.16ZM261.28 85.25 261.56 82.73 268.71 76.5H271.4L265.26 81.84L263.89 82.98ZM258.78 88 261.08 76.5H263.2L260.9 88ZM266.94 88 263.42 82.76 264.88 81.31 269.33 88ZM277.61 88.16Q276.71 88.16 275.86 87.99Q275.01 87.81 274.31 87.5Q273.61 87.2 273.15 86.82L274.06 85.14Q274.54 85.53 275.15 85.81Q275.75 86.09 276.43 86.24Q277.11 86.39 277.8 86.39Q278.64 86.39 279.27 86.2Q279.89 86 280.23 85.64Q280.56 85.27 280.56 84.76Q280.56 84.3 280.25 84.01Q279.93 83.73 279.42 83.54Q278.9 83.35 278.28 83.18Q277.66 83.01 277.04 82.79Q276.42 82.57 275.91 82.23Q275.4 81.89 275.08 81.37Q274.76 80.84 274.76 80.04Q274.76 78.91 275.4 78.08Q276.03 77.25 277.16 76.79Q278.29 76.34 279.78 76.34Q280.89 76.34 281.89 76.58Q282.89 76.83 283.61 77.31L282.79 79Q282.14 78.56 281.33 78.34Q280.53 78.11 279.66 78.11Q278.8 78.11 278.18 78.32Q277.56 78.54 277.23 78.92Q276.9 79.3 276.88 79.81Q276.88 80.27 277.19 80.57Q277.5 80.86 278.02 81.06Q278.53 81.25 279.15 81.43Q279.77 81.6 280.39 81.81Q281.01 82.03 281.53 82.35Q282.05 82.67 282.37 83.17Q282.68 83.68 282.68 84.43Q282.68 85.57 282.05 86.41Q281.41 87.25 280.27 87.71Q279.13 88.16 277.61 88.16ZM309.61 88 311.91 76.5H316.56Q318.31 76.5 319.56 77.08Q320.81 77.67 321.47 78.73Q322.14 79.8 322.14 81.25Q322.14 82.78 321.62 84.02Q321.11 85.27 320.17 86.15Q319.22 87.04 317.9 87.52Q316.59 88 314.98 88ZM312.11 86.19H315.04Q316.59 86.19 317.7 85.56Q318.81 84.93 319.4 83.85Q319.99 82.76 319.99 81.38Q319.99 80.44 319.58 79.75Q319.17 79.06 318.36 78.68Q317.55 78.31 316.33 78.31H313.68ZM329.57 81.29H335.3L334.96 83.04H329.23ZM328.75 86.21H335.25L334.89 88H326.27L328.57 76.5H336.96L336.59 78.29H330.33ZM340.36 88 342.66 76.5H344.8L342.86 86.2H348.87L348.5 88ZM353.29 88 355.59 76.5H357.72L355.42 88ZM365.01 88 362.29 76.5H364.49L366.9 86.9H365.54L372.2 76.5H374.42L367.1 88ZM379.99 81.29H385.72L385.37 83.04H379.65ZM379.17 86.21H385.66L385.3 88H376.68L378.98 76.5H387.37L387.01 78.29H380.75ZM390.78 88 393.08 76.5H397.55Q399.63 76.5 400.78 77.42Q401.92 78.33 401.92 79.96Q401.92 81.41 401.25 82.46Q400.59 83.51 399.35 84.07Q398.12 84.64 396.43 84.64H392.68L393.79 83.67L392.93 88ZM398.34 88 395.99 83.83H398.25L400.61 88ZM393.73 83.91 393.01 82.87H396.5Q398.05 82.87 398.91 82.18Q399.76 81.49 399.76 80.17Q399.76 79.23 399.13 78.77Q398.49 78.3 397.32 78.3H393.97L395.08 77.24ZM413.5 88 415.8 76.5H417.54L420.9 84.92L419.98 84.91L426.54 76.5H428.38L426.08 88H424.05L425.72 79.62L426.2 79.64L420.65 86.69H419.68L416.78 79.61L417.19 79.68L415.53 88ZM438.02 88.16Q436.29 88.16 435.05 87.54Q433.82 86.92 433.17 85.81Q432.52 84.7 432.52 83.25Q432.52 81.79 433.01 80.54Q433.51 79.28 434.45 78.34Q435.38 77.4 436.67 76.87Q437.97 76.34 439.56 76.34Q441.29 76.34 442.53 76.96Q443.76 77.58 444.41 78.69Q445.06 79.8 445.06 81.25Q445.06 82.71 444.57 83.96Q444.07 85.22 443.13 86.16Q442.2 87.1 440.91 87.63Q439.61 88.16 438.02 88.16ZM438.21 86.3Q439.29 86.3 440.16 85.91Q441.03 85.52 441.65 84.84Q442.26 84.15 442.59 83.26Q442.91 82.37 442.91 81.38Q442.91 80.44 442.51 79.72Q442.1 79 441.31 78.6Q440.53 78.2 439.38 78.2Q438.3 78.2 437.42 78.59Q436.55 78.98 435.93 79.66Q435.32 80.35 434.99 81.24Q434.67 82.13 434.67 83.12Q434.67 84.06 435.07 84.78Q435.48 85.5 436.27 85.9Q437.06 86.3 438.21 86.3ZM449.2 88 451.5 76.5H455.97Q458.05 76.5 459.19 77.42Q460.33 78.33 460.33 79.96Q460.33 81.41 459.67 82.46Q459.01 83.51 457.77 84.07Q456.54 84.64 454.85 84.64H451.09L452.2 83.67L451.34 88ZM456.76 88 454.41 83.83H456.67L459.02 88ZM452.15 83.91 451.43 82.87H454.92Q456.47 82.87 457.32 82.18Q458.18 81.49 458.18 80.17Q458.18 79.23 457.55 78.77Q456.91 78.3 455.74 78.3H452.39L453.5 77.24ZM467.6 81.29H473.33L472.98 83.04H467.26ZM466.78 86.21H473.27L472.91 88H464.29L466.59 76.5H474.98L474.62 78.29H468.36Z"/><circle fill="#EA580C" class="bb-accent" cx="296.61" cy="82.25" r="3.6"/></svg></a><p>Fill every box. A verified marketplace for shared truck space.</p></div>
+    <div><h4>Product</h4><a href="#how">How it works</a><a href="#calc">Weight calculator</a><a href="#trust">Trust and safety</a></div>
+    <div><h4>Use BoxBhar</h4><a href="/app">Traders and transporters</a><a href="/driver">Driver page</a><a href="#faq">FAQ</a></div>
+    <div><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+  <div class="foot-bot">© BoxBhar. Started at IIT Bombay IDEAS Level 1. Figures such as the number of exporting MSMEs are approximate.</div>
+</div></footer>
+
+<button class="btn" id="chatBtn"><svg class="ic"><use href="#i-chat"/></svg>Chat with us</button>
+<div id="chat" hidden role="dialog" aria-label="Chat with BoxBhar">
+  <div class="ch"><strong>Chat with BoxBhar<small>We reply here. Come back any time.</small></strong><button id="chatX" aria-label="Close chat">×</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <div class="cf-note">Your message goes to the BoxBhar team.</div>
+  <form class="cf" id="cf"><input id="ci" placeholder="Type your message" aria-label="Message" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</div>
+
+<div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <h3 id="mt">Log in</h3>
+  <div id="s1"><p class="mut">Enter your mobile number. We’ll send a one-time code.</p>
+    <label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national">
+    <p class="err" id="e1"></p><div class="row" style="margin-top:12px"><button class="btn" id="send">Send code</button><button class="btn l" data-close>Cancel</button></div></div>
+  <div id="s2" hidden><p class="mut">Enter the 6-digit code for <b id="shown"></b>.</p>
+    <label for="otp">Verification code</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+    <div class="hint" id="hint"></div><p class="err" id="e2"></p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="verify">Verify</button><button class="btn l" id="resend">Resend</button><button class="btn l" id="back">Change number</button></div></div>
+  <div id="s3" hidden><p>You’re logged in. You can chat with the BoxBhar team, or open the app to book space or list a truck.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="goChat">Open chat</button><a class="btn l" href="/app">Open the app</a><button class="btn l" data-close>Close</button></div></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+let user=null,token=null,wantChat=false,pollT=null,firstSlide=true,whole=false;
+
+/* ---- hero demo ---- */
+const others=[6,4,2,2],CAP=30,COL=['#12587F','#7A5400','#0B6E52','#39424B'],sum=others.reduce((a,b)=>a+b,0);
+function drawTruck(){
+  const c=+$('#cbm').value;$('#cv').textContent=c;const t=$('#tr');
+  if(whole){
+    t.innerHTML=`<span class="you" style="flex:${c}">${c}</span><span class="empty" style="flex:${CAP-c}">Empty space, still paid for</span>`;
+    $('#r1').textContent=Math.round(c/CAP*100)+'%';$('#r2').textContent=CAP-c;$('#r2l').textContent='CBM travelling empty';
+    $('#cap').textContent=`Only ${c} of 30 CBM is working. The rest of the truck travels empty.`;
+  }else{
+    const left=CAP-sum-c;
+    t.innerHTML=others.map((v,i)=>`<span style="flex:${v};background:${COL[i]}">${v}</span>`).join('')+`<span class="you" style="flex:${c}">You ${c}</span><span class="empty" style="flex:${Math.max(left,0)}">${left>3?'Open':''}</span>`;
+    $('#r1').textContent=Math.round((sum+c)/CAP*100)+'%';$('#r2').textContent=Math.max(left,0);$('#r2l').textContent='CBM still open';
+    $('#cap').textContent=`Your ${c} CBM sits beside four other small exporters. ${Math.max(left,0)} CBM is still open for more bookings, so the truck leaves nearly full.`;
+  }
+}
+function setMode(w){whole=w;$('#m-whole').setAttribute('aria-pressed',w);$('#m-share').setAttribute('aria-pressed',!w);drawTruck()}
+$('#m-whole').onclick=()=>setMode(true);$('#m-share').onclick=()=>setMode(false);
+$('#cbm').oninput=()=>{if(firstSlide){firstSlide=false;track('slider')}drawTruck()};drawTruck();
+
+/* ---- how it works ---- */
+const FLOW={t:[['Create your account','Register with your phone, GSTIN and PAN. Matching records are verified in about a minute.'],['Find space','Search by route, dates, weight and volume. See departure times and each transporter’s score.'],['Hold your space','Enter your boxes, see the weight that counts, and lock the space with a small token.'],['Load with proof','Add your e-Way bill. The driver confirms the pickup OTP, photographs the cargo and records the weight.'],['Track to delivery','Pay the balance before dispatch. Delivery is confirmed with an OTP and a signed receipt.']],
+l:[['Apply and get verified','Create a transporter account and add your documents. BoxBhar checks them and inspects your vehicles.'],['Add your fleet','Register each vehicle with its capacity, insurance and papers.'],['Publish trips','Set route, departure, booking cutoff, space in kg and CBM, and your terms.'],['Receive bookings','Space is held and locked automatically. Chat with traders about each booking.'],['Get paid in stages','An advance is released when cargo is loaded. The rest follows delivery with a signed receipt.']],
+d:[['Get assigned','Your transporter adds your mobile number to a trip. Log in with a one-time code.'],['Pickup OTP','Enter the 4-digit code the trader gives you at loading.'],['Photos and weight','Take 2 to 4 photos of the cargo in the vehicle and enter the real weight.'],['Deliver with OTP','Enter the 4-digit code from the person receiving the goods.'],['Signed receipt','Take a photo of the signed delivery receipt. Done.']]};
+function flow(r){$('#flow').innerHTML=FLOW[r].map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');document.querySelectorAll('.tabs-w button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===r))}
+document.querySelectorAll('.tabs-w button').forEach(b=>b.onclick=()=>flow(b.dataset.r));flow('t');
+
+/* ---- weight calculator ---- */
+function calc(){const n=id=>Math.max(0,+$(id).value||0),l=n('#c_l'),w=n('#c_w'),h=n('#c_h'),q=n('#c_q'),kg=n('#c_kg'),mn=n('#c_min');
+  const vol=l*w*h/6000*q,ch=Math.max(kg,vol,mn),why=ch===vol&&vol>kg&&vol>=mn?'volume':ch===mn&&mn>kg&&mn>vol?'the trip minimum':'actual weight';
+  $('#o_c').textContent=Math.round(ch*100)/100+' kg';$('#o_t').textContent=`Volumetric weight is ${Math.round(vol*100)/100} kg and actual weight is ${kg} kg. This shipment is measured by ${why}.`}
+['#c_l','#c_w','#c_h','#c_q','#c_kg','#c_min'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* ---- mobile nav ---- */
+$('#burger').onclick=()=>{const o=$('#navlinks').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>{$('#navlinks').classList.remove('open');$('#burger').setAttribute('aria-expanded',false)});
+
+/* ---- login, chat and visitor tracking (talks to the backend) ---- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+async function api(path,opts={}){
+  const h={'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+  const r=await fetch('/api/'+path,{method:opts.body?'POST':'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error||'Something went wrong. Please try again.');e.status=r.status;throw e}
+  return j}
+let vid=store.get('bb_vid');if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/[^a-z0-9-]/gi,'').toLowerCase();store.set('bb_vid',vid)}
+function track(type){fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,visitor:vid}),keepalive:true}).catch(()=>{})}
+track('visit');
+
+function showStep(n){['s1','s2','s3'].forEach((s,i)=>$('#'+s).hidden=i!==n-1);
+  $('#mt').textContent=n===3?'Welcome':n===2?'Verify your number':'Log in'}
+function openLogin(chat){wantChat=!!chat;showStep(user?3:1);$('#ov').hidden=false;setTimeout(()=>$(user?'#goChat':'#ph').focus(),0)}
+function closeLogin(){$('#ov').hidden=true}
+function setUser(p){user=p;$('#loginBtn').textContent='+91 '+p.slice(0,2)+'••••'+p.slice(-2)}
+async function sendCode(){
+  const r=await api('otp/send',{body:{phone:$('#ph').value.trim()}});
+  $('#hint').textContent=r.devCode?`Development mode: no SMS is sent. Your code is ${r.devCode}.`:'We’ve sent a 6-digit code by SMS. It is valid for 5 minutes.';
+  $('#e2').textContent='';$('#otp').value=''}
+$('#loginBtn').onclick=()=>user?toggleChat(true):openLogin(false);
+$('#cta2').onclick=()=>openChat();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeLogin);
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeLogin()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});
+$('#send').onclick=async()=>{const p=$('#ph').value.trim();
+  if(!/^[6-9]\d{9}$/.test(p)){$('#e1').textContent='Enter a valid 10-digit Indian mobile number.';return}
+  $('#e1').textContent='';$('#send').disabled=true;
+  try{await sendCode();$('#shown').textContent='+91 '+p;showStep(2);$('#otp').focus()}catch(e){$('#e1').textContent=e.message}
+  $('#send').disabled=false};
+$('#resend').onclick=async()=>{try{await sendCode();$('#e2').textContent='New code sent.'}catch(e){$('#e2').textContent=e.message}};
+$('#back').onclick=()=>showStep(1);
+$('#verify').onclick=async()=>{
+  try{const r=await api('otp/verify',{body:{phone:$('#ph').value.trim(),code:$('#otp').value.trim()}});
+    token=r.token;store.set('bb_token',token);store.set('bb_phone',$('#ph').value.trim());setUser($('#ph').value.trim());
+    showStep(3);if(wantChat){closeLogin();toggleChat(true)}}
+  catch(e){$('#e2').textContent=e.message}};
+$('#goChat').onclick=()=>{closeLogin();toggleChat(true)};
+
+const msgs=$('#msgs');let lastCount=-1;
+function paint(list){
+  if(list.length===lastCount)return;lastCount=list.length;
+  msgs.textContent='';
+  const all=[{from:'team',text:'Hi! I’m the BoxBhar team. Ask us anything about sharing truck space, verification or payments.'},...list];
+  for(const m of all){const d=document.createElement('div');d.className='m '+(m.from==='visitor'?'u':'t');d.textContent=m.text;msgs.appendChild(d)}
+  msgs.scrollTop=msgs.scrollHeight}
+async function load(){try{paint((await api('chat/messages')).msgs)}catch(e){if(e.status===401)logout()}}
+function logout(){token=null;user=null;store.del('bb_token');store.del('bb_phone');$('#loginBtn').textContent='Log in';toggleChat(false)}
+function toggleChat(o){$('#chat').hidden=!o;clearInterval(pollT);if(o){load();pollT=setInterval(load,4000);$('#ci').focus()}}
+function openChat(){user?toggleChat(true):openLogin(true)}
+$('#chatBtn').onclick=()=>$('#chat').hidden?openChat():toggleChat(false);
+$('#chatX').onclick=()=>toggleChat(false);
+$('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;$('#ci').value='';
+  try{await api('chat/messages',{body:{text:v}});await load()}catch(err){$('#ci').value=v;if(err.status===401)logout();alert(err.message)}};
+
+// Restore a saved session
+token=store.get('bb_token');
+if(token&&store.get('bb_phone')){setUser(store.get('bb_phone'));load()}
+
+/* ---- reveal animations ---- */
+(()=>{
+  const hero=[...document.querySelectorAll('.hero .eyebrow,.hero h1,.hero .lead,.hero-cta,.hero .chips,.hero .demo')];
+  const sc=[...document.querySelectorAll('.sec-head,.fcard,.trow,.calc-card,.score-card,details.faq,.cta-band,#calc>div:first-child,#trust .split>div:first-child')];
+  if(!hero.length&&!sc.length)return;
+  document.documentElement.classList.add('rv');
+  hero.forEach((el,i)=>{el.setAttribute('data-reveal','');el.style.setProperty('--d',(i*60)+'ms')});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.forEach(el=>el.classList.add('in'))));
+  sc.forEach(el=>{
+    el.setAttribute('data-reveal','');
+    if(el.matches('.fcard,.trow,details.faq')){
+      const idx=[...el.parentElement.children].indexOf(el);
+      el.style.setProperty('--d',((idx%4)*65)+'ms');
+    }
+  });
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -28px 0px'});
+    sc.forEach(el=>io.observe(el));
+    const navLinks=[...document.querySelectorAll('#navlinks a[href^="#"]')];
+    const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-35% 0px -55% 0px'});
+    secs.forEach(s=>spy.observe(s));
+  }else{sc.forEach(el=>el.classList.add('in'))}
+})();
+
+/* ---- theme toggle ---- */
+(()=>{
+  const root=document.documentElement,btn=$('#themeBtn');
+  const darkNow=()=>root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
+  const sync=()=>{btn.textContent=darkNow()?'Light':'Dark'};
+  const saved=store.get('bb_theme');if(saved==='light'||saved==='dark')root.dataset.theme=saved;
+  sync();
+  btn.onclick=()=>{const next=darkNow()?'light':'dark';root.dataset.theme=next;store.set('bb_theme',next);sync()};
+})();
+</script>
+</body>
+</html>
