@@ -1,7 +1,7 @@
 // End-to-end check of the MVP spec: node test-mvp.js  (temp database, mock integrations, no SMS or payments)
 const os = require('os'), path = require('path'), assert = require('assert');
 const tmp = path.join(os.tmpdir(), 'bb-mvp-' + Date.now());
-Object.assign(process.env, { DB_FILE: tmp + '.db', UPLOAD_DIR: tmp + '-up', NODE_ENV: 'development', SMS_PROVIDER: 'console', QUIET: '1', ADMIN_PHONES: '9000000001', SETTLE_MINUTES: '0', TEAM_PASSWORD: 'pw-test' });
+Object.assign(process.env, { DB_FILE: tmp + '.db', DATABASE_URL: '', GROQ_API_KEY: '', UPLOAD_DIR: tmp + '-up', NODE_ENV: 'development', SMS_PROVIDER: 'console', QUIET: '1', ADMIN_PHONES: '9000000001', SETTLE_MINUTES: '0', TEAM_PASSWORD: 'pw-test' });
 const L = require('./src/logic'); const app = require('./server');
 let n = 0; const ok = m => console.log('  ok', ++n, m);
 const srv = app.listen(0, async () => {
@@ -51,7 +51,7 @@ const srv = app.listen(0, async () => {
     // ---- hold expiry releases space ----
     const held = race.find(r => r.s === 200).b.id, M = app.locals.mvp;
     assert.equal(M.db.prepare('SELECT free_kg FROM trips WHERE id=?').get(small).free_kg, 50);
-    M.db.prepare('UPDATE bookings SET hold_expires=? WHERE id=?').run(Date.now() - 1, held); M.workers.releaseExpired();
+    M.db.prepare('UPDATE bookings SET hold_expires=? WHERE id=?').run(Date.now() - 1, held); await M.workers.releaseExpired();
     assert.equal(M.db.prepare('SELECT free_kg FROM trips WHERE id=?').get(small).free_kg, 150); assert.equal((await call('GET', '/bookings/' + held, t1)).b.status, 'CANCELLED'); ok('expired 15-minute hold released');
     // ---- main lifecycle ----
     const bk = exp(await call('POST', '/bookings', t1, cargo), 200).id;
