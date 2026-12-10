@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
 import SpecularButton from '../components/SpecularButton';
+import { ThemeButton } from '../components/UI';
 import { formatChatHtml, inr, rawFetch } from '../lib/api';
 
 const FAQS = [
@@ -141,13 +142,7 @@ export default function Landing({ theme, onToggleTheme }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="px-2.5 py-1.5 rounded text-xs font-semibold text-[var(--on-steel)] border border-white/20 hover:bg-white/10 transition cursor-pointer"
-            >
-              {theme === 'dark' ? 'Light' : 'Dark'}
-            </button>
+            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             <Link
               to="/driver"
               className="hidden sm:inline-flex px-3 py-1.5 rounded text-xs font-semibold text-[var(--on-steel)] border border-white/20 hover:bg-white/10 transition"

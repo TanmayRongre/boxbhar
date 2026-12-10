@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/Logo';
 import { Badge, CapBars, RouteLine } from '../components/AppShared';
-import { Modal, Toast } from '../components/UI';
+import { Modal, ThemeButton, Toast } from '../components/UI';
 import { api, dt, fileToBase64, getToken, inr, openMedia, pickFile, rawFetch, setToken, uploadMedia } from '../lib/api';
 
 const STEPS = ['DRAFT', 'SLOT_LOCKED', 'EWAY_VERIFIED', 'LOADED', 'IN_TRANSIT', 'DELIVERED', 'SETTLED'];
@@ -169,13 +169,7 @@ export default function Marketplace({ theme, onToggleTheme }) {
                 {me.name || me.phone} · {me.role}
               </span>
             )}
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="px-2.5 py-1 rounded text-xs font-semibold text-[var(--on-steel)] border border-white/20 hover:bg-white/10 cursor-pointer"
-            >
-              {theme === 'dark' ? 'Light' : 'Dark'}
-            </button>
+            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             {token && (
               <button
                 type="button"

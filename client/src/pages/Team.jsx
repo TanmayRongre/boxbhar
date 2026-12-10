@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/Logo';
+import { ThemeButton } from '../components/UI';
 import { dt, formatChatHtml, rawFetch } from '../lib/api';
 
 export default function Team({ theme, onToggleTheme }) {
@@ -78,9 +79,7 @@ export default function Team({ theme, onToggleTheme }) {
             <span className="text-xs font-h uppercase tracking-wider text-[var(--on-steel-mut)]">Team Ops</span>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={onToggleTheme} className="px-2.5 py-1 rounded text-xs font-semibold text-[var(--on-steel)] border border-white/20 cursor-pointer">
-              {theme === 'dark' ? 'Light' : 'Dark'}
-            </button>
+            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             {tok && (
               <button
                 type="button"

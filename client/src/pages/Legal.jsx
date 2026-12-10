@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/Logo';
+import { ThemeButton } from '../components/UI';
 
 export function Privacy({ theme, onToggleTheme }) {
   return (
@@ -44,9 +45,7 @@ function LegalShell({ title, theme, onToggleTheme, children }) {
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link to="/" className="text-[var(--on-steel)]"><Logo className="h-7 w-auto" /></Link>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={onToggleTheme} className="px-2.5 py-1 rounded text-xs font-semibold text-[var(--on-steel)] border border-white/20 cursor-pointer">
-              {theme === 'dark' ? 'Light' : 'Dark'}
-            </button>
+            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             <Link to="/app" className="px-3 py-1 rounded text-xs font-semibold bg-[var(--signal)] text-white">Open app</Link>
           </div>
         </div>

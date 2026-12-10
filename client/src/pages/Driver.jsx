@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ThemeButton } from '../components/UI';
 import { fileToBase64, pickFile, rawFetch } from '../lib/api';
 
 const T = {
@@ -114,9 +115,7 @@ export default function Driver({ theme, onToggleTheme }) {
           <span className="text-white/70 text-xs uppercase tracking-wider">{t('title')}</span>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={onToggleTheme} className="px-2.5 py-1 rounded text-xs font-semibold text-white border border-white/20 cursor-pointer">
-            {theme === 'dark' ? 'Light' : 'Dark'}
-          </button>
+          <ThemeButton theme={theme} onToggle={onToggleTheme} className="text-white" />
           <select
             value={lang}
             onChange={(e) => {
