@@ -220,6 +220,11 @@ require('./src/mvp')(app, { db, auth, env, PROD, ah });
 
 // ---------- Health & Static pages ----------
 app.get('/health', ah(async (_, res) => { await db.get('SELECT 1 ok'); res.json({ ok: true, db: db.isPg ? 'postgres' : 'sqlite' }); }));
+const distDir = path.join(__dirname, 'dist');
+if (fs.existsSync(path.join(distDir, 'index.html'))) {
+  app.use(express.static(distDir));
+  app.get(['/', '/app', '/driver', '/team', '/privacy', '/terms'], (_, res) => res.sendFile(path.join(distDir, 'index.html')));
+}
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.get('/team', (_, res) => res.sendFile(path.join(__dirname, 'public', 'team.html')));
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
