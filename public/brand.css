@@ -2,12 +2,14 @@
    BoxBhar design system v2  "Manifest"
    Shared by: / (site), /app (marketplace), /driver, /team, /privacy, /terms
 
-   Type     Montserrat  display, headings, KPIs, structural labels
-            Karla       body, forms, tables, dense data
+   Type     Roobert     display, headings, KPIs, structural labels
+            Inter       body, forms, tables, dense data
             Noto Sans Devanagari  fallback for Hindi and Marathi
    Numerals tabular everywhere a figure sits in a column or updates live.
    Surfaces 1px hairlines, 3px radii. Elevation only for floating layers.
    ========================================================================== */
+
+@import url('https://fonts.cdnfonts.com/css/roobert');
 
 :root {
   /* surfaces */
@@ -44,9 +46,9 @@
   --info-wash: #E4EFF5;
 
   /* type */
-  --font-h: 'Montserrat', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
-  --font: 'Karla', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
-  --font-num: 'Karla', 'Segoe UI', system-ui, sans-serif;
+  --font-h: 'Roobert', 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-num: 'Inter', 'Segoe UI', system-ui, sans-serif;
 
   /* geometry */
   --r: 3px;
