@@ -127,7 +127,7 @@ export default function Landing({ theme, onToggleTheme }) {
     <div className="min-h-screen flex flex-col bg-[var(--paper)] text-[var(--ink)]">
       {/* Transparent navbar */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${scrolled ? 'glass-nav' : 'bg-transparent border-b border-transparent'}`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="text-[var(--on-steel)] inline-flex items-center" aria-label="BoxBhar home">
             <Logo className="h-8 sm:h-9 w-auto" />
           </a>
@@ -194,7 +194,7 @@ export default function Landing({ theme, onToggleTheme }) {
         />
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20 flex flex-col items-center gap-10">
           <div className="max-w-3xl mx-auto text-center flex flex-col items-center space-y-5">
-            <span className="inline-block text-xs font-h uppercase tracking-widest px-2.5 py-1 rounded bg-[var(--signal)]/20 text-[#FFA07A] border border-[var(--signal)]/40">
+            <span className="inline-block text-xs font-h uppercase tracking-widest px-3.5 py-1 rounded-full bg-[var(--signal)]/20 text-[#FFA07A] border border-[var(--signal)]/40">
               Western Maharashtra → JNPT &amp; Pipavav
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-[1.06] text-white">
