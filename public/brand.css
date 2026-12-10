@@ -188,9 +188,9 @@ h3,
 h4,
 h5 {
   font-family: var(--font-h);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -.025em;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.02em;
   margin: 0;
   color: var(--ink);
   text-wrap: balance
@@ -979,7 +979,7 @@ table.ledger tr.total td {
 }
 
 .logo {
-  font: 800 22px var(--font-h);
+  font: 600 22px var(--font-h);
   text-decoration: none;
   color: var(--on-steel);
   letter-spacing: -.025em;
@@ -1253,7 +1253,7 @@ table.ledger tr.total td {
 
 .readout b {
   display: block;
-  font: 800 22px var(--font-h);
+  font: 600 22px var(--font-h);
   font-variant-numeric: tabular-nums
 }
 
@@ -1437,12 +1437,12 @@ section.dark {
   color: var(--on-steel);
   display: grid;
   place-items: center;
-  font: 800 13px var(--font-h)
+  font: 600 13px var(--font-h)
 }
 
 .flow b {
   display: block;
-  font: 800 16px var(--font-h);
+  font: 600 16px var(--font-h);
   margin-bottom: 6px
 }
 
@@ -1474,7 +1474,7 @@ section.dark {
 }
 
 .calc .res .big {
-  font: 800 34px var(--font-h);
+  font: 600 34px var(--font-h);
   color: var(--signal);
   font-variant-numeric: tabular-nums
 }
