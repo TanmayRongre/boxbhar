@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
+import SpecularButton from '../components/SpecularButton';
 import { formatChatHtml, inr, rawFetch } from '../lib/api';
 
 const FAQS = [
@@ -23,6 +24,7 @@ const FAQS = [
 ];
 
 export default function Landing({ theme, onToggleTheme }) {
+  const navigate = useNavigate();
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -201,19 +203,31 @@ export default function Landing({ theme, onToggleTheme }) {
             <p className="text-base sm:text-lg text-[var(--on-steel-mut)] max-w-2xl leading-relaxed">
               Stop paying for a full 14-foot Eicher when you only have 18 cartons. Lock verified deck space in 60 seconds with a 25% token, e-Way bill verification, and QR lorry receipt.
             </p>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Link
-                to="/app"
-                className="px-5 py-3 rounded font-semibold text-sm bg-[var(--signal)] hover:bg-[var(--signal-2)] text-white transition"
+            <div className="flex flex-wrap justify-center gap-4 pt-2">
+              <SpecularButton
+                size="md"
+                radius={12}
+                tint="#EA580C"
+                tintOpacity={0.85}
+                textColor="#ffffff"
+                lineColor="#FFD4BC"
+                baseColor="#A52E0C"
+                onClick={() => navigate('/app')}
               >
                 Find truck space →
-              </Link>
-              <Link
-                to="/app"
-                className="px-5 py-3 rounded font-semibold text-sm border border-white/25 text-white hover:bg-white/10 transition"
+              </SpecularButton>
+              <SpecularButton
+                size="md"
+                radius={12}
+                tint="#ffffff"
+                tintOpacity={0.04}
+                textColor="#f5f5f5"
+                lineColor="#ffffff"
+                baseColor="#525252"
+                onClick={() => navigate('/app')}
               >
                 List empty truck space
-              </Link>
+              </SpecularButton>
             </div>
             <div className="grid grid-cols-3 gap-6 sm:gap-10 pt-5 border-t border-white/10 w-full max-w-lg">
               <div>
@@ -423,9 +437,19 @@ export default function Landing({ theme, onToggleTheme }) {
             <div><span className="text-[var(--on-steel-mut)] block text-xs">Chargeable</span><strong className="num">{chargeable.toFixed(1)} kg ({byVol ? 'CBM' : 'KG'})</strong></div>
             <div><span className="text-[var(--on-steel-mut)] block text-xs">25% slot token</span><strong className="num text-emerald-300">{inr(token25)}</strong></div>
           </div>
-          <Link to="/app" className="block text-center w-full py-2.5 rounded bg-[var(--signal)] hover:bg-[var(--signal-2)] text-white text-sm font-semibold transition">
+          <SpecularButton
+            size="md"
+            radius={12}
+            tint="#EA580C"
+            tintOpacity={0.85}
+            textColor="#ffffff"
+            lineColor="#FFD4BC"
+            baseColor="#A52E0C"
+            className="w-full"
+            onClick={() => navigate('/app')}
+          >
             Book real truck space →
-          </Link>
+          </SpecularButton>
         </div>
       </section>
 
