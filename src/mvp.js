@@ -41,6 +41,116 @@ module.exports = function mount(app, { db, auth, env, ah }) {
   }));
   R.get('/vehicle-specs', (req, res) => res.json(L.VEHICLE_SPECS));
 
+  // ---------- AI Photo Space Estimator (Groq Vision + offline fallback) ----------
+  function heuristicSpaceEstimate({ mode, vehicle_type, free_cbm, free_kg }) {
+    const spec = L.VEHICLE_SPECS[vehicle_type] || L.VEHICLE_SPECS.EICHER_14FT;
+    if (mode === 'truck_space') {
+      const pct = 45, cbm = r2(spec.cbm * pct / 100), kg = Math.round(spec.kg * pct / 100);
+      const approxBoxes = Math.max(4, Math.round(cbm * 4));
+      return {
+        mode, estimated_free_pct: pct, estimated_free_cbm: cbm, estimated_free_kg: kg,
+        suggested_cargo: `Approx. ${approxBoxes} standard cartons (45×40×35 cm) or ${Math.max(1, Math.floor(cbm / 1.8))} pallets`,
+        fits_summary: `Estimated ~${pct}% (~${cbm} CBM / ${kg} kg) usable space open on ${spec.label}. Confirm before saving.`,
+        confidence: 'medium', source: 'demo_estimate'
+      };
+    }
+    const boxes = 12, avg = { length_cm: 50, width_cm: 40, height_cm: 35 };
+    const cbm = r2((avg.length_cm * avg.width_cm * avg.height_cm / 1e6) * boxes), kg = 180;
+    const out = {
+      mode, cargo_type: 'Stacked export cartons', estimated_boxes: boxes, avg_box_cm: avg,
+      estimated_cbm: cbm, estimated_kg: kg,
+      fits_summary: `Estimated ~${boxes} boxes (~${cbm} CBM, ~${kg} kg). Review and adjust if needed.`,
+      confidence: 'medium', source: 'demo_estimate'
+    };
+    if (typeof free_cbm === 'number' && isFinite(free_cbm) && typeof free_kg === 'number' && isFinite(free_kg)) {
+      out.remaining_cbm = r2(Math.max(0, free_cbm - cbm));
+      out.remaining_kg = r2(Math.max(0, free_kg - kg));
+      out.fits = cbm <= free_cbm && kg <= free_kg;
+    }
+    return out;
+  }
+
+  async function analyzeSpaceWithGroq(opts) {
+    const { mode, mime, data, vehicle_type, free_cbm, free_kg } = opts;
+    if (!env.GROQ_API_KEY) return heuristicSpaceEstimate(opts);
+    const spec = L.VEHICLE_SPECS[vehicle_type] || L.VEHICLE_SPECS.EICHER_14FT;
+    const prompt = mode === 'truck_space'
+      ? `You are a road-freight cargo space estimator. Inspect this photo of a truck/container interior (${spec.label}, max ${spec.kg} kg, ${spec.cbm} CBM). Return ONLY valid JSON with keys: estimated_free_pct (integer 0-100), estimated_free_cbm (number), estimated_free_kg (number), suggested_cargo (short string of what boxes/pallets fit), fits_summary (1 concise sentence), confidence ("low"|"medium"|"high").`
+      : `You are a road-freight cargo estimator. Inspect this photo of cargo/boxes/cart. Return ONLY valid JSON with keys: cargo_type (short string), estimated_boxes (integer >= 1), avg_box_cm (object with length_cm, width_cm, height_cm integers), estimated_cbm (number), estimated_kg (number), fits_summary (1 concise sentence), confidence ("low"|"medium"|"high").`;
+    try {
+      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.GROQ_API_KEY },
+        body: JSON.stringify({
+          model: env.GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct',
+          temperature: 0.2,
+          max_tokens: 350,
+          messages: [{
+            role: 'user',
+            content: [
+              { type: 'text', text: prompt },
+              { type: 'image_url', image_url: { url: `data:${mime};base64,${data}` } }
+            ]
+          }]
+        })
+      });
+      if (!r.ok) return heuristicSpaceEstimate(opts);
+      const j = await r.json();
+      const rawText = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || '').trim();
+      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+      const parsed = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
+      if (!parsed || typeof parsed !== 'object') return heuristicSpaceEstimate(opts);
+      if (mode === 'truck_space') {
+        const pct = Math.max(0, Math.min(100, Math.round(+parsed.estimated_free_pct || 40)));
+        const cbm = r2(Math.max(0.1, +parsed.estimated_free_cbm || (spec.cbm * pct / 100)));
+        const kg = Math.max(10, Math.round(+parsed.estimated_free_kg || (spec.kg * pct / 100)));
+        return {
+          mode, estimated_free_pct: pct, estimated_free_cbm: cbm, estimated_free_kg: kg,
+          suggested_cargo: String(parsed.suggested_cargo || 'Standard export cartons').slice(0, 140),
+          fits_summary: String(parsed.fits_summary || `Estimated ~${pct}% (~${cbm} CBM) free space.`).slice(0, 220),
+          confidence: ['low', 'medium', 'high'].includes(parsed.confidence) ? parsed.confidence : 'medium',
+          source: 'groq_vision'
+        };
+      }
+      const boxes = Math.max(1, Math.round(+parsed.estimated_boxes || 10));
+      const ab = parsed.avg_box_cm || {};
+      const avg = { length_cm: Math.max(5, Math.round(+ab.length_cm || 45)), width_cm: Math.max(5, Math.round(+ab.width_cm || 35)), height_cm: Math.max(5, Math.round(+ab.height_cm || 30)) };
+      const cbm = r2(Math.max(0.05, +parsed.estimated_cbm || (avg.length_cm * avg.width_cm * avg.height_cm / 1e6) * boxes));
+      const kg = r2(Math.max(1, +parsed.estimated_kg || boxes * 15));
+      const out = {
+        mode, cargo_type: String(parsed.cargo_type || 'Commercial cargo').slice(0, 100),
+        estimated_boxes: boxes, avg_box_cm: avg, estimated_cbm: cbm, estimated_kg: kg,
+        fits_summary: String(parsed.fits_summary || `Estimated ~${boxes} boxes (~${cbm} CBM, ~${kg} kg).`).slice(0, 220),
+        confidence: ['low', 'medium', 'high'].includes(parsed.confidence) ? parsed.confidence : 'medium',
+        source: 'groq_vision'
+      };
+      if (typeof free_cbm === 'number' && isFinite(free_cbm) && typeof free_kg === 'number' && isFinite(free_kg)) {
+        out.remaining_cbm = r2(Math.max(0, free_cbm - cbm));
+        out.remaining_kg = r2(Math.max(0, free_kg - kg));
+        out.fits = cbm <= free_cbm && kg <= free_kg;
+      }
+      return out;
+    } catch (_) {
+      return heuristicSpaceEstimate(opts);
+    }
+  }
+
+  R.post('/ai/analyze-space', ah(async (req, res) => {
+    const b = req.body || {};
+    if (!['truck_space', 'cargo'].includes(b.mode)) return fail(res, 400, 'ERR_MODE', 'Mode must be truck_space or cargo.');
+    const mime = String(b.mime || 'image/jpeg');
+    if (!/^image\/(jpeg|jpg|png|webp)$/i.test(mime)) return fail(res, 400, 'ERR_IMAGE', 'Upload a JPEG, PNG, or WebP image.');
+    const data = String(b.data || '').replace(/^data:image\/[a-z]+;base64,/i, '');
+    if (!data || data.length < 16) return fail(res, 400, 'ERR_IMAGE', 'Image data is required.');
+    const result = await analyzeSpaceWithGroq({
+      mode: b.mode, mime, data,
+      vehicle_type: b.vehicle_type,
+      free_cbm: b.free_cbm != null ? +b.free_cbm : undefined,
+      free_kg: b.free_kg != null ? +b.free_kg : undefined
+    });
+    res.json(result);
+  }));
+
   // ---------- Module 1: onboarding ----------
   async function kycCheck(b) {
     const t = await A.verifyTax(b); if (!t.ok) return { status: 'ACTION_REQUIRED', reason: t.reason };
@@ -126,6 +236,11 @@ module.exports = function mount(app, { db, auth, env, ah }) {
   }));
 
   // ---------- Module 2: fleet and trips (LSP) ----------
+  R.get('/vehicles/lookup', need('LSP', 'ADMIN'), ah(async (req, res) => {
+    const r = await A.lookupVehicle(req.query.reg);
+    if (!r.ok) return fail(res, 400, 'ERR_VEHICLE', r.reason);
+    res.json(r.vehicle);
+  }));
   R.post('/vehicles', need('LSP'), ah(async (req, res) => {
     const b = req.body, reg = String(b.reg_number || '').toUpperCase().replace(/\s/g, ''), spec = L.VEHICLE_SPECS[b.truck_type];
     if (!spec) return fail(res, 400, 'ERR_TRUCK_TYPE', 'Choose a vehicle type.');

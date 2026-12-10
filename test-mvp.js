@@ -100,6 +100,15 @@ const srv = app.listen(0, async () => {
     const after = (await call('GET', '/me', lsp)).b.lsp; assert(after.accuracy_score < before && after.cancels === 1); ok(`trip cancel lowers accuracy score (${before} -> ${after.accuracy_score})`);
     exp(await call('POST', `/bookings/${bk2}/cancel`, t2), 403);
     const ov = exp(await call('GET', '/admin/overview', admin), 200); assert(ov.gmv > 0); ok('ops overview');
+    // ---- vehicle lookup + AI photo space estimator ----
+    exp(await call('GET', '/vehicles/lookup?reg=BADREG', lsp), 400, 'ERR_VEHICLE');
+    const lk = exp(await call('GET', '/vehicles/lookup?reg=MH12AB1234', lsp), 200);
+    assert(lk.reg_number === 'MH12AB1234' && lk.truck_type && lk.max_weight_kg > 0 && lk.make_model); ok('vehicle registration lookup auto-fills specs');
+    const fakeImg = Buffer.from('fake-jpeg-payload-for-offline-test').toString('base64');
+    const aiTruck = exp(await call('POST', '/ai/analyze-space', lsp, { mode: 'truck_space', mime: 'image/jpeg', data: fakeImg, vehicle_type: 'EICHER_14FT' }), 200);
+    assert(aiTruck.estimated_free_cbm > 0 && aiTruck.estimated_free_kg > 0 && aiTruck.suggested_cargo); ok('AI empty truck space estimator');
+    const aiCargo = exp(await call('POST', '/ai/analyze-space', t1, { mode: 'cargo', mime: 'image/jpeg', data: fakeImg, free_cbm: 10, free_kg: 1000 }), 200);
+    assert(aiCargo.estimated_boxes > 0 && aiCargo.estimated_cbm > 0 && typeof aiCargo.remaining_cbm === 'number'); ok('AI cargo estimator & remaining space');
     console.log(`\nAll ${n} MVP checks passed.`);
   } catch (e) { console.error('\nFAILED:', e.message); process.exitCode = 1; }
   srv.close(); setTimeout(() => process.exit(process.exitCode || 0), 100);
