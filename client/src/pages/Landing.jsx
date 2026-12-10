@@ -181,8 +181,16 @@ export default function Landing({ theme, onToggleTheme }) {
       </header>
 
       {/* Hero */}
-      <section id="top" className="bg-[var(--steel)] text-[var(--on-steel)] border-b border-[var(--line-inv)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20 flex flex-col items-center gap-10">
+      <section id="top" className="relative overflow-hidden bg-[var(--steel)] text-[var(--on-steel)] border-b border-[var(--line-inv)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[580px]"
+          style={{
+            background:
+              'radial-gradient(115% 88% at 50% 0%, rgba(6, 10, 15, 0.88) 0%, rgba(9, 15, 22, 0.58) 54%, rgba(22, 34, 44, 0) 100%)'
+          }}
+        />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20 flex flex-col items-center gap-10">
           <div className="max-w-3xl mx-auto text-center flex flex-col items-center space-y-5">
             <span className="inline-block text-xs font-h uppercase tracking-widest px-2.5 py-1 rounded bg-[var(--signal)]/20 text-[#FFA07A] border border-[var(--signal)]/40">
               Western Maharashtra → JNPT &amp; Pipavav
