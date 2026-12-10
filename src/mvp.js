@@ -82,7 +82,7 @@ module.exports = function mount(app, { db, auth, env, ah }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.GROQ_API_KEY },
         body: JSON.stringify({
-          model: env.GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct',
+          model: env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b',
           temperature: 0.2,
           max_tokens: 350,
           messages: [{
