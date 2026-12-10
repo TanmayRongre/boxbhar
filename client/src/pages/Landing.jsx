@@ -26,6 +26,18 @@ export default function Landing({ theme, onToggleTheme }) {
   const [navOpen, setNavOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
+  // Interactive hero truck system state
+  const [wholeTruck, setWholeTruck] = useState(false);
+  const [cargoCbm, setCargoCbm] = useState(4);
+  const truckCap = 30;
+  const others = [6, 4, 2, 2];
+  const otherColors = ['#12587F', '#7A5400', '#0B6E52', '#39424B'];
+  const othersSum = others.reduce((a, b) => a + b, 0);
+  const workingPct = wholeTruck
+    ? Math.round((cargoCbm / truckCap) * 100)
+    : Math.round(((othersSum + cargoCbm) / truckCap) * 100);
+  const openCbm = wholeTruck ? truckCap - cargoCbm : Math.max(truckCap - othersSum - cargoCbm, 0);
+
   // Simulator state
   const [sim, setSim] = useState({
     len: 50,
@@ -203,27 +215,113 @@ export default function Landing({ theme, onToggleTheme }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[var(--steel-2)] border border-[var(--line-inv)] rounded p-5 space-y-4">
-            <div className="flex items-center justify-between text-xs uppercase tracking-wider text-[var(--on-steel-mut)]">
-              <span>Live Corridor Snapshot</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">ROAD · PHASE 1</span>
+          <div className="lg:col-span-5 bg-[var(--steel-2)] border border-[var(--line-inv)] rounded p-5 sm:p-6">
+            <h3 className="text-lg sm:text-xl text-white">How much of a truck do you need?</h3>
+            <p className="text-xs text-[var(--on-steel-mut)] mt-1 mb-4">Slide to set your shipment size in cubic metres (CBM).</p>
+
+            {/* Segmented mode toggle */}
+            <div className="grid grid-cols-2 rounded bg-[var(--steel)] p-1 border border-[var(--line-inv)] mb-4" role="group" aria-label="Booking style">
+              <button
+                type="button"
+                aria-pressed={wholeTruck}
+                onClick={() => setWholeTruck(true)}
+                className={`py-2 px-3 rounded text-xs font-semibold transition cursor-pointer ${
+                  wholeTruck ? 'bg-[var(--steel-2)] text-white shadow' : 'text-[var(--on-steel-mut)] hover:text-white'
+                }`}
+              >
+                Book a whole truck
+              </button>
+              <button
+                type="button"
+                aria-pressed={!wholeTruck}
+                onClick={() => setWholeTruck(false)}
+                className={`py-2 px-3 rounded text-xs font-semibold transition cursor-pointer ${
+                  !wholeTruck ? 'bg-[var(--steel-2)] text-white shadow' : 'text-[var(--on-steel-mut)] hover:text-white'
+                }`}
+              >
+                Share a truck
+              </button>
             </div>
-            {[
-              { r: 'Pune MIDC → JNPT', v: '17 ft Eicher · Closed', free: '2,400 kg / 9.5 CBM free', rate: '₹5.90/kg' },
-              { r: 'Nashik → JNPT', v: '20 ft Container', free: '4,100 kg / 15 CBM free', rate: '₹6.40/kg' },
-              { r: 'Kolhapur → Pipavav', v: '19 ft Eicher · Open', free: '3,200 kg / 11 CBM free', rate: '₹7.10/kg' }
-            ].map((c) => (
-              <div key={c.r} className="p-3.5 rounded bg-[var(--steel)]/70 border border-white/10 flex items-center justify-between gap-3">
-                <div>
-                  <div className="font-h text-white text-sm">{c.r}</div>
-                  <div className="text-xs text-[var(--on-steel-mut)]">{c.v} · {c.free}</div>
-                </div>
-                <div className="text-right">
-                  <div className="font-h text-[var(--signal)] text-base num">{c.rate}</div>
-                  <div className="text-[11px] text-[var(--on-steel-mut)]">incl. GST</div>
+
+            {/* Visual Truck Diagram */}
+            <div className="flex items-stretch">
+              <div
+                className="flex-1 h-16 rounded-l border-2 border-white/20 bg-[var(--steel)] flex overflow-hidden text-xs font-semibold text-white"
+                role="img"
+                aria-label="Truck space diagram"
+              >
+                {!wholeTruck &&
+                  others.map((v, i) => (
+                    <span
+                      key={i}
+                      style={{ flex: v, background: otherColors[i] }}
+                      className="flex items-center justify-center border-r border-black/25 num"
+                    >
+                      {v}
+                    </span>
+                  ))}
+                <span
+                  style={{ flex: cargoCbm }}
+                  className="flex items-center justify-center bg-[#EA580C] text-white border-r border-black/25 num px-1 text-center"
+                >
+                  {wholeTruck ? cargoCbm : `You ${cargoCbm}`}
+                </span>
+                <span
+                  style={{
+                    flex: openCbm,
+                    backgroundImage:
+                      'repeating-linear-gradient(-45deg, rgba(255,255,255,0.06), rgba(255,255,255,0.06) 6px, transparent 6px, transparent 12px)'
+                  }}
+                  className="flex items-center justify-center text-[11px] text-[var(--on-steel-mut)] px-1 text-center"
+                >
+                  {wholeTruck ? 'Empty space, still paid for' : openCbm > 3 ? 'Open' : ''}
+                </span>
+              </div>
+              {/* Truck cab */}
+              <div className="w-11 bg-[#0B1218] border-y-2 border-r-2 border-white/20 rounded-r-lg flex items-start justify-end p-2" aria-hidden="true">
+                <div className="w-4 h-4 rounded-sm bg-sky-300/80" />
+              </div>
+            </div>
+            {/* Wheels */}
+            <div className="flex justify-between px-6 -mt-2 mb-4" aria-hidden="true">
+              <span className="w-5 h-5 rounded-full bg-[#0B1218] border-2 border-white/30 inline-block" />
+              <span className="w-5 h-5 rounded-full bg-[#0B1218] border-2 border-white/30 inline-block" />
+              <span className="w-5 h-5 rounded-full bg-[#0B1218] border-2 border-white/30 inline-block" />
+            </div>
+
+            {/* Slider */}
+            <div className="flex justify-between text-xs uppercase tracking-wider text-[var(--on-steel-mut)] mb-1.5">
+              <span>Your cargo</span>
+              <span className="text-white font-semibold num">{cargoCbm} CBM</span>
+            </div>
+            <input
+              type="range"
+              min="1"
+              max="15"
+              value={cargoCbm}
+              onChange={(e) => setCargoCbm(Number(e.target.value))}
+              className="w-full accent-[#EA580C] cursor-pointer mb-4"
+            />
+
+            {/* Readout */}
+            <div className="grid grid-cols-2 gap-3 mb-3">
+              <div className="p-3 rounded bg-[var(--steel)]/80 border border-[var(--line-inv)]">
+                <div className="text-2xl font-h text-white num">{workingPct}%</div>
+                <div className="text-xs text-[var(--on-steel-mut)]">of the truck is working</div>
+              </div>
+              <div className="p-3 rounded bg-[var(--steel)]/80 border border-[var(--line-inv)]">
+                <div className="text-2xl font-h text-white num">{openCbm}</div>
+                <div className="text-xs text-[var(--on-steel-mut)]">
+                  {wholeTruck ? 'CBM travelling empty' : 'CBM still open'}
                 </div>
               </div>
-            ))}
+            </div>
+
+            <p className="text-xs text-[var(--on-steel-mut)] leading-relaxed">
+              {wholeTruck
+                ? `Only ${cargoCbm} of 30 CBM is working. The rest of the truck travels empty.`
+                : `Your ${cargoCbm} CBM sits beside four other small exporters. ${openCbm} CBM is still open for more bookings, so the truck leaves nearly full.`}
+            </p>
           </div>
         </div>
       </section>
