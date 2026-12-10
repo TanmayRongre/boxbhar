@@ -24,7 +24,15 @@ const FAQS = [
 
 export default function Landing({ theme, onToggleTheme }) {
   const [navOpen, setNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Interactive hero truck system state
   const [wholeTruck, setWholeTruck] = useState(false);
@@ -115,8 +123,8 @@ export default function Landing({ theme, onToggleTheme }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)] text-[var(--ink)]">
-      {/* Transparent glass navbar */}
-      <header className="sticky top-0 z-50 glass-nav">
+      {/* Transparent navbar */}
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${scrolled ? 'glass-nav' : 'bg-transparent border-b border-transparent'}`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="text-[var(--on-steel)] inline-flex items-center" aria-label="BoxBhar home">
             <Logo className="h-8 sm:h-9 w-auto" />
@@ -174,8 +182,8 @@ export default function Landing({ theme, onToggleTheme }) {
 
       {/* Hero */}
       <section id="top" className="bg-[var(--steel)] text-[var(--on-steel)] border-b border-[var(--line-inv)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20 flex flex-col items-center gap-10">
+          <div className="max-w-3xl mx-auto text-center flex flex-col items-center space-y-5">
             <span className="inline-block text-xs font-h uppercase tracking-widest px-2.5 py-1 rounded bg-[var(--signal)]/20 text-[#FFA07A] border border-[var(--signal)]/40">
               Western Maharashtra → JNPT &amp; Pipavav
             </span>
@@ -185,7 +193,7 @@ export default function Landing({ theme, onToggleTheme }) {
             <p className="text-base sm:text-lg text-[var(--on-steel-mut)] max-w-2xl leading-relaxed">
               Stop paying for a full 14-foot Eicher when you only have 18 cartons. Lock verified deck space in 60 seconds with a 25% token, e-Way bill verification, and QR lorry receipt.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
                 to="/app"
                 className="px-5 py-3 rounded font-semibold text-sm bg-[var(--signal)] hover:bg-[var(--signal-2)] text-white transition"
@@ -199,7 +207,7 @@ export default function Landing({ theme, onToggleTheme }) {
                 List empty truck space
               </Link>
             </div>
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-lg">
+            <div className="grid grid-cols-3 gap-6 sm:gap-10 pt-5 border-t border-white/10 w-full max-w-lg">
               <div>
                 <div className="text-2xl font-h text-white num">25%</div>
                 <div className="text-xs text-[var(--on-steel-mut)]">Slot lock token</div>
@@ -215,7 +223,7 @@ export default function Landing({ theme, onToggleTheme }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[var(--steel-2)] border border-[var(--line-inv)] rounded p-5 sm:p-6">
+          <div className="w-full max-w-2xl mx-auto bg-[var(--steel-2)] border border-[var(--line-inv)] rounded p-5 sm:p-6">
             <h3 className="text-lg sm:text-xl text-white">How much of a truck do you need?</h3>
             <p className="text-xs text-[var(--on-steel-mut)] mt-1 mb-4">Slide to set your shipment size in cubic metres (CBM).</p>
 
