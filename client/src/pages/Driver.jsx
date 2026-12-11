@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
+import Navbar from '../components/layout/Navbar';
 import { ThemeButton } from '../components/UI';
 import { fileToBase64, pickFile, rawFetch } from '../lib/api';
 
@@ -107,52 +108,40 @@ export default function Driver({ theme, onToggleTheme }) {
     }
   }
 
-  return (
-    <div className="min-h-screen max-w-[540px] mx-auto bg-[var(--paper)] text-[var(--ink)] pb-10">
-      <header className="sticky top-0 z-30 glass-nav px-4 py-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <Link to="/" className="text-white font-h text-lg">Box<span className="text-[var(--signal)]">Bhar</span></Link>
-          <span className="text-white/70 text-xs uppercase tracking-wider">{t('title')}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <ThemeButton theme={theme} onToggle={onToggleTheme} className="text-white" />
-          <select
-            value={lang}
-            onChange={(e) => {
-              setLang(e.target.value);
-              localStorage.setItem('bb_dl', e.target.value);
-            }}
-            className="bg-[var(--steel-2)] text-white text-xs font-semibold px-2.5 py-1.5 rounded border border-white/20"
-          >
-            <option value="en">EN</option>
-            <option value="hi">HI</option>
-            <option value="mr">MR</option>
-          </select>
-        </div>
-      </header>
+  if (!token) {
+    return <Navigate to="/app" replace />;
+  }
 
-      <main className="p-4 space-y-4">
-        {!token ? (
-          <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{t('phone')}</label>
-            <input className="bb-input text-lg font-semibold tracking-wider num" inputMode="numeric" maxLength={10} placeholder="10-digit" value={phone} onChange={(e) => setPhone(e.target.value)} />
-            {devCode && <div className="p-2 rounded bg-[var(--jade-wash)] text-[var(--jade)] text-xs font-semibold">Dev code: {devCode}</div>}
-            {err && <div className="text-xs text-[var(--alarm)] font-semibold">{err}</div>}
-            <button type="button" onClick={sendOtp} className="w-full py-3 rounded bg-[var(--signal)] text-white font-semibold cursor-pointer">{t('send')}</button>
-            {otpSent && (
-              <>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] pt-2">{t('code')}</label>
-                <input className="bb-input text-lg font-semibold tracking-wider num" inputMode="numeric" maxLength={6} placeholder="6-digit" value={code} onChange={(e) => setCode(e.target.value)} />
-                <button type="button" onClick={verifyOtp} className="w-full py-3 rounded bg-[var(--signal)] text-white font-semibold cursor-pointer">{t('verify')}</button>
-              </>
-            )}
-          </div>
-        ) : (
+  return (
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] pb-10">
+      <Navbar
+        showCta={false}
+        rightSlot={
           <>
-            <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => loadBookings()} className="py-2.5 rounded border border-[var(--line-2)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">{t('refresh')}</button>
-              <button type="button" onClick={logout} className="py-2.5 rounded border border-[var(--line-2)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">{t('logout')}</button>
-            </div>
+            <span className="hidden sm:inline text-xs uppercase tracking-wider text-[var(--on-steel-mut)]">{t('title')}</span>
+            <ThemeButton theme={theme} onToggle={onToggleTheme} />
+            <select
+              value={lang}
+              onChange={(e) => {
+                setLang(e.target.value);
+                localStorage.setItem('bb_dl', e.target.value);
+              }}
+              className="bg-[var(--steel-2)] text-white text-xs font-semibold px-2.5 py-1.5 rounded border border-white/20"
+            >
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+              <option value="mr">MR</option>
+            </select>
+          </>
+        }
+      />
+
+      <main className="max-w-[540px] mx-auto p-4 space-y-4">
+        <>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => loadBookings()} className="py-2.5 rounded border border-[var(--line-2)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">{t('refresh')}</button>
+            <button type="button" onClick={logout} className="py-2.5 rounded border border-[var(--line-2)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">{t('logout')}</button>
+          </div>
             {err && <div className="p-3 rounded bg-[var(--alarm-wash)] text-[var(--alarm)] text-xs font-semibold">{err}</div>}
             <h2 className="text-xs font-h uppercase tracking-widest text-[var(--muted)]">{t('trips')}</h2>
             {bookings.length === 0 ? (
@@ -209,8 +198,7 @@ export default function Driver({ theme, onToggleTheme }) {
                 </div>
               ))
             )}
-          </>
-        )}
+        </>
       </main>
     </div>
   );

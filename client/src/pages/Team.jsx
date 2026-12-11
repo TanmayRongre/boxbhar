@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import Logo from '../components/Logo';
+import Navbar from '../components/layout/Navbar';
 import { ThemeButton } from '../components/UI';
 import { dt, formatChatHtml, rawFetch } from '../lib/api';
 
@@ -72,13 +71,11 @@ export default function Team({ theme, onToggleTheme }) {
 
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
-      <header className="sticky top-0 z-40 glass-nav">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="text-[var(--on-steel)]"><Logo className="h-7 w-auto" /></Link>
+      <Navbar
+        showCta={false}
+        rightSlot={
+          <>
             <span className="text-xs font-h uppercase tracking-wider text-[var(--on-steel-mut)]">Team Ops</span>
-          </div>
-          <div className="flex items-center gap-2">
             <ThemeButton theme={theme} onToggle={onToggleTheme} />
             {tok && (
               <button
@@ -92,9 +89,9 @@ export default function Team({ theme, onToggleTheme }) {
                 Log out
               </button>
             )}
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       <main className="max-w-6xl mx-auto px-4 py-8">
         {!tok ? (

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Logo from '../components/Logo';
+import Navbar from '../components/layout/Navbar';
 import { ThemeButton } from '../components/UI';
 
 export function Privacy({ theme, onToggleTheme }) {
@@ -41,15 +41,15 @@ function Section({ h, children }) {
 function LegalShell({ title, theme, onToggleTheme, children }) {
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
-      <header className="sticky top-0 z-40 glass-nav">
-        <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link to="/" className="text-[var(--on-steel)]"><Logo className="h-7 w-auto" /></Link>
-          <div className="flex items-center gap-2">
-            <ThemeButton theme={theme} onToggle={onToggleTheme} />
-            <Link to="/app" className="px-3 py-1 rounded text-xs font-semibold bg-[var(--signal)] text-white">Open app</Link>
-          </div>
-        </div>
-      </header>
+      <Navbar
+        showCta={false}
+        rightSlot={
+          <>
+            <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
+            <Link to="/app" className="px-3.5 py-1.5 rounded text-xs font-semibold bg-[var(--signal)] text-white">Log in</Link>
+          </>
+        }
+      />
       <main className="max-w-3xl mx-auto px-4 py-10">
         <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-6 sm:p-8">
           <h1 className="text-3xl mb-2">{title}</h1>

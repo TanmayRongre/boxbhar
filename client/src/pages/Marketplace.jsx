@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import Logo from '../components/Logo';
+import { Navigate } from 'react-router-dom';
+import Navbar from '../components/layout/Navbar';
 import { Badge, CapBars, RouteLine } from '../components/AppShared';
 import { Modal, ThemeButton, Toast } from '../components/UI';
 import { api, dt, fileToBase64, getToken, inr, openMedia, pickFile, rawFetch, setToken, uploadMedia } from '../lib/api';
@@ -155,15 +155,16 @@ export default function Marketplace({ theme, onToggleTheme }) {
       ? [['queue', 'Inspections'], ['disputes', 'Disputes'], ['overview', 'Overview']]
       : [];
 
+  if (me?.role === 'DRIVER') {
+    return <Navigate to="/driver" replace />;
+  }
+
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
-      {/* Transparent glass navbar */}
-      <header className="sticky top-0 z-40 glass-nav">
-        <div className="max-w-5xl mx-auto px-4 h-15 flex items-center justify-between gap-3">
-          <Link to="/" className="text-[var(--on-steel)] inline-flex items-center" aria-label="BoxBhar home">
-            <Logo className="h-8 w-auto" />
-          </Link>
-          <div className="flex items-center gap-2">
+      <Navbar
+        showCta={false}
+        rightSlot={
+          <>
             {me?.role && (
               <span className="hidden sm:inline text-xs font-semibold text-[var(--on-steel-mut)]">
                 {me.name || me.phone} · {me.role}
@@ -179,32 +180,34 @@ export default function Marketplace({ theme, onToggleTheme }) {
                 Log out
               </button>
             )}
-          </div>
-        </div>
-        {tabs.length > 0 && (
-          <nav className="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-[var(--line-inv)]">
-            {tabs.map(([k, l]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => {
-                  setTab(k);
-                  setBookingTrip(null);
-                  setDetailId(null);
-                  setAdminLspDetail(null);
-                }}
-                className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition cursor-pointer whitespace-nowrap ${
-                  tab === k
-                    ? 'text-white border-[var(--signal)] bg-white/5'
-                    : 'text-[var(--on-steel-mut)] border-transparent hover:text-white'
-                }`}
-              >
-                {l}
-              </button>
-            ))}
-          </nav>
-        )}
-      </header>
+          </>
+        }
+        subNav={
+          tabs.length > 0 ? (
+            <nav className="w-full px-4 sm:px-8 flex gap-1 overflow-x-auto border-t border-[var(--line-inv)]">
+              {tabs.map(([k, l]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => {
+                    setTab(k);
+                    setBookingTrip(null);
+                    setDetailId(null);
+                    setAdminLspDetail(null);
+                  }}
+                  className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition cursor-pointer whitespace-nowrap ${
+                    tab === k
+                      ? 'text-white border-[var(--signal)] bg-white/5'
+                      : 'text-[var(--on-steel-mut)] border-transparent hover:text-white'
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </nav>
+          ) : null
+        }
+      />
 
       <main className="max-w-5xl mx-auto px-4 py-6 pb-20 space-y-5">
         {loading && <div className="text-sm text-[var(--muted)]">Loading...</div>}
