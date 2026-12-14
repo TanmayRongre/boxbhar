@@ -394,8 +394,8 @@ export default function Marketplace({ theme, onToggleTheme }) {
             vehicles={vehicles}
             specs={specs}
             onReload={() => api('GET', '/trips/mine').then(setMyTrips)}
-            onAiSpace={wrap(async (t) => {
-              const f = await pickFile('image/*');
+            onAiSpace={wrap(async (t, useCamera = false) => {
+              const f = await pickFile('image/*', useCamera ? 'environment' : undefined);
               if (!f) return;
               showToast('Analyzing empty truck space...');
               const x = await fileToBase64(f);
@@ -730,8 +730,8 @@ function BookView({ trip, onBack, onBooked, showToast, wrap }) {
     return () => clearTimeout(t);
   }, [boxes, actualKg, gstMode]);
 
-  const analyzePhoto = wrap(async () => {
-    const f = await pickFile('image/*');
+  const analyzePhoto = wrap(async (useCamera = false) => {
+    const f = await pickFile('image/*', useCamera ? 'environment' : undefined);
     if (!f) return;
     setAnalyzing(true);
     try {
@@ -781,11 +781,16 @@ function BookView({ trip, onBack, onBooked, showToast, wrap }) {
       <div className="grid lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-7 space-y-4">
           <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-3">
-            <div className="flex justify-between items-center gap-2">
+            <div className="flex flex-wrap justify-between items-center gap-2">
               <h3 className="text-base">Cargo dimensions &amp; weight</h3>
-              <button type="button" onClick={analyzePhoto} disabled={analyzing} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold hover:border-[var(--signal)] cursor-pointer">
-                {analyzing ? 'Analyzing...' : 'Analyze cargo photo (AI)'}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => analyzePhoto(true)} disabled={analyzing} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold hover:border-[var(--signal)] cursor-pointer">
+                  {analyzing ? 'Analyzing...' : 'Camera (AI)'}
+                </button>
+                <button type="button" onClick={() => analyzePhoto(false)} disabled={analyzing} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold hover:border-[var(--signal)] cursor-pointer">
+                  {analyzing ? 'Analyzing...' : 'Upload photo (AI)'}
+                </button>
+              </div>
             </div>
             {aiRes && (
               <div className={`p-3 rounded text-xs ${aiRes.fits === false ? 'bg-[var(--alarm-wash)] text-[var(--alarm)]' : 'bg-[var(--jade-wash)] text-[var(--jade)]'}`}>
@@ -1147,7 +1152,8 @@ function TripsView({ trips, vehicles, specs, onReload, onAiSpace, onUpdateSpace,
           <CapBars freeKg={t.free_kg} totalKg={t.total_kg} freeCbm={t.free_cbm} totalCbm={t.total_cbm} />
           {!['DEPARTED', 'CANCELLED'].includes(t.status) && (
             <div className="flex flex-wrap gap-2 pt-1">
-              <button type="button" onClick={() => onAiSpace(t)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold hover:border-[var(--signal)] cursor-pointer">Analyze empty space (AI)</button>
+              <button type="button" onClick={() => onAiSpace(t, true)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold hover:border-[var(--signal)] cursor-pointer">Camera space (AI)</button>
+              <button type="button" onClick={() => onAiSpace(t, false)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold hover:border-[var(--signal)] cursor-pointer">Upload space (AI)</button>
               <button type="button" onClick={() => onUpdateSpace(t)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Update space</button>
               <button type="button" onClick={wrap(async () => { await api('PATCH', '/trips/' + t.id, { action: 'mark_full' }); onReload(); })} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Mark full</button>
               <button type="button" onClick={() => onAssignDriver(t)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Assign driver</button>
