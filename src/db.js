@@ -26,8 +26,12 @@ module.exports = function createDb(env, defaultSqlitePath) {
     types.setTypeParser(20, val => (val === null ? null : Number(val))); // BIGINT -> JS number
     const pool = new Pool({
       connectionString: url,
-      ssl: /localhost|127\.0\.0\.1/.test(url) ? false : { rejectUnauthorized: false }
+      ssl: /localhost|127\.0\.0\.1/.test(url) ? false : { rejectUnauthorized: false },
+      idleTimeoutMillis: 20000,
+      connectionTimeoutMillis: 10000,
+      keepAlive: true
     });
+    pool.on('error', err => console.error('PG pool idle client error:', err.message));
     const wrap = client => ({
       isPg: true,
       async get(sql, params = []) {
