@@ -71,12 +71,15 @@ module.exports = function mount(app, { db, auth, env, ah }) {
   }
 
   async function analyzeSpaceWithGroq(opts) {
-    const { mode, mime, data, vehicle_type, free_cbm, free_kg } = opts;
+    const { mode, mime, data, vehicle_type, body_type, total_cbm, total_kg, free_cbm, free_kg } = opts;
     if (!env.GROQ_API_KEY) return heuristicSpaceEstimate(opts);
     const spec = L.VEHICLE_SPECS[vehicle_type] || L.VEHICLE_SPECS.EICHER_14FT;
+    const maxCbm = total_cbm > 0 ? total_cbm : spec.cbm;
+    const maxKg = total_kg > 0 ? total_kg : spec.kg;
+    const truckCtx = `${spec.label} (${body_type || 'CLOSED'} body, max capacity ${maxKg} kg / ${maxCbm} CBM${free_cbm != null ? `, currently ${free_cbm} CBM & ${free_kg} kg free` : ''})`;
     const prompt = mode === 'truck_space'
-      ? `You are a road-freight cargo space estimator. Inspect this photo of a truck/container interior (${spec.label}, max ${spec.kg} kg, ${spec.cbm} CBM). Return ONLY valid JSON with keys: estimated_free_pct (integer 0-100), estimated_free_cbm (number), estimated_free_kg (number), suggested_cargo (short string of what boxes/pallets fit), fits_summary (1 concise sentence), confidence ("low"|"medium"|"high").`
-      : `You are a road-freight cargo estimator. Inspect this photo of cargo/boxes/cart. Return ONLY valid JSON with keys: cargo_type (short string), estimated_boxes (integer >= 1), avg_box_cm (object with length_cm, width_cm, height_cm integers), estimated_cbm (number), estimated_kg (number), fits_summary (1 concise sentence), confidence ("low"|"medium"|"high").`;
+      ? `You are a road-freight cargo space estimator. Inspect this photo of a ${truckCtx} interior. Keep estimated_free_cbm strictly within 0 to ${maxCbm} and estimated_free_kg strictly within 0 to ${maxKg}. Return ONLY valid JSON with keys: estimated_free_pct (integer 0-100), estimated_free_cbm (number), estimated_free_kg (number), suggested_cargo (short string of what boxes/pallets fit), fits_summary (1 concise sentence), confidence ("low"|"medium"|"high").`
+      : `You are a road-freight cargo estimator for a ${truckCtx}. Inspect this photo of cargo/boxes/cart. Estimate realistic Indian commercial carton/pallet dimensions (each side 5-400 cm) and total weight (1-${maxKg} kg). Return ONLY valid JSON with keys: cargo_type (short string), estimated_boxes (integer 1-2000), avg_box_cm (object with length_cm, width_cm, height_cm integers), estimated_cbm (number), estimated_kg (number), fits_summary (1 concise sentence), confidence ("low"|"medium"|"high").`;
     try {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
@@ -102,8 +105,8 @@ module.exports = function mount(app, { db, auth, env, ah }) {
       if (!parsed || typeof parsed !== 'object') return heuristicSpaceEstimate(opts);
       if (mode === 'truck_space') {
         const pct = Math.max(0, Math.min(100, Math.round(+parsed.estimated_free_pct || 40)));
-        const cbm = r2(Math.max(0.1, +parsed.estimated_free_cbm || (spec.cbm * pct / 100)));
-        const kg = Math.max(10, Math.round(+parsed.estimated_free_kg || (spec.kg * pct / 100)));
+        const cbm = r2(Math.max(0.1, Math.min(maxCbm, +parsed.estimated_free_cbm || (maxCbm * pct / 100))));
+        const kg = Math.max(10, Math.min(maxKg, Math.round(+parsed.estimated_free_kg || (maxKg * pct / 100))));
         return {
           mode, estimated_free_pct: pct, estimated_free_cbm: cbm, estimated_free_kg: kg,
           suggested_cargo: String(parsed.suggested_cargo || 'Standard export cartons').slice(0, 140),
@@ -112,11 +115,13 @@ module.exports = function mount(app, { db, auth, env, ah }) {
           source: 'groq_vision'
         };
       }
-      const boxes = Math.max(1, Math.round(+parsed.estimated_boxes || 10));
+      const boxes = Math.max(1, Math.min(2000, Math.round(+parsed.estimated_boxes || 10)));
       const ab = parsed.avg_box_cm || {};
-      const avg = { length_cm: Math.max(5, Math.round(+ab.length_cm || 45)), width_cm: Math.max(5, Math.round(+ab.width_cm || 35)), height_cm: Math.max(5, Math.round(+ab.height_cm || 30)) };
-      const cbm = r2(Math.max(0.05, +parsed.estimated_cbm || (avg.length_cm * avg.width_cm * avg.height_cm / 1e6) * boxes));
-      const kg = r2(Math.max(1, +parsed.estimated_kg || boxes * 15));
+      const clampDim = (v, d) => Math.max(5, Math.min(400, Math.round(+v || d)));
+      const avg = { length_cm: clampDim(ab.length_cm, 45), width_cm: clampDim(ab.width_cm, 35), height_cm: clampDim(ab.height_cm, 30) };
+      const boxCbm = (avg.length_cm * avg.width_cm * avg.height_cm / 1e6) * boxes;
+      const cbm = r2(Math.max(0.05, Math.min(maxCbm * 1.5, +parsed.estimated_cbm || boxCbm)));
+      const kg = r2(Math.max(1, Math.min(maxKg * 1.5, +parsed.estimated_kg || boxes * 15)));
       const out = {
         mode, cargo_type: String(parsed.cargo_type || 'Commercial cargo').slice(0, 100),
         estimated_boxes: boxes, avg_box_cm: avg, estimated_cbm: cbm, estimated_kg: kg,
@@ -145,6 +150,9 @@ module.exports = function mount(app, { db, auth, env, ah }) {
     const result = await analyzeSpaceWithGroq({
       mode: b.mode, mime, data,
       vehicle_type: b.vehicle_type,
+      body_type: b.body_type,
+      total_cbm: b.total_cbm != null ? +b.total_cbm : undefined,
+      total_kg: b.total_kg != null ? +b.total_kg : undefined,
       free_cbm: b.free_cbm != null ? +b.free_cbm : undefined,
       free_kg: b.free_kg != null ? +b.free_kg : undefined
     });

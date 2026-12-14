@@ -398,7 +398,17 @@ export default function Marketplace() {
               if (!f) return;
               showToast('Analyzing empty truck space...');
               const x = await fileToBase64(f);
-              const r = await api('POST', '/ai/analyze-space', { mode: 'truck_space', mime: x.mime, data: x.data, vehicle_type: t.vehicle.truck_type });
+              const r = await api('POST', '/ai/analyze-space', {
+                mode: 'truck_space',
+                mime: x.mime,
+                data: x.data,
+                vehicle_type: t.vehicle.truck_type,
+                body_type: t.body_type,
+                total_cbm: t.total_cbm,
+                total_kg: t.total_kg,
+                free_cbm: t.free_cbm,
+                free_kg: t.free_kg
+              });
               setAiSpaceModal({ trip: t, res: r, free_kg: r.estimated_free_kg, free_cbm: r.estimated_free_cbm });
             })}
             onUpdateSpace={(t) => setUpdateSpaceModal({ trip: t, free_kg: t.free_kg, free_cbm: t.free_cbm })}
@@ -739,6 +749,10 @@ function BookView({ trip, onBack, onBooked, showToast, wrap }) {
         mode: 'cargo',
         mime: x.mime,
         data: x.data,
+        vehicle_type: trip.vehicle?.truck_type,
+        body_type: trip.body_type,
+        total_cbm: trip.total_cbm,
+        total_kg: trip.total_kg,
         free_cbm: trip.free_cbm,
         free_kg: trip.free_kg
       });
