@@ -512,7 +512,8 @@ textarea {
   background: var(--surface);
   color: var(--ink);
   transition: border-color .13s, box-shadow .13s;
-  appearance: none
+  appearance: none;
+  -moz-appearance: textfield
 }
 
 select {
