@@ -45,17 +45,20 @@ export default function SupportChat() {
     const text = chatInput.trim();
     if (!text || sending) return;
     setChatInput('');
+    setMsgs((prev) => [...prev, { sender: 'visitor', text }]);
     setSending(true);
     try {
-      const r = await rawFetch('/api/chat', 'POST', { convId, text });
+      const r = await rawFetch('/api/chat', 'POST', { convId, text }, '');
       if (r.convId && r.convId !== convId) {
         setConvId(r.convId);
         try {
-          localStorage.setItem('bb_chat_id', r.convId);
+          localStorage.setItem('bb_chat_id', String(r.convId));
         } catch {}
       }
       if (Array.isArray(r.messages)) setMsgs(r.messages);
-    } catch {}
+    } catch (err) {
+      setMsgs((prev) => [...prev, { sender: 'team', text: err.message || 'Could not reach assistant. Please try again.' }]);
+    }
     setSending(false);
   }
 

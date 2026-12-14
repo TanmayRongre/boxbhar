@@ -154,6 +154,41 @@ app.post('/api/chat/messages', auth, limit('chat', 30, 600e3), ah(async (req, re
   res.json({ ok: true });
 }));
 
+app.get('/api/chat/:id', limit('chat', 60, 600e3), ah(async (req, res) => {
+  const id = +req.params.id;
+  if (!id) return res.status(400).json({ error: 'Invalid conversation.' });
+  const messages = await db.all('SELECT sender, text, ts FROM msgs WHERE conv_id=? ORDER BY ts, id', [id]);
+  res.json({ messages });
+}));
+
+app.post('/api/chat', limit('chat', 30, 600e3), ah(async (req, res) => {
+  const text = String(req.body.text || '').trim().slice(0, 1000);
+  if (!text) return res.status(400).json({ error: 'Type a message first.' });
+  const t = now();
+  let c = req.body.convId ? await db.get('SELECT id, status, first_reply FROM convs WHERE id=?', [+req.body.convId]) : null;
+  if (!c) {
+    const guestPhone = 'guest-' + crypto.randomBytes(5).toString('hex');
+    const u = await db.run('INSERT INTO users(phone,created) VALUES(?,?)', [guestPhone, t], { returningId: true });
+    const ins = await db.run('INSERT INTO convs(user_id,topic,started,last_msg) VALUES(?,?,?,?)', [u.lastInsertRowid, topicOf(text), t, t], { returningId: true });
+    c = { id: ins.lastInsertRowid, status: 'open', first_reply: null };
+  }
+  await db.run('INSERT INTO msgs(conv_id,sender,text,ts) VALUES(?,?,?,?)', [c.id, 'visitor', text, t]);
+  await db.run("UPDATE convs SET status='open', unread=1, last_msg=? WHERE id=?", [t, c.id]);
+  const wantHuman = /\b(human|agent|person|support|call me|team member)\b/i.test(text);
+  if (env.GROQ_API_KEY && c.status !== 'human' && !wantHuman) {
+    try {
+      const reply = await groqReply(c.id);
+      if (reply) {
+        const rt = now();
+        await db.run('INSERT INTO msgs(conv_id,sender,text,ts) VALUES(?,?,?,?)', [c.id, 'team', reply, rt]);
+        await db.run("UPDATE convs SET status='answered', unread=0, last_msg=? WHERE id=?", [rt, c.id]);
+      }
+    } catch (e) { console.error('Groq error:', e.message); }
+  }
+  const messages = await db.all('SELECT sender, text, ts FROM msgs WHERE conv_id=? ORDER BY ts, id', [c.id]);
+  res.json({ convId: c.id, messages });
+}));
+
 // ---------- Events ----------
 app.post('/api/events', limit('ev', 60, 60e3), ah(async (req, res) => {
   const type = req.body.type, v = String(req.body.visitor || '').slice(0, 40);
