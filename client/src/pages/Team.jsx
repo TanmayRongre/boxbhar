@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
-import { ThemeButton } from '../components/UI';
 import { dt, formatChatHtml, rawFetch } from '../lib/api';
 
-export default function Team({ theme, onToggleTheme }) {
+export default function Team() {
   const [pw, setPw] = useState('');
   const [tok, setTok] = useState(() => {
     try {
@@ -76,7 +75,6 @@ export default function Team({ theme, onToggleTheme }) {
         rightSlot={
           <>
             <span className="text-xs font-h uppercase tracking-wider text-[var(--on-steel-mut)]">Team Ops</span>
-            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             {tok && (
               <button
                 type="button"

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
-import { ThemeButton } from '../components/UI';
 import { fileToBase64, pickFile, rawFetch } from '../lib/api';
 
 const T = {
@@ -10,7 +9,7 @@ const T = {
   mr: { title: 'ड्रायव्हर', phone: 'मोबाइल नंबर', send: 'कोड पाठवा', code: 'कोड', verify: 'पडताळा', trips: 'तुमचे पिकअप', none: 'अजून कोणतेही पिकअप नाहीत', pickup: 'पिकअप OTP (4 अंक)', photos: 'गाडीतील मालाचे फोटो (2 ते 4)', add: 'फोटो जोडा', weight: 'प्रत्यक्ष वजन (किलो)', submit: 'लोडिंग सबमिट करा', delivery: 'डिलिव्हरी OTP (4 अंक)', epod: 'सही केलेल्या डिलिव्हरी पावतीचा फोटो', deliver: 'डिलिव्हरी निश्चित करा', done: 'झाले. धन्यवाद.', wait: 'माल लोड झाला. ट्रान्सपोर्टर निघाल्याचे नोंदवेपर्यंत थांबा.', disp: 'वजनातील फरकाची BoxBhar तपासणी करत आहे.', logout: 'लॉग आउट', pay: 'व्यापाऱ्याने उर्वरित रक्कम भरण्याची वाट पाहत आहे.', refresh: 'रिफ्रेश', from: 'पासून', to: 'पर्यंत' }
 };
 
-export default function Driver({ theme, onToggleTheme }) {
+export default function Driver() {
   const [lang, setLang] = useState(() => localStorage.getItem('bb_dl') || 'en');
   const [token, setToken] = useState(() => localStorage.getItem('bb_token') || '');
   const [phone, setPhone] = useState('');
@@ -119,7 +118,6 @@ export default function Driver({ theme, onToggleTheme }) {
         rightSlot={
           <>
             <span className="hidden sm:inline text-xs uppercase tracking-wider text-[var(--on-steel-mut)]">{t('title')}</span>
-            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             <select
               value={lang}
               onChange={(e) => {

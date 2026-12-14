@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
-import { ThemeButton } from '../components/UI';
 
-export function Privacy({ theme, onToggleTheme }) {
+export function Privacy() {
   return (
-    <LegalShell title="Privacy Policy" theme={theme} onToggleTheme={onToggleTheme}>
+    <LegalShell title="Privacy Policy">
       <p className="text-xs text-[var(--muted)] mb-6">Last updated: [date] · Draft for legal review (DPDP Act, 2023)</p>
       <Section h="1. Data Controller">[business name, address and email]</Section>
       <Section h="2. Information We Collect">Mobile numbers for OTP authentication, business tax records (GSTIN, PAN, IEC), vehicle registration/RC/insurance documents, cargo photos, and location pins shared during trips.</Section>
@@ -16,9 +15,9 @@ export function Privacy({ theme, onToggleTheme }) {
   );
 }
 
-export function Terms({ theme, onToggleTheme }) {
+export function Terms() {
   return (
-    <LegalShell title="Terms of Service" theme={theme} onToggleTheme={onToggleTheme}>
+    <LegalShell title="Terms of Service">
       <p className="text-xs text-[var(--muted)] mb-6">Last updated: [date] · Draft for legal review</p>
       <Section h="1. Marketplace Role">BoxBhar is a B2B digital marketplace connecting verified traders/exporters with verified logistics service providers (LSPs), not a common carrier.</Section>
       <Section h="2. Slot Token & Refunds">[refund terms] · 25% slot token locks space for 15 minutes; [Settlement and dispute terms].</Section>
@@ -38,16 +37,13 @@ function Section({ h, children }) {
   );
 }
 
-function LegalShell({ title, theme, onToggleTheme, children }) {
+function LegalShell({ title, children }) {
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <Navbar
         showCta={false}
         rightSlot={
-          <>
-            <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
-            <Link to="/app" className="px-3.5 py-1.5 rounded text-xs font-semibold bg-[var(--signal)] text-white">Log in</Link>
-          </>
+          <Link to="/app" className="px-3.5 py-1.5 rounded text-xs font-semibold bg-[var(--signal)] text-white">Log in</Link>
         }
       />
       <main className="max-w-3xl mx-auto px-4 py-10">

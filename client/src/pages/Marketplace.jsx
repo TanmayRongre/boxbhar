@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import { Badge, CapBars, RouteLine } from '../components/AppShared';
-import { Modal, ThemeButton, Toast } from '../components/UI';
+import { Modal, Toast } from '../components/UI';
 import { api, dt, fileToBase64, getToken, inr, openMedia, pickFile, rawFetch, setToken, uploadMedia } from '../lib/api';
 
 const STEPS = ['DRAFT', 'SLOT_LOCKED', 'EWAY_VERIFIED', 'LOADED', 'IN_TRANSIT', 'DELIVERED', 'SETTLED'];
 
-export default function Marketplace({ theme, onToggleTheme }) {
+export default function Marketplace() {
   const [token, setTok] = useState(() => getToken());
   const [me, setMe] = useState(null);
   const [specs, setSpecs] = useState({});
@@ -170,7 +170,6 @@ export default function Marketplace({ theme, onToggleTheme }) {
                 {me.name || me.phone} · {me.role}
               </span>
             )}
-            <ThemeButton theme={theme} onToggle={onToggleTheme} />
             {token && (
               <button
                 type="button"
