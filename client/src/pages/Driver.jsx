@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
+import V1PartnerPanel from '../components/V1PartnerPanel';
 import { fileToBase64, pickFile, rawFetch } from '../lib/api';
 
 const T = {
@@ -135,6 +136,7 @@ export default function Driver() {
       />
 
       <main className="max-w-[540px] mx-auto p-4 space-y-4">
+        <V1PartnerPanel token={token} />
         <>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={() => loadBookings()} className="py-2.5 rounded border border-[var(--line-2)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">{t('refresh')}</button>

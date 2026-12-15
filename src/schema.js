@@ -49,6 +49,15 @@ CREATE TABLE IF NOT EXISTS chat_messages(id TEXT PRIMARY KEY, booking_id TEXT NO
 CREATE INDEX IF NOT EXISTS ix_trips_search ON trips(status, origin_hub, dest_hub, cutoff_at);
 CREATE INDEX IF NOT EXISTS ix_bookings_trip ON bookings(trip_id, status);
 CREATE INDEX IF NOT EXISTS ix_chat ON chat_messages(booking_id, created);
+
+CREATE TABLE IF NOT EXISTS hubs(id TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL, lat DOUBLE PRECISION NOT NULL, lng DOUBLE PRECISION NOT NULL, hours TEXT NOT NULL DEFAULT '06:00-22:00', created BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS vehicle_master(id TEXT PRIMARY KEY, model TEXT NOT NULL, body_type TEXT NOT NULL, length_ft DOUBLE PRECISION NOT NULL, width_ft DOUBLE PRECISION NOT NULL, height_ft DOUBLE PRECISION NOT NULL, volume_cft DOUBLE PRECISION NOT NULL, payload_kg DOUBLE PRECISION NOT NULL, created BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_cards(id TEXT PRIMARY KEY, corridor TEXT NOT NULL, leg_type TEXT NOT NULL, vehicle_type TEXT NOT NULL, base_charge DOUBLE PRECISION NOT NULL DEFAULT 0, per_km DOUBLE PRECISION NOT NULL DEFAULT 0, per_kg DOUBLE PRECISION NOT NULL DEFAULT 0, min_charge DOUBLE PRECISION NOT NULL DEFAULT 0, handling_per_tonne DOUBLE PRECISION NOT NULL DEFAULT 150, margin_pct DOUBLE PRECISION NOT NULL DEFAULT 15, benchmark_price DOUBLE PRECISION NOT NULL DEFAULT 0, updated_at BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS v1_orders(id TEXT PRIMARY KEY, shipper_id INTEGER NOT NULL, corridor TEXT NOT NULL, pickup_address TEXT NOT NULL, pickup_lat DOUBLE PRECISION, pickup_lng DOUBLE PRECISION, pickup_pincode TEXT, pickup_contact_name TEXT, pickup_contact_phone TEXT, drop_address TEXT NOT NULL, drop_lat DOUBLE PRECISION, drop_lng DOUBLE PRECISION, drop_pincode TEXT, drop_contact_name TEXT, drop_contact_phone TEXT, goods_type TEXT NOT NULL, weight_kg DOUBLE PRECISION NOT NULL, volume_cft DOUBLE PRECISION NOT NULL, packages INTEGER NOT NULL DEFAULT 1, package_size TEXT, is_fragile INTEGER NOT NULL DEFAULT 0, declared_value DOUBLE PRECISION NOT NULL DEFAULT 0, eway_bill_no TEXT, prohibited_confirmed INTEGER NOT NULL DEFAULT 0, pickup_window TEXT, price DOUBLE PRECISION NOT NULL, eta_range TEXT, status TEXT NOT NULL DEFAULT 'BOOKED', payment_status TEXT NOT NULL DEFAULT 'PENDING', gateway_ref TEXT, invoice_no TEXT, created BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS legs(id TEXT PRIMARY KEY, order_id TEXT NOT NULL, type TEXT NOT NULL CHECK(type IN ('first_mile','line_haul','last_mile')), seq INTEGER NOT NULL, partner_id INTEGER, vehicle_id TEXT, trip_id TEXT, from_label TEXT, from_lat DOUBLE PRECISION, from_lng DOUBLE PRECISION, to_label TEXT, to_lat DOUBLE PRECISION, to_lng DOUBLE PRECISION, planned_at BIGINT, started_at BIGINT, ended_at BIGINT, status TEXT NOT NULL DEFAULT 'UNASSIGNED', payout DOUBLE PRECISION NOT NULL DEFAULT 0, handover_otp TEXT, handover_photo_url TEXT, offer_expires_at BIGINT, exception_reason TEXT, created BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS order_events(id SERIAL PRIMARY KEY, order_id TEXT NOT NULL, leg_id TEXT, type TEXT NOT NULL, at BIGINT NOT NULL, lat DOUBLE PRECISION, lng DOUBLE PRECISION, photo_url TEXT, actor_id INTEGER, notes TEXT);
+CREATE TABLE IF NOT EXISTS payouts(id TEXT PRIMARY KEY, partner_id INTEGER NOT NULL, leg_ids TEXT NOT NULL, amount DOUBLE PRECISION NOT NULL, status TEXT NOT NULL DEFAULT 'DUE', upi_or_bank TEXT, paid_at BIGINT, created BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS ratings(id TEXT PRIMARY KEY, order_id TEXT NOT NULL, from_user INTEGER NOT NULL, to_user INTEGER NOT NULL, score INTEGER NOT NULL, comment TEXT, created BIGINT NOT NULL);
 `);
     return;
   }
@@ -90,5 +99,23 @@ CREATE TABLE IF NOT EXISTS chat_messages(id TEXT PRIMARY KEY, booking_id TEXT NO
 CREATE INDEX IF NOT EXISTS ix_trips_search ON trips(status, origin_hub, dest_hub, cutoff_at);
 CREATE INDEX IF NOT EXISTS ix_bookings_trip ON bookings(trip_id, status);
 CREATE INDEX IF NOT EXISTS ix_chat ON chat_messages(booking_id, created);
+
+CREATE TABLE IF NOT EXISTS hubs(id TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL, lat REAL NOT NULL, lng REAL NOT NULL, hours TEXT NOT NULL DEFAULT '06:00-22:00', created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS vehicle_master(id TEXT PRIMARY KEY, model TEXT NOT NULL, body_type TEXT NOT NULL, length_ft REAL NOT NULL, width_ft REAL NOT NULL, height_ft REAL NOT NULL, volume_cft REAL NOT NULL, payload_kg REAL NOT NULL, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_cards(id TEXT PRIMARY KEY, corridor TEXT NOT NULL, leg_type TEXT NOT NULL, vehicle_type TEXT NOT NULL, base_charge REAL NOT NULL DEFAULT 0, per_km REAL NOT NULL DEFAULT 0, per_kg REAL NOT NULL DEFAULT 0, min_charge REAL NOT NULL DEFAULT 0, handling_per_tonne REAL NOT NULL DEFAULT 150, margin_pct REAL NOT NULL DEFAULT 15, benchmark_price REAL NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS v1_orders(id TEXT PRIMARY KEY, shipper_id INTEGER NOT NULL, corridor TEXT NOT NULL, pickup_address TEXT NOT NULL, pickup_lat REAL, pickup_lng REAL, pickup_pincode TEXT, pickup_contact_name TEXT, pickup_contact_phone TEXT, drop_address TEXT NOT NULL, drop_lat REAL, drop_lng REAL, drop_pincode TEXT, drop_contact_name TEXT, drop_contact_phone TEXT, goods_type TEXT NOT NULL, weight_kg REAL NOT NULL, volume_cft REAL NOT NULL, packages INTEGER NOT NULL DEFAULT 1, package_size TEXT, is_fragile INTEGER NOT NULL DEFAULT 0, declared_value REAL NOT NULL DEFAULT 0, eway_bill_no TEXT, prohibited_confirmed INTEGER NOT NULL DEFAULT 0, pickup_window TEXT, price REAL NOT NULL, eta_range TEXT, status TEXT NOT NULL DEFAULT 'BOOKED', payment_status TEXT NOT NULL DEFAULT 'PENDING', gateway_ref TEXT, invoice_no TEXT, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS legs(id TEXT PRIMARY KEY, order_id TEXT NOT NULL, type TEXT NOT NULL CHECK(type IN ('first_mile','line_haul','last_mile')), seq INTEGER NOT NULL, partner_id INTEGER, vehicle_id TEXT, trip_id TEXT, from_label TEXT, from_lat REAL, from_lng REAL, to_label TEXT, to_lat REAL, to_lng REAL, planned_at INTEGER, started_at INTEGER, ended_at INTEGER, status TEXT NOT NULL DEFAULT 'UNASSIGNED', payout REAL NOT NULL DEFAULT 0, handover_otp TEXT, handover_photo_url TEXT, offer_expires_at INTEGER, exception_reason TEXT, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS order_events(id INTEGER PRIMARY KEY, order_id TEXT NOT NULL, leg_id TEXT, type TEXT NOT NULL, at INTEGER NOT NULL, lat REAL, lng REAL, photo_url TEXT, actor_id INTEGER, notes TEXT);
+CREATE TABLE IF NOT EXISTS payouts(id TEXT PRIMARY KEY, partner_id INTEGER NOT NULL, leg_ids TEXT NOT NULL, amount REAL NOT NULL, status TEXT NOT NULL DEFAULT 'DUE', upi_or_bank TEXT, paid_at INTEGER, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS ratings(id TEXT PRIMARY KEY, order_id TEXT NOT NULL, from_user INTEGER NOT NULL, to_user INTEGER NOT NULL, score INTEGER NOT NULL, comment TEXT, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_legs_order ON legs(order_id, seq);
+CREATE INDEX IF NOT EXISTS ix_order_events_order ON order_events(order_id, at);
 `);
+  for (const col of [
+    "ALTER TABLE users ADD COLUMN language TEXT NOT NULL DEFAULT 'en'",
+    "ALTER TABLE users ADD COLUMN blocked INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE users ADD COLUMN kyc_notes TEXT"
+  ]) {
+    try { await db.exec(col); } catch (_) {}
+  }
 };

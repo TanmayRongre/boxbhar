@@ -26,7 +26,9 @@ if (PROD && [OTP_PEPPER, TEAM_SECRET, TEAM_PASSWORD].some(v => v.startsWith('cha
 }
 
 const db = createDb(env, path.join(__dirname, 'boxbhar.db'));
-const ready = ensure(db).catch(e => { console.error('DB init failed:', e); process.exit(1); });
+const seedV1 = require('./src/seedV1');
+const mountV1Routes = require('./src/v1Routes');
+const ready = ensure(db).then(() => seedV1(db)).catch(e => { console.error('DB init failed:', e); process.exit(1); });
 
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const now = () => Date.now();
@@ -253,12 +255,15 @@ app.post('/api/team/chats/:id/read', teamAuth, ah(async (req, res) => {
 // ---------- MVP marketplace (spec v1.0) ----------
 require('./src/mvp')(app, { db, auth, env, PROD, ah });
 
+const requireRole = (role) => (req, res, next) => (req.user?.role?.toLowerCase() === role.toLowerCase() ? next() : res.status(403).json({ error: 'Forbidden' }));
+mountV1Routes(app, db, { requireAuth: auth, requireRole, ah });
+
 // ---------- Health & Static pages ----------
 app.get('/health', ah(async (_, res) => { await db.get('SELECT 1 ok'); res.json({ ok: true, db: db.isPg ? 'postgres' : 'sqlite' }); }));
 const distDir = path.join(__dirname, 'dist');
 if (fs.existsSync(path.join(distDir, 'index.html'))) {
   app.use(express.static(distDir));
-  app.get(['/', '/app', '/driver', '/team', '/privacy', '/terms'], (_, res) => res.sendFile(path.join(distDir, 'index.html')));
+  app.get(['/', '/app', '/driver', '/team', '/track/:id', '/privacy', '/terms'], (_, res) => res.sendFile(path.join(distDir, 'index.html')));
 }
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.get('/team', (_, res) => res.sendFile(path.join(__dirname, 'public', 'team.html')));

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
+import V1ShipperFlow from '../components/V1ShipperFlow';
+import V1OpsPanel from '../components/V1OpsPanel';
 import { Badge, CapBars, RouteLine } from '../components/AppShared';
 import { Modal, Toast } from '../components/UI';
 import { api, dt, fileToBase64, getToken, inr, openMedia, pickFile, rawFetch, setToken, uploadMedia } from '../lib/api';
@@ -209,6 +211,12 @@ export default function Marketplace() {
       />
 
       <main className="max-w-5xl mx-auto px-4 py-6 pb-20 space-y-5">
+        {(!me || me.role === 'TRADER' || me.role === 'shipper') && (
+          <V1ShipperFlow token={token} />
+        )}
+        {(me?.role === 'ADMIN' || me?.role === 'admin') && (
+          <V1OpsPanel token={token} />
+        )}
         {loading && <div className="text-sm text-[var(--muted)]">Loading...</div>}
 
         {/* Login */}
