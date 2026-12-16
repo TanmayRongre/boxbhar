@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import V1ShipperFlow from '../components/V1ShipperFlow';
 import V1OpsPanel from '../components/V1OpsPanel';
-import { Badge, CapBars, RouteLine } from '../components/AppShared';
+import { Badge, CapBars, RouteLine, Skeleton } from '../components/AppShared';
 import { Modal, Toast } from '../components/UI';
 import { api, dt, fileToBase64, getToken, inr, openMedia, pickFile, rawFetch, setToken, uploadMedia } from '../lib/api';
 
@@ -217,7 +217,13 @@ export default function Marketplace() {
         {(me?.role === 'ADMIN' || me?.role === 'admin') && (
           <V1OpsPanel token={token} />
         )}
-        {loading && <div className="text-sm text-[var(--muted)]">Loading...</div>}
+        {loading && (
+          <div className="max-w-md mx-auto bg-[var(--surface)] border border-[var(--line)] rounded p-6 space-y-3" role="status" aria-label="Loading">
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-3 w-3/4" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        )}
 
         {/* Login */}
         {!token && (
@@ -1136,11 +1142,14 @@ function FleetView({ vehicles, specs, onReload, showToast, wrap }) {
   );
 }
 
-function TripsView({ trips, vehicles, specs, onReload, onAiSpace, onUpdateSpace, onAssignDriver, showToast, wrap }) {
-  const [f, setF] = useState({ vehicle_id: vehicles[0]?.id || '', origin_hub: '', dest_hub: '', stops: '', departure_at: '', cutoff_at: '', total_kg: '', total_cbm: '', rate_per_kg: '', rate_per_cbm: '', body_type: 'CLOSED', driver_phone: '' });
+function TripsView({ trips = [], vehicles = [], specs = {}, onReload, onAiSpace, onUpdateSpace, onAssignDriver, showToast, wrap }) {
+  const safeTrips = Array.isArray(trips) ? trips : [];
+  const safeVehicles = Array.isArray(vehicles) ? vehicles : [];
+  const safeSpecs = specs || {};
+  const [f, setF] = useState({ vehicle_id: safeVehicles[0]?.id || '', origin_hub: '', dest_hub: '', stops: '', departure_at: '', cutoff_at: '', total_kg: '', total_cbm: '', rate_per_kg: '', rate_per_cbm: '', body_type: 'CLOSED', driver_phone: '' });
 
   useEffect(() => {
-    if (!f.vehicle_id && vehicles[0]?.id) setF((p) => ({ ...p, vehicle_id: vehicles[0].id }));
+    if (!f.vehicle_id && safeVehicles[0]?.id) setF((p) => ({ ...p, vehicle_id: safeVehicles[0].id }));
   }, [vehicles]);
 
   const publish = wrap(async (e) => {
@@ -1162,10 +1171,10 @@ function TripsView({ trips, vehicles, specs, onReload, onAiSpace, onUpdateSpace,
   return (
     <div className="space-y-4">
       <h2 className="text-2xl">Trips</h2>
-      {trips.map((t) => (
+      {safeTrips.map((t) => (
         <div key={t.id} className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-2">
           <div className="flex justify-between items-center">
-            <strong className="font-h">{t.vehicle.reg_number}</strong>
+            <strong className="font-h">{t.vehicle?.reg_number || t.vehicle_id || 'Vehicle'}</strong>
             <Badge tone={t.status === 'OPEN' ? 'g' : 'o'}>{t.status}</Badge>
           </div>
           <RouteLine stops={t.stops} origin={t.origin_hub} dest={t.dest_hub} />
@@ -1187,14 +1196,14 @@ function TripsView({ trips, vehicles, specs, onReload, onAiSpace, onUpdateSpace,
 
       <form onSubmit={publish} className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-4">
         <h3 className="text-base">Publish a trip</h3>
-        {vehicles.length === 0 ? (
+        {safeVehicles.length === 0 ? (
           <p className="text-xs text-[var(--alarm)] font-semibold">Add a vehicle first in Fleet.</p>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">Vehicle</label>
               <select className="bb-select" value={f.vehicle_id} onChange={(e) => setF({ ...f, vehicle_id: e.target.value })}>
-                {vehicles.map((v) => <option key={v.id} value={v.id}>{v.reg_number} ({specs[v.truck_type]?.label || v.truck_type})</option>)}
+                {safeVehicles.map((v) => <option key={v.id} value={v.id}>{v.reg_number} ({safeSpecs[v.truck_type]?.label || v.truck_type})</option>)}
               </select>
             </div>
             <Field label="Origin hub / MIDC" required value={f.origin_hub} onChange={(v) => setF({ ...f, origin_hub: v })} />
@@ -1208,7 +1217,7 @@ function TripsView({ trips, vehicles, specs, onReload, onAiSpace, onUpdateSpace,
             <Field label="Driver mobile" value={f.driver_phone} onChange={(v) => setF({ ...f, driver_phone: v })} />
           </div>
         )}
-        <button type="submit" disabled={vehicles.length === 0} className="px-5 py-2.5 rounded bg-[var(--signal)] disabled:opacity-40 text-white text-sm font-semibold cursor-pointer">
+        <button type="submit" disabled={safeVehicles.length === 0} className="px-5 py-2.5 rounded bg-[var(--signal)] disabled:opacity-40 text-white text-sm font-semibold cursor-pointer">
           Publish trip
         </button>
       </form>

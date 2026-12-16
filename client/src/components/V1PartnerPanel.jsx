@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Globe, MapPin, Navigation, AlertTriangle, IndianRupee } from 'lucide-react';
 import { fileToBase64, pickFile } from '../lib/api';
+import { Skeleton, SkeletonList } from './AppShared';
 
 const LANG_KEY = 'bb_lang';
 
@@ -29,6 +30,7 @@ export default function V1PartnerPanel({ token, lang: langProp }) {
   const [earnings, setEarnings] = useState({ legs: [], payouts: [] });
   const [otpInput, setOtpInput] = useState({});
   const [msg, setMsg] = useState('');
+  const [loading, setLoading] = useState(true);
 
   const t = LANG_LABELS[lang] || LANG_LABELS.en;
 
@@ -42,12 +44,17 @@ export default function V1PartnerPanel({ token, lang: langProp }) {
 
   const load = async () => {
     if (!token) return;
-    const [jr, er] = await Promise.all([
-      fetch('/api/v1/partner/jobs', { headers: { Authorization: `Bearer ${token}` } }),
-      fetch('/api/v1/partner/earnings', { headers: { Authorization: `Bearer ${token}` } }),
-    ]);
-    if (jr.ok) setJobs(await jr.json());
-    if (er.ok) setEarnings(await er.json());
+    setLoading(true);
+    try {
+      const [jr, er] = await Promise.all([
+        fetch('/api/v1/partner/jobs', { headers: { Authorization: `Bearer ${token}` } }),
+        fetch('/api/v1/partner/earnings', { headers: { Authorization: `Bearer ${token}` } }),
+      ]);
+      if (jr.ok) setJobs(await jr.json());
+      if (er.ok) setEarnings(await er.json());
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => { load(); }, [token]);
@@ -160,7 +167,9 @@ export default function V1PartnerPanel({ token, lang: langProp }) {
 
       {msg && <div className="text-xs bg-[var(--info-wash)] border border-[var(--info)]/40 text-[var(--info)] px-3 py-2 rounded-[var(--r)]">{msg}</div>}
 
-      {jobs.length === 0 ? (
+      {loading ? (
+        <SkeletonList rows={2} lines={2} />
+      ) : jobs.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">No v1 leg jobs assigned yet.</p>
       ) : (
         <div className="space-y-3">
@@ -182,8 +191,8 @@ export default function V1PartnerPanel({ token, lang: langProp }) {
 
               {leg.status === 'OFFERED' ? (
                 <div className="flex gap-2">
-                  <button onClick={() => respond(leg.id, true)} className="flex-1 py-2.5 rounded-[var(--r)] bg-[var(--jade)] text-[var(--on-jade)] font-bold text-sm">{t.accept}</button>
-                  <button onClick={() => respond(leg.id, false)} className="px-4 py-2.5 rounded-[var(--r)] bg-[var(--surface-2)] text-[var(--ink-2)] font-semibold text-sm">{t.decline}</button>
+                  <button onClick={() => respond(leg.id, true)} disabled={loading} className="flex-1 py-2.5 rounded-[var(--r)] bg-[var(--jade)] text-[var(--on-jade)] font-bold text-sm disabled:opacity-50">{t.accept}</button>
+                  <button onClick={() => respond(leg.id, false)} disabled={loading} className="px-4 py-2.5 rounded-[var(--r)] bg-[var(--surface-2)] text-[var(--ink-2)] font-semibold text-sm disabled:opacity-50">{t.decline}</button>
                 </div>
               ) : NEXT_STEP[leg.status] ? (
                 <div className="space-y-2">
@@ -214,8 +223,14 @@ export default function V1PartnerPanel({ token, lang: langProp }) {
       )}
 
       <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
-        <span className="flex items-center gap-1"><IndianRupee className="w-3.5 h-3.5 text-[var(--jade)]" /> {t.earnings}: {earnings.payouts.length} payout(s)</span>
-        <span>Completed legs: {earnings.legs.filter((l) => ['HANDED_OVER', 'DELIVERED'].includes(l.status)).length}</span>
+        <span className="flex items-center gap-1">
+          <IndianRupee className="w-3.5 h-3.5 text-[var(--jade)]" /> {t.earnings}:{' '}
+          {loading ? <Skeleton className="inline-block h-3 w-5 align-middle" /> : `${earnings.payouts.length} payout(s)`}
+        </span>
+        <span>
+          Completed legs:{' '}
+          {loading ? <Skeleton className="inline-block h-3 w-5 align-middle" /> : earnings.legs.filter((l) => ['HANDED_OVER', 'DELIVERED'].includes(l.status)).length}
+        </span>
       </div>
     </div>
   );

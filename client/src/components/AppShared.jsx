@@ -34,7 +34,7 @@ export function RouteLine({ stops = [], origin, dest }) {
       {list.map((s, idx) => (
         <React.Fragment key={idx}>
           <span className={idx === 0 || idx === list.length - 1 ? 'text-[var(--ink)]' : 'text-[var(--muted)] text-xs'}>
-            {s}
+            {typeof s === 'string' ? s : s?.hub || ''}
           </span>
           {idx < list.length - 1 && <span className="text-[var(--signal)]">→</span>}
         </React.Fragment>
@@ -53,4 +53,28 @@ export function Badge({ tone = 'default', children }) {
       ? 'bg-[var(--alarm-wash)] text-[var(--alarm)]'
       : 'bg-[var(--surface-2)] text-[var(--ink-2)]';
   return <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${cls}`}>{children}</span>;
+}
+
+// Loading placeholder: holds the layout steady so data does not pop in.
+export function Skeleton({ className = '' }) {
+  return <div aria-hidden="true" className={`bb-skel ${className}`} />;
+}
+
+// Row-shaped placeholder for lists of cards (ops board, partner jobs, pricing...).
+export function SkeletonList({ rows = 3, lines = 2, className = '' }) {
+  return (
+    <div className={`space-y-2 ${className}`} role="status" aria-label="Loading">
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="p-4 rounded-[var(--r)] border border-[var(--line)] bg-[var(--surface)] space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <Skeleton className="h-3.5 w-1/3" />
+            <Skeleton className="h-5 w-16" />
+          </div>
+          {Array.from({ length: lines }, (_, j) => (
+            <Skeleton key={j} className={`h-3 ${j % 2 ? 'w-2/5' : 'w-2/3'}`} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
 }

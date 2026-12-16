@@ -43,8 +43,10 @@ export default function Track() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] flex items-center justify-center">
-        Loading shipment tracking...
+      <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] flex flex-col items-center justify-center gap-3" role="status" aria-label="Loading shipment tracking">
+        <div className="bb-skel h-4 w-48" />
+        <div className="bb-skel h-3 w-32" />
+        <span className="sr-only">Loading shipment tracking...</span>
       </div>
     );
   }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, DollarSign, MapPin, RefreshCw, Users } from 'lucide-react';
+import { Skeleton, SkeletonList } from './AppShared';
 
 export default function V1OpsPanel({ token }) {
   const [tab, setTab] = useState('board');
@@ -14,6 +15,8 @@ export default function V1OpsPanel({ token }) {
   const [confirmPayouts, setConfirmPayouts] = useState(false);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
 
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
 
@@ -22,7 +25,7 @@ export default function V1OpsPanel({ token }) {
     const r = await fetch(url, { headers });
     if (!r.ok) {
       const d = await r.json().catch(() => ({}));
-      setErr(`${url} failed (${r.status}): ${d.error || 'Unknown error'}`);
+      setErr(`${url} failed (${r.status}): ${d.error || 'Unknown error'}${d.detail ? ` - ${d.detail}` : ''}`);
       return fallback;
     }
     return r.json();
@@ -31,25 +34,30 @@ export default function V1OpsPanel({ token }) {
   const post = async (url, body) => {
     const r = await fetch(url, { method: 'POST', headers, body: body ? JSON.stringify(body) : undefined });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { setErr(`${url} failed (${r.status}): ${d.error || 'Unknown error'}`); return null; }
+    if (!r.ok) { setErr(`${url} failed (${r.status}): ${d.error || 'Unknown error'}${d.detail ? ` - ${d.detail}` : ''}`); return null; }
     return d;
   };
 
   const loadAll = async () => {
     if (!token) return;
     setErr('');
-    const [b, h, rc, p, f] = await Promise.all([
-      getJson('/api/v1/ops/board', []),
-      getJson('/api/v1/ops/hubs', []),
-      getJson('/api/v1/ops/rate-cards', []),
-      getJson('/api/v1/ops/partners', []),
-      getJson('/api/v1/ops/finance', { orders: [], dueLegs: [], payouts: [] }),
-    ]);
-    setBoard(b);
-    setHubs(h);
-    setRateCards(rc);
-    setPartners(p);
-    setFinance(f);
+    setLoading(true);
+    try {
+      const [b, h, rc, p, f] = await Promise.all([
+        getJson('/api/v1/ops/board', []),
+        getJson('/api/v1/ops/hubs', []),
+        getJson('/api/v1/ops/rate-cards', []),
+        getJson('/api/v1/ops/partners', []),
+        getJson('/api/v1/ops/finance', { orders: [], dueLegs: [], payouts: [] }),
+      ]);
+      setBoard(b);
+      setHubs(h);
+      setRateCards(rc);
+      setPartners(p);
+      setFinance(f);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => { loadAll(); }, [token]);
@@ -61,13 +69,18 @@ export default function V1OpsPanel({ token }) {
 
   const assignLeg = async (legId, partner) => {
     if (!partner) return setMsg('Pick a partner first');
-    const d = match.mode === 'reassign'
-      ? await post(`/api/v1/ops/legs/${legId}/reassign`, { partnerId: partner.id })
-      : await post(`/api/v1/ops/orders/${match.orderId}/assign`, { legId, partnerId: partner.id });
-    if (!d) return;
-    setMsg(`${match.mode === 'reassign' ? 'Reassigned' : 'Assigned'} leg ${legId} to ${partner.name || partner.phone}`);
-    setMatch(null);
-    loadAll();
+    setBusy(true);
+    try {
+      const d = match.mode === 'reassign'
+        ? await post(`/api/v1/ops/legs/${legId}/reassign`, { partnerId: partner.id })
+        : await post(`/api/v1/ops/orders/${match.orderId}/assign`, { legId, partnerId: partner.id });
+      if (!d) return;
+      setMsg(`${match.mode === 'reassign' ? 'Reassigned' : 'Assigned'} leg ${legId} to ${partner.name || partner.phone}`);
+      setMatch(null);
+      await loadAll();
+    } finally {
+      setBusy(false);
+    }
   };
 
   const runPayouts = async () => {
@@ -111,8 +124,8 @@ export default function V1OpsPanel({ token }) {
               {label}
             </button>
           ))}
-          <button onClick={loadAll} className="p-1.5 rounded-[var(--r)] bg-[var(--surface-2)] text-[var(--ink-2)]" title="Refresh">
-            <RefreshCw className="w-4 h-4" />
+          <button onClick={loadAll} disabled={loading} className="p-1.5 rounded-[var(--r)] bg-[var(--surface-2)] text-[var(--ink-2)] disabled:opacity-50" title="Refresh">
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
@@ -127,7 +140,9 @@ export default function V1OpsPanel({ token }) {
 
       {tab === 'board' && (
         <div className="space-y-3">
-          {board.length === 0 ? (
+          {loading ? (
+            <SkeletonList rows={2} lines={2} />
+          ) : board.length === 0 ? (
             <p className="text-sm text-[var(--muted)]">No v1 orders yet.</p>
           ) : (
             board.map((o) => (
@@ -167,6 +182,7 @@ export default function V1OpsPanel({ token }) {
 
       {tab === 'pricing' && (
         <div className="space-y-2 text-xs">
+          {loading && <SkeletonList rows={3} lines={1} />}
           <div className="flex justify-end">
             <button onClick={() => setRcEdit({ __new: true, corridor: '', leg_type: 'line_haul', vehicle_type: '', base_charge: 0, per_km: 0, per_kg: 0, min_charge: 0, margin_pct: 15, benchmark_price: 0 })}
               className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] font-semibold">+ New rate card</button>
@@ -223,6 +239,7 @@ export default function V1OpsPanel({ token }) {
 
       {tab === 'partners' && (
         <div className="space-y-2 text-xs">
+          {loading && <SkeletonList rows={3} lines={1} />}
           {partners.map((p) => (
             <div key={p.id} className="p-3 rounded-[var(--r)] bg-[var(--surface)] border border-[var(--line)] flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -253,6 +270,7 @@ export default function V1OpsPanel({ token }) {
             <button className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] font-semibold">Add Hub</button>
           </form>
           <div className="grid sm:grid-cols-2 gap-2">
+            {loading && <SkeletonList rows={2} lines={1} className="sm:col-span-2" />}
             {hubs.map((h) => (
               <div key={h.id} className="p-3 rounded-[var(--r)] bg-[var(--surface)] border border-[var(--line)] flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[var(--jade)] shrink-0" />
@@ -269,11 +287,15 @@ export default function V1OpsPanel({ token }) {
       {tab === 'finance' && (
         <div className="space-y-3 text-xs">
           <div className="flex items-center justify-between">
-            <span>Paid Orders: <b>{finance.orders.length}</b> • Eligible Legs for Payout: <b>{finance.dueLegs.length}</b></span>
+            <span>
+              Paid Orders: <b>{loading ? <Skeleton className="inline-block h-3 w-6 align-middle" /> : finance.orders.length}</b>
+              {' '}• Eligible Legs for Payout: <b>{loading ? <Skeleton className="inline-block h-3 w-6 align-middle" /> : finance.dueLegs.length}</b>
+            </span>
             <button onClick={() => setConfirmPayouts(true)} className="px-3 py-1.5 rounded-[var(--r)] bg-[var(--jade)] text-[var(--on-jade)] font-semibold flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5" /> Run Weekly Payouts
             </button>
           </div>
+          {loading && <SkeletonList rows={2} lines={1} />}
           {finance.payouts.map((pay) => (
             <div key={pay.id} className="p-2.5 rounded-[var(--r)] bg-[var(--surface)] border border-[var(--line)] flex items-center justify-between">
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[var(--jade)]" /> {pay.id} • Partner #{pay.partner_id}</span>

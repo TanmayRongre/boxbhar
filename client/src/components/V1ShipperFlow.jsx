@@ -127,7 +127,7 @@ export default function V1ShipperFlow({ token, onLoginRequired }) {
           {GOODS_OPTIONS.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
         </select>
         <button disabled={busy} className="px-4 py-2 rounded-[var(--r)] bg-[var(--signal)] hover:bg-[var(--signal-2)] disabled:opacity-50 text-[var(--on-signal)] font-semibold text-sm flex items-center justify-center gap-1 cursor-pointer">
-          Get price <ArrowRight className="w-4 h-4" />
+          {busy ? 'Getting price…' : 'Get price'} <ArrowRight className={`w-4 h-4 ${busy ? 'opacity-50' : ''}`} />
         </button>
       </form>
 

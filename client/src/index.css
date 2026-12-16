@@ -157,3 +157,26 @@ input[type="radio"] {
   background: var(--signal);
   color: #fff;
 }
+
+/* Loading placeholders (see <Skeleton> in AppShared.jsx). */
+.bb-skel {
+  background: var(--surface-2);
+  border-radius: var(--r);
+  animation: bb-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes bb-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-skel {
+    animation: none;
+  }
+}
