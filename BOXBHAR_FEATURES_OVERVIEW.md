@@ -68,3 +68,15 @@ Instead of booking an entire truck for partial loads or waiting on informal brok
 | **Payments & Payouts** | Simulated token/balance/advance (`INTEGRATIONS=mock`) | Connect **Razorpay / Cashfree** split payouts |
 | **GSTIN / PAN / IEC** | Format + checksum + mock rules | Connect **GSP & DGFT** APIs |
 | **SMS OTP** | Displayed on screen (`Dev code`) | Connect **MSG91** (`SMS_PROVIDER=msg91`) |
+
+
+---
+
+## BoxBahar Tech Spec v1 Updates (Dec 2026)
+
+### New v1 Capabilities
+- **3-Leg Hub-and-Spoke Orders**: Every order splits into `first_mile`, `line_haul`, and `last_mile` legs with derived order status (`BOOKED` → `ASSIGNED` → `PICKUP_IN_PROGRESS` → `AT_ORIGIN_HUB` → `IN_TRANSIT` → `AT_DROP_HUB` → `OUT_FOR_DELIVERY` → `DELIVERED` / `EXCEPTION`) and an append-only `order_events` log.
+- **Shipper Web App**: Above-the-fold quote widget on `/` and `/app`, all-in quote + ETA range, prohibited-items checklist, e-way bill gate (> ₹50,000), full payment + GST invoice, and public no-login tracking at `/track/:id`.
+- **Partner App (`/driver`)**: English/Hindi/Marathi language picker, job offers (accept/decline), one-big-button step progression (`REACHED_PICKUP`, `LOADED`, `DEPARTED`, `REACHED_HUB`, `HANDED_OVER` with photo + OTP, `DELIVERED` with POD photo + OTP), GPS ping, exception reporting, and earnings.
+- **Ops Dashboard (`/app` Admin)**: Live Board with exception red flags, 1-Click Assign, 2-Click Exception Reassign, Pricing Console (corridor rate cards & benchmark), Partner KYC & Block/Unblock, Hubs management, and Finance weekly payout runs.
+- **Matching & Pricing Engine (`src/v1Logic.js`)**: 3-level goods compatibility matrix, v1 pricing formula, and photo-based space estimation fit check.

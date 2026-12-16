@@ -19,7 +19,7 @@ export default function Navbar({ rightSlot, subNav, showCta = true }) {
 
   const headerPos = isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0';
   const headerBg = isHome && !scrolled
-    ? 'bg-[#0b1218]/25 backdrop-blur-md border-b border-white/10'
+    ? 'bg-[var(--steel)]/40 backdrop-blur-md border-b border-white/10'
     : 'glass-nav';
 
   return (

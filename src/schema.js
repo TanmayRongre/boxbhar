@@ -55,10 +55,20 @@ CREATE TABLE IF NOT EXISTS vehicle_master(id TEXT PRIMARY KEY, model TEXT NOT NU
 CREATE TABLE IF NOT EXISTS rate_cards(id TEXT PRIMARY KEY, corridor TEXT NOT NULL, leg_type TEXT NOT NULL, vehicle_type TEXT NOT NULL, base_charge DOUBLE PRECISION NOT NULL DEFAULT 0, per_km DOUBLE PRECISION NOT NULL DEFAULT 0, per_kg DOUBLE PRECISION NOT NULL DEFAULT 0, min_charge DOUBLE PRECISION NOT NULL DEFAULT 0, handling_per_tonne DOUBLE PRECISION NOT NULL DEFAULT 150, margin_pct DOUBLE PRECISION NOT NULL DEFAULT 15, benchmark_price DOUBLE PRECISION NOT NULL DEFAULT 0, updated_at BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS v1_orders(id TEXT PRIMARY KEY, shipper_id INTEGER NOT NULL, corridor TEXT NOT NULL, pickup_address TEXT NOT NULL, pickup_lat DOUBLE PRECISION, pickup_lng DOUBLE PRECISION, pickup_pincode TEXT, pickup_contact_name TEXT, pickup_contact_phone TEXT, drop_address TEXT NOT NULL, drop_lat DOUBLE PRECISION, drop_lng DOUBLE PRECISION, drop_pincode TEXT, drop_contact_name TEXT, drop_contact_phone TEXT, goods_type TEXT NOT NULL, weight_kg DOUBLE PRECISION NOT NULL, volume_cft DOUBLE PRECISION NOT NULL, packages INTEGER NOT NULL DEFAULT 1, package_size TEXT, is_fragile INTEGER NOT NULL DEFAULT 0, declared_value DOUBLE PRECISION NOT NULL DEFAULT 0, eway_bill_no TEXT, prohibited_confirmed INTEGER NOT NULL DEFAULT 0, pickup_window TEXT, price DOUBLE PRECISION NOT NULL, eta_range TEXT, status TEXT NOT NULL DEFAULT 'BOOKED', payment_status TEXT NOT NULL DEFAULT 'PENDING', gateway_ref TEXT, invoice_no TEXT, created BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS legs(id TEXT PRIMARY KEY, order_id TEXT NOT NULL, type TEXT NOT NULL CHECK(type IN ('first_mile','line_haul','last_mile')), seq INTEGER NOT NULL, partner_id INTEGER, vehicle_id TEXT, trip_id TEXT, from_label TEXT, from_lat DOUBLE PRECISION, from_lng DOUBLE PRECISION, to_label TEXT, to_lat DOUBLE PRECISION, to_lng DOUBLE PRECISION, planned_at BIGINT, started_at BIGINT, ended_at BIGINT, status TEXT NOT NULL DEFAULT 'UNASSIGNED', payout DOUBLE PRECISION NOT NULL DEFAULT 0, handover_otp TEXT, handover_photo_url TEXT, offer_expires_at BIGINT, exception_reason TEXT, created BIGINT NOT NULL);
+ALTER TABLE legs ADD COLUMN IF NOT EXISTS payout_status TEXT NOT NULL DEFAULT 'UNPAID';
 CREATE TABLE IF NOT EXISTS order_events(id SERIAL PRIMARY KEY, order_id TEXT NOT NULL, leg_id TEXT, type TEXT NOT NULL, at BIGINT NOT NULL, lat DOUBLE PRECISION, lng DOUBLE PRECISION, photo_url TEXT, actor_id INTEGER, notes TEXT);
 CREATE TABLE IF NOT EXISTS payouts(id TEXT PRIMARY KEY, partner_id INTEGER NOT NULL, leg_ids TEXT NOT NULL, amount DOUBLE PRECISION NOT NULL, status TEXT NOT NULL DEFAULT 'DUE', upi_or_bank TEXT, paid_at BIGINT, created BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS ratings(id TEXT PRIMARY KEY, order_id TEXT NOT NULL, from_user INTEGER NOT NULL, to_user INTEGER NOT NULL, score INTEGER NOT NULL, comment TEXT, created BIGINT NOT NULL);
 `);
+    // Idempotent column additions: CREATE TABLE IF NOT EXISTS never adds columns to an
+    // existing table, so databases created by older builds are missing these.
+    for (const col of [
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS blocked INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS kyc_notes TEXT',
+      'ALTER TABLE legs ADD COLUMN IF NOT EXISTS payout_status TEXT NOT NULL DEFAULT \'UNPAID\''
+    ]) {
+      try { await db.exec(col); } catch (e) { console.error('PG migration skipped:', e.message); }
+    }
     return;
   }
 
@@ -115,6 +125,7 @@ CREATE INDEX IF NOT EXISTS ix_order_events_order ON order_events(order_id, at);
     "ALTER TABLE users ADD COLUMN language TEXT NOT NULL DEFAULT 'en'",
     "ALTER TABLE users ADD COLUMN blocked INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE users ADD COLUMN kyc_notes TEXT"
+    ,"ALTER TABLE legs ADD COLUMN payout_status TEXT NOT NULL DEFAULT 'UNPAID'"
   ]) {
     try { await db.exec(col); } catch (_) {}
   }

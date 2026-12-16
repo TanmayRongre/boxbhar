@@ -102,7 +102,16 @@ const auth = ah(async (req, res, next) => {
   const t = (req.get('authorization') || '').replace(/^Bearer /, '');
   const s = t && await db.get('SELECT user_id FROM sessions WHERE token_hash=? AND expires>?', [sha(t), now()]);
   if (!s) return res.status(401).json({ error: 'Please log in again.' });
-  req.userId = s.user_id; next();
+  const u = await db.get('SELECT * FROM users WHERE id=?', [s.user_id]);
+  if (!u) return res.status(401).json({ error: 'Please log in again.' });
+  req.userId = s.user_id; req.user = u; next();
+});
+// Best-effort auth for public endpoints: fills in the user when a token is sent, never rejects.
+const softAuth = ah(async (req, res, next) => {
+  const t = (req.get('authorization') || '').replace(/^Bearer /, '');
+  const s = t && await db.get('SELECT user_id FROM sessions WHERE token_hash=? AND expires>?', [sha(t), now()]);
+  if (s) { req.userId = s.user_id; req.user = await db.get('SELECT * FROM users WHERE id=?', [s.user_id]); }
+  next();
 });
 
 // ---------- Visitor chat ----------
@@ -253,9 +262,14 @@ app.post('/api/team/chats/:id/read', teamAuth, ah(async (req, res) => {
 }));
 
 // ---------- MVP marketplace (spec v1.0) ----------
-require('./src/mvp')(app, { db, auth, env, PROD, ah });
+require('./src/mvp')(app, { db, auth, softAuth, env, PROD, ah });
 
-const requireRole = (role) => (req, res, next) => (req.user?.role?.toLowerCase() === role.toLowerCase() ? next() : res.status(403).json({ error: 'Forbidden' }));
+// Case-insensitive: the database stores 'ADMIN'/'TRADER'/... while v1 callers may pass lowercase.
+// Reject anonymous callers with 401 so a missing req.user never crashes a route.
+const requireRole = (role) => (req, res, next) => {
+  if (!req.user) return res.status(401).json({ error: 'Please log in again.' });
+  String(req.user.role || '').toLowerCase() === role.toLowerCase() ? next() : res.status(403).json({ error: 'Forbidden' });
+};
 mountV1Routes(app, db, { requireAuth: auth, requireRole, ah });
 
 // ---------- Health & Static pages ----------

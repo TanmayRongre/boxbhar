@@ -34,10 +34,10 @@ export default function FreightCalculator() {
 
   return (
     <section id="calc" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-20">
-      <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-6 sm:p-7">
+      <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--r)] p-6 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 className="text-lg">
-            Freight calculator{' '}
+            Indicative estimate{' '}
             <span className="text-sm font-normal text-[var(--muted)]">· volumetric weight = L × W × H ÷ 6000</span>
           </h2>
           <p className="text-xs text-[var(--muted)]">
@@ -82,7 +82,8 @@ export default function FreightCalculator() {
           </Link>
         </div>
         <p className="text-[11px] text-[var(--muted)] mt-2">
-          Chargeable weight is the higher of actual and volumetric weight. Balance due after verified loading.
+          Indicative only: rates are entered by you and not a quotation. Chargeable weight is the higher of actual and volumetric
+          weight; the real price comes from the transporter&apos;s published trip rate and the balance is due after verified loading.
         </p>
       </div>
     </section>

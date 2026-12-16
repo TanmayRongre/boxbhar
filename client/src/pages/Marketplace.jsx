@@ -144,7 +144,7 @@ export default function Marketplace() {
   const submitOnboarding = wrap(async (e) => {
     e.preventDefault();
     const r = await api('POST', '/onboarding', ob);
-    showToast(r.role === 'TRADER' ? 'KYC: ' + r.kyc_status : 'Submitted for inspection.');
+    showToast(r.role === 'trader' ? 'KYC: ' + r.kyc_status : 'Submitted for inspection.');
     await boot();
   });
 
@@ -212,7 +212,7 @@ export default function Marketplace() {
 
       <main className="max-w-5xl mx-auto px-4 py-6 pb-20 space-y-5">
         {(!me || me.role === 'TRADER' || me.role === 'shipper') && (
-          <V1ShipperFlow token={token} />
+          <V1ShipperFlow token={token} onLoginRequired={() => document.getElementById('bb-login')?.scrollIntoView({ behavior: 'smooth' })} />
         )}
         {(me?.role === 'ADMIN' || me?.role === 'admin') && (
           <V1OpsPanel token={token} />
@@ -221,7 +221,7 @@ export default function Marketplace() {
 
         {/* Login */}
         {!token && (
-          <form onSubmit={otpSent ? verifyOtp : sendOtp} className="max-w-md mx-auto bg-[var(--surface)] border border-[var(--line)] rounded p-6 space-y-4">
+          <form id="bb-login" onSubmit={otpSent ? verifyOtp : sendOtp} className="max-w-md mx-auto bg-[var(--surface)] border border-[var(--line)] rounded p-6 space-y-4">
             <h1 className="text-2xl">Sign in with your mobile number</h1>
             <p className="text-sm text-[var(--muted)]">No password needed. We send a 6-digit code by SMS.</p>
             <div>
@@ -229,7 +229,7 @@ export default function Marketplace() {
               <input className="bb-input num" maxLength={10} required placeholder="9876543210" value={phone} onChange={(e) => setPhone(e.target.value)} />
             </div>
             {!otpSent ? (
-              <button type="submit" className="px-4 py-2.5 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">Send code</button>
+              <button type="submit" className="px-4 py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Send code</button>
             ) : (
               <div className="space-y-3">
                 {devCode && <div className="p-2.5 rounded bg-[var(--jade-wash)] text-[var(--jade)] text-xs font-semibold">Dev code: {devCode}</div>}
@@ -238,7 +238,7 @@ export default function Marketplace() {
                   <input className="bb-input num" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value)} />
                 </div>
                 <div className="flex gap-2">
-                  <button type="submit" className="px-4 py-2.5 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">Verify</button>
+                  <button type="submit" className="px-4 py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Verify</button>
                   <button type="button" onClick={sendOtp} className="px-4 py-2.5 rounded border border-[var(--line-2)] text-sm font-semibold cursor-pointer">Resend</button>
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default function Marketplace() {
                 </>
               )}
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">Create account</button>
+            <button type="submit" className="px-5 py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Create account</button>
           </form>
         )}
 
@@ -326,7 +326,7 @@ export default function Marketplace() {
               <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 flex justify-between items-center">
                 <span className="text-sm text-[var(--muted)]">No bookings yet.</span>
                 {me.role === 'TRADER' && (
-                  <button type="button" onClick={() => setTab('search')} className="px-3 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Find space</button>
+                  <button type="button" onClick={() => setTab('search')} className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Find space</button>
                 )}
               </div>
             ) : (
@@ -340,7 +340,7 @@ export default function Marketplace() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge tone={b.status === 'CANCELLED' ? 'r' : b.status === 'SETTLED' ? 'g' : 'o'}>{b.status}</Badge>
-                    <button type="button" onClick={() => setDetailId(b.id)} className="px-3 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Open</button>
+                    <button type="button" onClick={() => setDetailId(b.id)} className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Open</button>
                   </div>
                 </div>
               ))
@@ -446,7 +446,7 @@ export default function Marketplace() {
                     <button
                       type="button"
                       onClick={wrap(async () => setAdminLspDetail(await api('GET', '/admin/lsps/' + l.user_id)))}
-                      className="px-3 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer"
                     >
                       Inspect
                     </button>
@@ -525,7 +525,7 @@ export default function Marketplace() {
                   showToast('Trip space updated.');
                   api('GET', '/trips/mine').then(setMyTrips);
                 })}
-                className="px-4 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer"
               >
                 Apply to trip
               </button>
@@ -550,7 +550,7 @@ export default function Marketplace() {
                   showToast('Done.');
                   api('GET', '/trips/mine').then(setMyTrips);
                 })}
-                className="px-4 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold"
+                className="px-4 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold"
               >
                 Save
               </button>
@@ -574,7 +574,7 @@ export default function Marketplace() {
                   showToast('Driver assigned.');
                   api('GET', '/trips/mine').then(setMyTrips);
                 })}
-                className="px-4 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold"
+                className="px-4 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold"
               >
                 Save
               </button>
@@ -602,7 +602,7 @@ export default function Marketplace() {
             </div>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setLrDoc(null)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold">Close</button>
-              <button type="button" onClick={() => window.print()} className="px-4 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold">Print / Save PDF</button>
+              <button type="button" onClick={() => window.print()} className="px-4 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold">Print / Save PDF</button>
             </div>
           </div>
         )}
@@ -663,7 +663,7 @@ function SearchView({ me, sf, setSf, trips, onSearch, onBook }) {
           <Field label="Volume needed (CBM)" type="number" value={sf.cbm} onChange={(v) => setSf({ ...sf, cbm: v })} />
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => onSearch(sf)} className="px-4 py-2 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">Search</button>
+          <button type="button" onClick={() => onSearch(sf)} className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Search</button>
           <button
             type="button"
             onClick={() => {
@@ -702,7 +702,7 @@ function SearchView({ me, sf, setSf, trips, onSearch, onBook }) {
                   <span className="text-sm num">
                     <strong>{inr(t.all_in_rate_per_kg)}/kg</strong> incl. GST{t.rate_per_cbm ? ` · ${inr(t.rate_per_cbm)}/CBM` : ''}
                   </span>
-                  <button type="button" onClick={() => onBook(t)} className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">
+                  <button type="button" onClick={() => onBook(t)} className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">
                     Book space
                   </button>
                 </div>
@@ -742,7 +742,7 @@ function BookView({ trip, onBack, onBooked, showToast, wrap }) {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      api('POST', '/quote', payload).then(setQuote).catch(() => setQuote(null));
+      api('POST', '/quote/booking', payload).then(setQuote).catch(() => setQuote(null));
     }, 250);
     return () => clearTimeout(t);
   }, [boxes, actualKg, gstMode]);
@@ -925,7 +925,7 @@ function ProfileView({ me, onSaved, showToast, wrap }) {
         <Field label="PAN" value={f.pan} onChange={(v) => setF({ ...f, pan: v.toUpperCase() })} />
         <Field label="IEC" value={f.iec} onChange={(v) => setF({ ...f, iec: v.toUpperCase() })} />
       </div>
-      <button type="submit" className="px-4 py-2 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">Re-check my details</button>
+      <button type="submit" className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Re-check my details</button>
     </form>
   );
 }
@@ -956,7 +956,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
 
       <div className="flex flex-wrap gap-1.5">
         {STEPS.map((s, idx) => (
-          <span key={s} className={`px-2 py-1 rounded text-[11px] font-semibold ${idx <= STEPS.indexOf(b.status) ? 'bg-[var(--signal)] text-white' : 'bg-[var(--surface-2)] text-[var(--muted)]'}`}>
+          <span key={s} className={`px-2 py-1 rounded text-[11px] font-semibold ${idx <= STEPS.indexOf(b.status) ? 'bg-[var(--signal)] text-[var(--on-signal)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'}`}>
             {s.replace('_', ' ')}
           </span>
         ))}
@@ -972,7 +972,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
       <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-3">
         {T && b.status === 'DRAFT' && (
           <div className="flex flex-wrap gap-2 items-center">
-            <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/pay`, { stage: 'TOKEN' }); showToast('Slot locked.'); onRefresh(); })} className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">
+            <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/pay`, { stage: 'TOKEN' }); showToast('Slot locked.'); onRefresh(); })} className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">
               Pay 25% token ({inr(b.token_due)})
             </button>
             <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/cancel`); onRefresh(); })} className="px-3 py-2 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">
@@ -992,7 +992,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
             <button type="button" onClick={async () => setEwayFile(await pickFile())} className="px-3 py-2.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">
               {ewayFile ? ewayFile.name : 'Attach file'}
             </button>
-            <button type="submit" className="px-4 py-2.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Verify e-Way bill</button>
+            <button type="submit" className="px-4 py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Verify e-Way bill</button>
           </form>
         )}
         {T && b.status === 'EWAY_VERIFIED' && (
@@ -1002,7 +1002,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
               <button type="button" onClick={() => { navigator.clipboard?.writeText(b.pickup_otp); showToast('OTP copied.'); }} className="underline cursor-pointer">Copy pickup OTP</button>
             </div>
             {b.loading_submitted ? (
-              <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/pay`, { stage: 'BALANCE' }); showToast('Balance paid.'); onRefresh(); })} className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">
+              <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/pay`, { stage: 'BALANCE' }); showToast('Balance paid.'); onRefresh(); })} className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">
                 Pay balance ({inr(b.balance_due)})
               </button>
             ) : (
@@ -1011,7 +1011,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
           </div>
         )}
         {L && b.status === 'LOADED' && (
-          <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/depart`); onRefresh(); })} className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">
+          <button type="button" onClick={wrap(async () => { await api('POST', `/bookings/${b.id}/depart`); onRefresh(); })} className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">
             Mark departed
           </button>
         )}
@@ -1027,7 +1027,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
           <h3 className="text-base">Chat</h3>
           <div className="space-y-2 max-h-60 overflow-y-auto text-sm">
             {msgs.map((m, i) => (
-              <div key={i} className={`px-3 py-2 rounded max-w-[80%] ${m.mine ? 'ml-auto bg-[var(--signal)] text-white' : 'bg-[var(--surface-2)]'}`}>
+              <div key={i} className={`px-3 py-2 rounded max-w-[80%] ${m.mine ? 'ml-auto bg-[var(--signal)] text-[var(--on-signal)]' : 'bg-[var(--surface-2)]'}`}>
                 {m.kind === 'LOCATION' ? (
                   <a target="_blank" rel="noopener noreferrer" href={`https://www.openstreetmap.org/?mlat=${m.lat}&mlon=${m.lng}#map=15/${m.lat}/${m.lng}`} className="underline">📍 Location pin</a>
                 ) : m.text}
@@ -1036,7 +1036,7 @@ function BookingDetail({ b, onBack, onRefresh, onOpenLr, showToast, wrap }) {
           </div>
           <form onSubmit={wrap(async (e) => { e.preventDefault(); if (!chatText.trim()) return; const r = await api('POST', `/bookings/${b.id}/chat`, { text: chatText }); setChatText(''); if (r.masked) showToast('Contacts hidden until slot lock.'); })} className="flex gap-2">
             <input className="bb-input text-sm" placeholder="Type a message" value={chatText} onChange={(e) => setChatText(e.target.value)} />
-            <button type="submit" className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Send</button>
+            <button type="submit" className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Send</button>
           </form>
         </div>
       )}
@@ -1130,7 +1130,7 @@ function FleetView({ vehicles, specs, onReload, showToast, wrap }) {
             </button>
           ))}
         </div>
-        <button type="submit" className="px-5 py-2.5 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">Save vehicle</button>
+        <button type="submit" className="px-5 py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Save vehicle</button>
       </form>
     </div>
   );
@@ -1178,8 +1178,8 @@ function TripsView({ trips, vehicles, specs, onReload, onAiSpace, onUpdateSpace,
               <button type="button" onClick={() => onUpdateSpace(t)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Update space</button>
               <button type="button" onClick={wrap(async () => { await api('PATCH', '/trips/' + t.id, { action: 'mark_full' }); onReload(); })} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Mark full</button>
               <button type="button" onClick={() => onAssignDriver(t)} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Assign driver</button>
-              <button type="button" onClick={wrap(async () => { await api('PATCH', '/trips/' + t.id, { action: 'mark_departed' }); onReload(); })} className="px-3 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Mark departed</button>
-              <button type="button" onClick={wrap(async () => { await api('PATCH', '/trips/' + t.id, { action: 'cancel' }); onReload(); })} className="px-3 py-1.5 rounded bg-[var(--alarm)] text-white text-xs font-semibold cursor-pointer">Cancel trip</button>
+              <button type="button" onClick={wrap(async () => { await api('PATCH', '/trips/' + t.id, { action: 'mark_departed' }); onReload(); })} className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Mark departed</button>
+              <button type="button" onClick={wrap(async () => { await api('PATCH', '/trips/' + t.id, { action: 'cancel' }); onReload(); })} className="px-3 py-1.5 rounded bg-[var(--alarm)] text-[var(--on-alarm)] text-xs font-semibold cursor-pointer">Cancel trip</button>
             </div>
           )}
         </div>
@@ -1247,7 +1247,7 @@ function AdminInspectView({ lsp, specs, onBack, onDone, showToast, wrap }) {
         <Field label="Reason (if requesting changes)" value={reason} onChange={setReason} />
         <Field label="Internal notes" value={notes} onChange={setNotes} />
         <div className="flex gap-2">
-          <button type="button" onClick={() => review('APPROVE')} className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Approve</button>
+          <button type="button" onClick={() => review('APPROVE')} className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Approve</button>
           <button type="button" onClick={() => review('ACTION_REQUIRED')} className="px-4 py-2 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Request changes</button>
         </div>
       </div>
@@ -1270,7 +1270,7 @@ function DisputesView({ disputes, onReload, showToast, wrap }) {
             </div>
             <p className="text-xs text-[var(--muted)]">Declared {d.declared_kg} kg · Actual {d.actual_kg} kg · Detention {inr(d.detention_per_day)}/day</p>
             <div className="flex gap-2">
-              <button type="button" onClick={wrap(async () => { await api('POST', `/admin/disputes/${d.id}/resolve`, { action: 'accept_actual', detention_days: 0 }); showToast('Resolved.'); onReload(); })} className="px-3 py-1.5 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Accept actual</button>
+              <button type="button" onClick={wrap(async () => { await api('POST', `/admin/disputes/${d.id}/resolve`, { action: 'accept_actual', detention_days: 0 }); showToast('Resolved.'); onReload(); })} className="px-3 py-1.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Accept actual</button>
               <button type="button" onClick={wrap(async () => { await api('POST', `/admin/disputes/${d.id}/resolve`, { action: 'hold_declared', detention_days: 0 }); showToast('Resolved.'); onReload(); })} className="px-3 py-1.5 rounded border border-[var(--line-2)] text-xs font-semibold cursor-pointer">Hold declared</button>
             </div>
           </div>

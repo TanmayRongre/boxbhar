@@ -74,7 +74,7 @@ export default function SupportChat() {
           Ask BoxBhar AI
         </button>
       ) : (
-        <div className="w-80 sm:w-96 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[460px]">
+        <div className="w-80 sm:w-96 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--r)] shadow-[var(--lift)] overflow-hidden flex flex-col max-h-[460px]">
           <div className="bg-[var(--steel)] text-white px-4 py-3 flex justify-between items-center">
             <span className="font-h text-sm">BoxBhar Assistant</span>
             <button
@@ -93,9 +93,9 @@ export default function SupportChat() {
             {msgs.map((m, i) => (
               <div
                 key={i}
-                className={`px-3 py-2 rounded-xl max-w-[85%] ${
+                className={`px-3 py-2 rounded-[var(--r)] max-w-[85%] ${
                   m.sender === 'visitor'
-                    ? 'ml-auto bg-[var(--signal)] text-white'
+                    ? 'ml-auto bg-[var(--signal)] text-[var(--on-signal)]'
                     : 'mr-auto bg-[var(--surface-2)] text-[var(--ink)]'
                 }`}
                 dangerouslySetInnerHTML={{ __html: formatChatHtml(m.text) }}
@@ -113,7 +113,7 @@ export default function SupportChat() {
             <button
               type="submit"
               disabled={sending}
-              className="px-3 py-2 rounded-lg bg-[var(--signal)] hover:bg-[var(--signal-2)] text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              className="px-3 py-2 rounded-[var(--r)] bg-[var(--signal)] hover:bg-[var(--signal-2)] text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               Send

@@ -18,7 +18,7 @@ export default function Hero() {
       />
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:pt-32 sm:pb-20 flex flex-col items-center gap-10">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center space-y-5">
-          <span className="inline-block text-xs font-h uppercase tracking-widest px-3.5 py-1 rounded-full bg-[var(--signal)]/20 text-[#FFA07A] border border-[var(--signal)]/40">
+          <span className="inline-block text-xs font-h uppercase tracking-widest px-3.5 py-1 rounded-full bg-[var(--signal)]/20 text-[var(--signal-2)] border border-[var(--signal)]/40">
             Western Maharashtra → JNPT &amp; Pipavav
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-[1.06] text-white">
@@ -31,11 +31,11 @@ export default function Hero() {
             <SpecularButton
               size="md"
               radius={12}
-              tint="#EA580C"
+              tint="#FF6A3D"
               tintOpacity={0.85}
               textColor="#ffffff"
-              lineColor="#FFD4BC"
-              baseColor="#A52E0C"
+              lineColor="#FF8A64"
+              baseColor="#C63A12"
               onClick={() => navigate('/app')}
             >
               Find truck space →

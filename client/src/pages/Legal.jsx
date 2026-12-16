@@ -21,7 +21,7 @@ export function Terms() {
       <p className="text-xs text-[var(--muted)] mb-6">Last updated: [date] · Draft for legal review</p>
       <Section h="1. Marketplace Role">BoxBhar is a B2B digital marketplace connecting verified traders/exporters with verified logistics service providers (LSPs), not a common carrier.</Section>
       <Section h="2. Slot Token & Refunds">[refund terms] · 25% slot token locks space for 15 minutes; [Settlement and dispute terms].</Section>
-      <Section h="3. Weight Variance & Disputes">Up to ±20% variance adjusts the 75% balance automatically; variances above 20% are reviewed by BoxBhar Ops. [Escalation and liability terms].</Section>
+      <Section h="3. Weight Variance & Disputes">Variance above 5% reprices the booking and adjusts the 75% balance; variances above 20% are reviewed by BoxBhar Ops. [Escalation and liability terms].</Section>
       <Section h="4. Liability & Insurance">[Limitation of liability, insurance and claims terms]</Section>
       <Section h="5. Updates">[How you will be notified]</Section>
     </LegalShell>
@@ -43,7 +43,7 @@ function LegalShell({ title, children }) {
       <Navbar
         showCta={false}
         rightSlot={
-          <Link to="/app" className="px-3.5 py-1.5 rounded text-xs font-semibold bg-[var(--signal)] text-white">Log in</Link>
+          <Link to="/app" className="px-3.5 py-1.5 rounded text-xs font-semibold bg-[var(--signal)] text-[var(--on-signal)]">Log in</Link>
         }
       />
       <main className="max-w-3xl mx-auto px-4 py-10">

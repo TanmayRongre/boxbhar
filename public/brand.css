@@ -46,9 +46,10 @@
   --info-wash: #E4EFF5;
 
   /* type */
-  --font-h: 'Roobert', 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
-  --font: 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
-  --font-num: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* BoxBhar type: Montserrat for headings/KPIs, Karla for body, forms and tables. */
+  --font-h: 'Montserrat', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Karla', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --font-num: 'Montserrat', 'Karla', 'Segoe UI', system-ui, sans-serif;
 
   /* geometry */
   --r: 3px;

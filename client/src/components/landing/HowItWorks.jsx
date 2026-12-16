@@ -52,7 +52,7 @@ export default function HowItWorks() {
               <path
                 d="M 110 45 C 200 10, 270 80, 365 45 C 460 10, 540 80, 635 45 C 730 10, 800 80, 890 45"
                 fill="none"
-                stroke="#EA580C"
+                stroke="var(--signal)"
                 strokeWidth="4"
                 strokeLinecap="round"
                 pathLength="100"
@@ -68,8 +68,8 @@ export default function HowItWorks() {
                     cx={cx}
                     cy={cy}
                     r={active ? 10 : 7}
-                    fill={active ? '#EA580C' : 'var(--surface)'}
-                    stroke={active ? '#EA580C' : 'var(--line-2)'}
+                    fill={active ? 'var(--signal)' : 'var(--surface)'}
+                    stroke={active ? 'var(--signal)' : 'var(--line-2)'}
                     strokeWidth="3"
                     style={{ transition: 'all 250ms ease' }}
                   />
@@ -85,7 +85,7 @@ export default function HowItWorks() {
               return (
                 <div
                   key={step.n}
-                  className={`bg-[var(--surface)] border rounded-xl p-5 space-y-2 transition-all duration-500 ${
+                  className={`bg-[var(--surface)] border rounded-[var(--r)] p-5 space-y-2 transition-all duration-500 ${
                     active
                       ? 'opacity-100 translate-y-0 scale-100 border-[var(--signal)]/60 shadow-lg'
                       : 'opacity-20 translate-y-6 scale-95 border-[var(--line)]'
@@ -93,8 +93,8 @@ export default function HowItWorks() {
                 >
                   <div className="flex items-center justify-between">
                     <span
-                      className={`inline-flex w-8 h-8 items-center justify-center rounded-lg text-xs font-h transition-colors ${
-                        active ? 'bg-[var(--signal)] text-white' : 'bg-[var(--steel)] text-white/70'
+                      className={`inline-flex w-8 h-8 items-center justify-center rounded-[var(--r)] text-xs font-h transition-colors ${
+                        active ? 'bg-[var(--signal)] text-[var(--on-signal)]' : 'bg-[var(--steel)] text-[var(--on-signal)]/70'
                       }`}
                     >
                       {step.n}

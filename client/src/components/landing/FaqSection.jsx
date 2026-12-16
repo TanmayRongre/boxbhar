@@ -35,7 +35,7 @@ export default function FaqSection() {
               onMouseLeave={() => setHovered(null)}
               onFocus={() => setHovered(idx)}
               onBlur={() => setHovered(null)}
-              className={`bg-[var(--surface)] border rounded-2xl overflow-hidden transition-all duration-300 ${
+              className={`bg-[var(--surface)] border rounded-[var(--r)] overflow-hidden transition-all duration-300 ${
                 open ? 'border-[var(--signal)]/50 shadow-md' : 'border-[var(--line)] hover:border-[var(--line-2)] hover:shadow-sm'
               }`}
             >

@@ -4,10 +4,10 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "dev": "vite",
+    "dev": "node dev.js",
     "build": "vite build",
     "start": "node server.js",
-    "test": "node test.js && node test-mvp.js"
+    "test": "node test.js && node test-mvp.js && node test-v1.js && node test-v1-e2e.js"
   },
   "engines": {
     "node": ">=18"

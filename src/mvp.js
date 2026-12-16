@@ -2,7 +2,7 @@
 const express = require('express'), crypto = require('crypto'), fs = require('fs'), path = require('path'), QRCode = require('qrcode');
 const L = require('./logic'), A = require('./adapters');
 
-module.exports = function mount(app, { db, auth, env, ah }) {
+module.exports = function mount(app, { db, auth, softAuth, env, ah }) {
   const R = express.Router(), r2 = L.r2, now = () => Date.now(), uid = () => crypto.randomUUID();
   const UP = env.UPLOAD_DIR || path.join(__dirname, '..', 'uploads');
   const SB_URL = (env.SUPABASE_URL || '').replace(/\/+$/, '');
@@ -25,14 +25,29 @@ module.exports = function mount(app, { db, auth, env, ah }) {
   const num = (v, min = 0) => typeof v === 'number' && isFinite(v) && v > min;
 
   // ---------- auth + roles ----------
-  R.use(auth, ah(async (req, res, next) => {
+  // Loads the user for any request that carries a token, but only *enforces* login on the legacy
+  // MVP routes below. v1 routes live in src/v1Routes.js and decide their own auth, so this
+  // middleware must not 401 them (that used to shadow the public v1 quote and tracking endpoints).
+  const loadUser = ah(async (req, res, next) => {
+    if (!req.userId) return next();
     const u = await db.get('SELECT * FROM users WHERE id=?', [req.userId]);
-    if (!u) return fail(res, 401, 'ERR_AUTH', 'Please log in again.');
+    if (!u) return next();
     if (!u.role && ADMINS.includes(u.phone)) { await db.run("UPDATE users SET role='ADMIN' WHERE id=?", [u.id]); u.role = 'ADMIN'; }
     if (!u.role && await db.get('SELECT 1 FROM trips WHERE driver_phone=?', [u.phone])) { await db.run("UPDATE users SET role='DRIVER' WHERE id=?", [u.id]); u.role = 'DRIVER'; }
     req.user = u; next();
-  }));
-  const need = (...roles) => (req, res, next) => roles.includes(req.user.role) ? next() : fail(res, 403, 'ERR_FORBIDDEN', 'This is not available for your role.');
+  });
+  // Paths handled by v1Routes.js: skip legacy login enforcement so they are not shadowed.
+  const V1_OWNED = [
+    /^\/?$/, /^\/quote\/?$/, /^\/track\/[^/]+\/?$/, /^\/orders(\/|$)/, /^\/ratings\/?$/,
+    /^\/partner(\/|$)/, /^\/ops(\/|$)/, /^\/hubs\/?$/, /^\/vehicle-master\/?$/, /^\/onboarding\/?$/
+  ];
+  R.use((req, res, next) => (V1_OWNED.some(re => re.test(req.path)) ? softAuth(req, res, next) : auth(req, res, next)), loadUser);
+  // Case-insensitive role check: the DB stores 'TRADER'/'LSP'/'ADMIN'/'DRIVER' while v1 code uses lowercase.
+  const need = (...roles) => (req, res, next) => {
+    const role = String(req.user?.role || '').toLowerCase();
+    if (!role) return fail(res, 401, 'ERR_AUTH', 'Please log in again.');
+    return roles.some(r => r.toLowerCase() === role) ? next() : fail(res, 403, 'ERR_FORBIDDEN', 'This is not available for your role.');
+  };
   const lspOf = id => db.get('SELECT * FROM lsp_profiles WHERE user_id=?', [id]);
 
   R.get('/me', ah(async (req, res) => {
@@ -195,7 +210,7 @@ module.exports = function mount(app, { db, auth, env, ah }) {
   }));
 
   // ---------- uploads (local disk or Supabase Storage) ----------
-  const MEDIA = ['RC_DOC', 'INSURANCE_DOC', 'FITNESS_DOC', 'PERMIT_DOC', 'DL_DOC', 'EWAY_DOC', 'INVOICE', 'LOADING_PHOTO', 'EPOD_PHOTO'];
+  const MEDIA = ['RC_DOC', 'INSURANCE_DOC', 'FITNESS_DOC', 'PERMIT_DOC', 'DL_DOC', 'EWAY_DOC', 'INVOICE', 'LOADING_PHOTO', 'EPOD_PHOTO', 'HANDOVER_PHOTO'];
   const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
   async function party(u, b) {
     const t = await db.get('SELECT * FROM trips WHERE id=?', [b.trip_id]);
@@ -361,7 +376,8 @@ module.exports = function mount(app, { db, auth, env, ah }) {
     const gm = b.gst_mode === 'RCM' ? 'RCM' : 'FORWARD';
     return { boxes, actual: +b.actual_kg, gm, quote: L.price({ boxes, actual_kg: +b.actual_kg, trip, gst_mode: gm }) };
   }
-  R.post('/quote', need('TRADER'), ah(async (req, res) => {
+  // Legacy booking quote. /quote itself belongs to the v1 public estimator (src/v1Routes.js).
+  R.post('/quote/booking', need('TRADER'), ah(async (req, res) => {
     const t = await db.get('SELECT * FROM trips WHERE id=?', [req.body.trip_id]); if (!t) return fail(res, 404, 'ERR_NOT_FOUND', 'Trip not found.');
     const c = readCargo(req.body, t); if (c.err) return fail(res, 400, 'ERR_CARGO', c.err); res.json(c.quote);
   }));
@@ -639,5 +655,4 @@ module.exports = function mount(app, { db, auth, env, ah }) {
   timers.forEach(t => t.unref());
   app.locals.mvp = { db: db.raw || db, workers: { releaseExpired, settleDue, recomputeAccuracy } };
   app.use('/api/v1', R);
-  app.use('/api/v1', (req, res) => fail(res, 404, 'ERR_NOT_FOUND', 'Not found.'));
 };

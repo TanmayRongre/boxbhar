@@ -18,9 +18,9 @@ export default function TrustSection() {
             return (
               <div
                 key={item.title}
-                className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-6 space-y-3 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+                className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--r)] p-6 space-y-3 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
               >
-                <span className="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-[var(--jade-wash)] text-[var(--jade)]">
+                <span className="inline-flex w-11 h-11 items-center justify-center rounded-[var(--r)] bg-[var(--jade-wash)] text-[var(--jade)]">
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <h3 className="text-lg">{item.title}</h3>

@@ -22,14 +22,14 @@ export default function TruckVisualizer() {
     : Math.max(truckCap - othersSum - cargoCbm, 0);
 
   const toggleCls = (active) =>
-    `py-2 px-3 rounded-md text-xs font-semibold transition cursor-pointer ${
+    `py-2 px-3 rounded-[var(--r)] text-xs font-semibold transition cursor-pointer ${
       active
         ? "bg-[var(--steel-2)] text-white shadow"
         : "text-[var(--on-steel-mut)] hover:text-white"
     }`;
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-[var(--steel-2)] border border-[var(--line-inv)] rounded-xl p-5 sm:p-6 shadow-2xl">
+    <div className="w-full max-w-2xl mx-auto bg-[var(--steel-2)] border border-[var(--line-inv)] rounded-[var(--r)] p-5 sm:p-6 shadow-2xl">
       <h3 className="text-lg sm:text-xl text-white">
         How much of a truck do you need?
       </h3>
@@ -39,7 +39,7 @@ export default function TruckVisualizer() {
 
       {/* Segmented mode toggle */}
       <div
-        className="grid grid-cols-2 rounded-lg bg-[var(--steel)] p-1 border border-[var(--line-inv)] mb-4"
+        className="grid grid-cols-2 rounded-[var(--r)] bg-[var(--steel)] p-1 border border-[var(--line-inv)] mb-4"
         role="group"
         aria-label="Booking style"
       >
@@ -80,7 +80,7 @@ export default function TruckVisualizer() {
             ))}
           <span
             style={{ flex: cargoCbm }}
-            className="flex items-center justify-center bg-[#EA580C] text-white border-r border-black/25 num px-1 text-center"
+            className="flex items-center justify-center bg-[var(--signal)] text-[var(--on-signal)] border-r border-black/25 num px-1 text-center"
           >
             {wholeTruck ? cargoCbm : `You ${cargoCbm}`}
           </span>
@@ -101,17 +101,17 @@ export default function TruckVisualizer() {
         </div>
         {/* Truck cab */}
         <div
-          className="w-11 bg-[#0B1218] border-y-2 border-r-2 border-white/20 rounded-r-lg flex items-start justify-end p-2"
+          className="w-11 bg-[var(--steel)] border-y-2 border-r-2 border-white/20 rounded-r-lg flex items-start justify-end p-2"
           aria-hidden="true"
         >
-          <div className="w-4 h-4 rounded-sm bg-sky-300/80" />
+          <div className="w-4 h-4 rounded-sm bg-[var(--info)]/80" />
         </div>
       </div>
       {/* Wheels */}
       <div className="flex justify-between px-6 -mt-2 mb-4" aria-hidden="true">
-        <span className="w-5 h-5 rounded-full bg-[#0B1218] border-2 border-white/30 inline-block" />
-        <span className="w-5 h-5 rounded-full bg-[#0B1218] border-2 border-white/30 inline-block" />
-        <span className="w-5 h-5 rounded-full bg-[#0B1218] border-2 border-white/30 inline-block" />
+        <span className="w-5 h-5 rounded-full bg-[var(--steel)] border-2 border-white/30 inline-block" />
+        <span className="w-5 h-5 rounded-full bg-[var(--steel)] border-2 border-white/30 inline-block" />
+        <span className="w-5 h-5 rounded-full bg-[var(--steel)] border-2 border-white/30 inline-block" />
       </div>
 
       {/* Slider */}
@@ -125,19 +125,19 @@ export default function TruckVisualizer() {
         max="15"
         value={cargoCbm}
         onChange={(e) => setCargoCbm(Number(e.target.value))}
-        className="w-full accent-[#EA580C] cursor-pointer mb-4"
+        className="w-full accent-[var(--signal)] cursor-pointer mb-4"
         aria-label="Your cargo size in CBM"
       />
 
       {/* Readout */}
       <div className="grid grid-cols-2 gap-3 mb-3">
-        <div className="p-3 rounded-lg bg-[var(--steel)]/80 border border-[var(--line-inv)]">
+        <div className="p-3 rounded-[var(--r)] bg-[var(--steel)]/80 border border-[var(--line-inv)]">
           <div className="text-2xl font-h text-white num">{workingPct}%</div>
           <div className="text-xs text-[var(--on-steel-mut)]">
             of the truck is working
           </div>
         </div>
-        <div className="p-3 rounded-lg bg-[var(--steel)]/80 border border-[var(--line-inv)]">
+        <div className="p-3 rounded-[var(--r)] bg-[var(--steel)]/80 border border-[var(--line-inv)]">
           <div className="text-2xl font-h text-white num">{openCbm}</div>
           <div className="text-xs text-[var(--on-steel-mut)]">
             {wholeTruck ? "CBM travelling empty" : "CBM still open"}
@@ -153,7 +153,7 @@ export default function TruckVisualizer() {
       <button
         type="button"
         onClick={() => navigate("/app")}
-        className="mt-3 text-xs font-semibold text-[#FFA07A] hover:text-white transition inline-flex items-center gap-1 cursor-pointer"
+        className="mt-3 text-xs font-semibold text-[var(--signal-2)] hover:text-white transition inline-flex items-center gap-1 cursor-pointer"
       >
         Book this space →
       </button>

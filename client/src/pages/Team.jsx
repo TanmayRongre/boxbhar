@@ -19,8 +19,11 @@ export default function Team() {
   async function load(t = tok) {
     if (!t) return;
     try {
-      const d = await rawFetch('/api/team/dashboard', 'GET', null, t);
-      setDash(d);
+      const [chats, overview] = await Promise.all([
+        rawFetch('/api/team/chats', 'GET', null, t),
+        rawFetch('/api/team/overview', 'GET', null, t)
+      ]);
+      setDash({ conversations: chats, metrics: overview });
     } catch (e) {
       if (e.status === 401) {
         setTok('');
@@ -55,14 +58,14 @@ export default function Team() {
   async function sendReply(e) {
     e.preventDefault();
     if (!reply.trim() || !sel) return;
-    await rawFetch(`/api/team/conversations/${sel.id}/reply`, 'POST', { text: reply }, tok);
+    await rawFetch(`/api/team/chats/${sel.id}/reply`, 'POST', { text: reply }, tok);
     setReply('');
     load();
   }
 
   async function setStatus(status) {
     if (!sel) return;
-    await rawFetch(`/api/team/conversations/${sel.id}/status`, 'PATCH', { status }, tok);
+    await rawFetch(`/api/team/chats/${sel.id}/status`, 'POST', { status }, tok);
     load();
   }
 
@@ -103,7 +106,7 @@ export default function Team() {
               onChange={(e) => setPw(e.target.value)}
             />
             {err && <p className="text-xs text-[var(--alarm)]">{err}</p>}
-            <button type="submit" className="w-full py-2.5 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">
+            <button type="submit" className="w-full py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">
               Enter Ops Inbox
             </button>
           </form>
@@ -113,9 +116,9 @@ export default function Team() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   ['Visitors', dash.metrics.visits],
-                  ['Calc uses', dash.metrics.calc_runs],
+                  ['Slider users', dash.metrics.sliderUsers],
                   ['Chat threads', dash.conversations?.length || 0],
-                  ['Leads', dash.leads?.length || 0]
+                  ['Signups', dash.metrics.signups]
                 ].map(([l, v]) => (
                   <div key={l} className="bg-[var(--surface)] border border-[var(--line)] rounded p-4">
                     <div className="text-2xl font-h num">{v ?? 0}</div>
@@ -139,7 +142,7 @@ export default function Team() {
                       }`}
                     >
                       <div className="flex justify-between text-xs">
-                        <span className="font-semibold">{c.id.slice(0, 8)}</span>
+                        <span className="font-semibold">#{String(c.id)} · {c.name || c.phone}</span>
                         <span className="px-1.5 py-0.5 rounded bg-[var(--signal-wash)] text-[var(--signal)] font-semibold">{c.status}</span>
                       </div>
                       <div className="text-xs text-[var(--muted)] truncate mt-1">
@@ -159,10 +162,11 @@ export default function Team() {
                 ) : (
                   <>
                     <div className="px-4 py-3 border-b border-[var(--line)] flex justify-between items-center">
-                      <span className="font-h text-sm">Thread {activeConv.id.slice(0, 8)}</span>
+                      <span className="font-h text-sm">Thread #{String(activeConv.id)} · {activeConv.topic || ''}</span>
                       <div className="flex gap-2">
-                        <button type="button" onClick={() => setStatus('HUMAN')} className="px-2.5 py-1 rounded border border-[var(--line-2)] text-xs cursor-pointer">Take over</button>
-                        <button type="button" onClick={() => setStatus('CLOSED')} className="px-2.5 py-1 rounded border border-[var(--line-2)] text-xs cursor-pointer">Close</button>
+                        <button type="button" onClick={() => setStatus('answered')} className="px-2.5 py-1 rounded border border-[var(--line-2)] text-xs cursor-pointer">Mark answered</button>
+                        <button type="button" onClick={() => setStatus('open')} className="px-2.5 py-1 rounded border border-[var(--line-2)] text-xs cursor-pointer">Reopen</button>
+                        <button type="button" onClick={() => setStatus('closed')} className="px-2.5 py-1 rounded border border-[var(--line-2)] text-xs cursor-pointer">Close</button>
                       </div>
                     </div>
                     <div className="p-4 space-y-2 flex-1 overflow-y-auto max-h-[340px] text-sm">
@@ -173,7 +177,7 @@ export default function Team() {
                             m.sender === 'visitor' ? 'bg-[var(--surface-2)]' : 'ml-auto bg-[var(--steel)] text-white'
                           }`}
                         >
-                          <div className="text-[10px] opacity-70 mb-0.5">{m.sender} · {dt(m.created)}</div>
+                          <div className="text-[10px] opacity-70 mb-0.5">{m.sender} · {dt(m.ts)}</div>
                           <div dangerouslySetInnerHTML={{ __html: formatChatHtml(m.text) }} />
                         </div>
                       ))}
@@ -185,7 +189,7 @@ export default function Team() {
                         value={reply}
                         onChange={(e) => setReply(e.target.value)}
                       />
-                      <button type="submit" className="px-4 py-2 rounded bg-[var(--signal)] text-white text-xs font-semibold cursor-pointer">Send</button>
+                      <button type="submit" className="px-4 py-2 rounded bg-[var(--signal)] text-[var(--on-signal)] text-xs font-semibold cursor-pointer">Send</button>
                     </form>
                   </>
                 )}

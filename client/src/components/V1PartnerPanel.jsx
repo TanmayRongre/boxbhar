@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Globe, MapPin, Navigation, AlertTriangle, IndianRupee } from 'lucide-react';
+import { fileToBase64, pickFile } from '../lib/api';
+
+const LANG_KEY = 'bb_lang';
 
 const LANG_LABELS = {
   en: { title: 'Today’s Jobs (v1)', accept: 'Accept Job', decline: 'Decline', earnings: 'Earnings', gps: 'Send GPS Ping' },
@@ -16,14 +19,26 @@ const NEXT_STEP = {
   HANDED_OVER: 'DELIVERED',
 };
 
-export default function V1PartnerPanel({ token }) {
-  const [lang, setLang] = useState('en');
+const readLang = () => {
+  try { return localStorage.getItem(LANG_KEY) || 'en'; } catch { return 'en'; }
+};
+
+export default function V1PartnerPanel({ token, lang: langProp }) {
+  const [lang, setLang] = useState(() => langProp || readLang());
   const [jobs, setJobs] = useState([]);
   const [earnings, setEarnings] = useState({ legs: [], payouts: [] });
   const [otpInput, setOtpInput] = useState({});
   const [msg, setMsg] = useState('');
 
   const t = LANG_LABELS[lang] || LANG_LABELS.en;
+
+  // Stay in sync with the language selector on the driver page (shared bb_lang key).
+  useEffect(() => {
+    const sync = () => { try { setLang(localStorage.getItem(LANG_KEY) || 'en'); } catch {} };
+    if (langProp) setLang(langProp);
+    window.addEventListener('bb-lang', sync);
+    return () => window.removeEventListener('bb-lang', sync);
+  }, [langProp]);
 
   const load = async () => {
     if (!token) return;
@@ -39,6 +54,8 @@ export default function V1PartnerPanel({ token }) {
 
   const changeLang = async (l) => {
     setLang(l);
+    try { localStorage.setItem(LANG_KEY, l); } catch {}
+    window.dispatchEvent(new Event('bb-lang'));
     if (!token) return;
     await fetch('/api/v1/partner/language', {
       method: 'POST',
@@ -56,30 +73,59 @@ export default function V1PartnerPanel({ token }) {
     load();
   };
 
+  // Uploads a real photo and returns the media id used as handover evidence.
+  const uploadProof = async () => {
+    const f = await pickFile('image/*', 'environment');
+    if (!f) return null;
+    const { data } = await fileToBase64(f, 1280, 0.7);
+    const r = await fetch('/api/v1/media', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ type: 'HANDOVER_PHOTO', mime: 'image/jpeg', data }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { setMsg(d.error || 'Photo upload failed'); return null; }
+    return d.id;
+  };
+
   const advanceStep = async (leg) => {
     const next = NEXT_STEP[leg.status] || 'DELIVERED';
     const needsProof = ['HANDED_OVER', 'DELIVERED'].includes(next);
+    const body = { step: next };
+    if (needsProof) {
+      const otp = (otpInput[leg.id] || '').trim();
+      if (!otp) return setMsg('Enter the handover OTP from the receiver.');
+      const photoId = await uploadProof();
+      if (!photoId) return;
+      body.otp = otp;
+      body.photoUrl = photoId;
+    }
     const r = await fetch(`/api/v1/partner/legs/${leg.id}/step`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({
-        step: next,
-        otp: needsProof ? otpInput[leg.id] || leg.handover_otp : undefined,
-        photoUrl: needsProof ? '/uploads/handover-proof.jpg' : undefined,
-      }),
+      body: JSON.stringify(body),
     });
     const d = await r.json();
     setMsg(r.ok ? `Updated to ${next}` : d.error || 'Failed');
     load();
   };
 
-  const sendGps = async (legId) => {
-    await fetch(`/api/v1/partner/legs/${legId}/gps`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ lat: 17.6805, lng: 74.0183 }),
-    });
-    setMsg('GPS ping recorded');
+  const sendGps = (legId) => {
+    if (!navigator.geolocation) return setMsg('This device cannot share location.');
+    setMsg('Getting your location...');
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude: lat, longitude: lng } = pos.coords;
+        const r = await fetch(`/api/v1/partner/legs/${legId}/gps`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ lat, lng }),
+        });
+        setMsg(r.ok ? `Location shared (${lat.toFixed(4)}, ${lng.toFixed(4)})` : 'Could not share location.');
+      },
+      (err) => setMsg(err.code === 1 ? 'Location permission denied. Enable it to share your position.' : 'Could not get your location. Try again.'),
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   };
 
   const raiseException = async (legId) => {
@@ -95,16 +141,16 @@ export default function V1PartnerPanel({ token }) {
   if (!token) return null;
 
   return (
-    <div className="rounded-2xl bg-slate-900 text-slate-100 border border-slate-800 p-5 space-y-4">
+    <div className="rounded-[var(--r)] bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold text-lg">{t.title}</h3>
+        <h3 className="font-h font-bold text-lg text-[var(--ink)]">{t.title}</h3>
         <div className="flex items-center gap-1.5 text-xs">
-          <Globe className="w-4 h-4 text-sky-400" />
+          <Globe className="w-4 h-4 text-[var(--info)]" />
           {['en', 'hi', 'mr'].map((l) => (
             <button
               key={l}
               onClick={() => changeLang(l)}
-              className={`px-2.5 py-1 rounded-md font-semibold uppercase ${lang === l ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+              className={`px-2.5 py-1 rounded-[var(--r)] font-semibold uppercase ${lang === l ? 'bg-[var(--signal)] text-[var(--on-signal)]' : 'bg-[var(--surface-2)] text-[var(--ink-2)]'}`}
             >
               {l}
             </button>
@@ -112,51 +158,51 @@ export default function V1PartnerPanel({ token }) {
         </div>
       </div>
 
-      {msg && <div className="text-xs bg-sky-950/60 border border-sky-700/60 text-sky-200 px-3 py-2 rounded-lg">{msg}</div>}
+      {msg && <div className="text-xs bg-[var(--info-wash)] border border-[var(--info)]/40 text-[var(--info)] px-3 py-2 rounded-[var(--r)]">{msg}</div>}
 
       {jobs.length === 0 ? (
-        <p className="text-sm text-slate-400">No v1 leg jobs assigned yet.</p>
+        <p className="text-sm text-[var(--muted)]">No v1 leg jobs assigned yet.</p>
       ) : (
         <div className="space-y-3">
           {jobs.map((leg) => (
-            <div key={leg.id} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+            <div key={leg.id} className="p-4 rounded-[var(--r)] bg-[var(--surface)] border border-[var(--line)] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs uppercase font-semibold text-sky-400">{leg.type.replace('_', ' ')}</span>
-                  <div className="font-semibold text-white">{leg.order_id} • {leg.weight_kg} kg</div>
+                  <span className="text-xs uppercase font-semibold text-[var(--info)]">{leg.type.replace('_', ' ')}</span>
+                  <div className="font-semibold text-[var(--ink)]">{leg.order_id} • {leg.weight_kg} kg</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-bold text-emerald-400">₹{leg.payout}</div>
-                  <div className="text-xs text-slate-400">{leg.status}</div>
+                  <div className="text-sm font-bold text-[var(--jade)]">₹{leg.payout}</div>
+                  <div className="text-xs text-[var(--muted)]">{leg.status}</div>
                 </div>
               </div>
-              <div className="text-xs text-slate-300 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-emerald-400" /> {leg.from_label} → {leg.to_label}
+              <div className="text-xs text-[var(--ink-2)] flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[var(--jade)]" /> {leg.from_label} → {leg.to_label}
               </div>
 
               {leg.status === 'OFFERED' ? (
                 <div className="flex gap-2">
-                  <button onClick={() => respond(leg.id, true)} className="flex-1 py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm">{t.accept}</button>
-                  <button onClick={() => respond(leg.id, false)} className="px-4 py-2.5 rounded-lg bg-slate-800 text-slate-300 font-semibold text-sm">{t.decline}</button>
+                  <button onClick={() => respond(leg.id, true)} className="flex-1 py-2.5 rounded-[var(--r)] bg-[var(--jade)] text-[var(--on-jade)] font-bold text-sm">{t.accept}</button>
+                  <button onClick={() => respond(leg.id, false)} className="px-4 py-2.5 rounded-[var(--r)] bg-[var(--surface-2)] text-[var(--ink-2)] font-semibold text-sm">{t.decline}</button>
                 </div>
               ) : NEXT_STEP[leg.status] ? (
                 <div className="space-y-2">
-                  {['REACHED_HUB', 'HANDED_OVER'].includes(leg.status) && (
+                  {['HANDED_OVER', 'DELIVERED'].includes(NEXT_STEP[leg.status]) && (
                     <input
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm"
+                      className="w-full px-3 py-2 rounded-[var(--r)] bg-[var(--surface)] border border-[var(--line-2)] text-sm"
                       placeholder="Enter handover / receiver OTP"
                       value={otpInput[leg.id] || ''}
                       onChange={(e) => setOtpInput({ ...otpInput, [leg.id]: e.target.value })}
                     />
                   )}
                   <div className="flex flex-wrap gap-2">
-                    <button onClick={() => advanceStep(leg)} className="flex-1 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-1.5">
+                    <button onClick={() => advanceStep(leg)} className="flex-1 py-3 rounded-[var(--r)] bg-[var(--signal)] hover:bg-[var(--signal-2)] text-[var(--on-signal)] font-bold text-sm flex items-center justify-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" /> {NEXT_STEP[leg.status].replace(/_/g, ' ')}
                     </button>
-                    <button onClick={() => sendGps(leg.id)} className="px-3 py-2 rounded-lg bg-slate-800 text-xs font-semibold flex items-center gap-1">
-                      <Navigation className="w-3.5 h-3.5 text-sky-400" /> {t.gps}
+                    <button onClick={() => sendGps(leg.id)} className="px-3 py-2 rounded-[var(--r)] bg-[var(--surface-2)] text-xs font-semibold flex items-center gap-1">
+                      <Navigation className="w-3.5 h-3.5 text-[var(--info)]" /> {t.gps}
                     </button>
-                    <button onClick={() => raiseException(leg.id)} className="px-3 py-2 rounded-lg bg-rose-950/60 border border-rose-800/60 text-rose-300 text-xs font-semibold flex items-center gap-1">
+                    <button onClick={() => raiseException(leg.id)} className="px-3 py-2 rounded-[var(--r)] bg-[var(--alarm-wash)] border border-[var(--alarm)]/40 text-[var(--alarm)] text-xs font-semibold flex items-center gap-1">
                       <AlertTriangle className="w-3.5 h-3.5" /> Exception
                     </button>
                   </div>
@@ -167,8 +213,8 @@ export default function V1PartnerPanel({ token }) {
         </div>
       )}
 
-      <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-        <span className="flex items-center gap-1"><IndianRupee className="w-3.5 h-3.5 text-emerald-400" /> {t.earnings}: {earnings.payouts.length} payout(s)</span>
+      <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
+        <span className="flex items-center gap-1"><IndianRupee className="w-3.5 h-3.5 text-[var(--jade)]" /> {t.earnings}: {earnings.payouts.length} payout(s)</span>
         <span>Completed legs: {earnings.legs.filter((l) => ['HANDED_OVER', 'DELIVERED'].includes(l.status)).length}</span>
       </div>
     </div>

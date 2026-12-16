@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import V1PartnerPanel from '../components/V1PartnerPanel';
 import { fileToBase64, pickFile, rawFetch } from '../lib/api';
@@ -11,7 +10,8 @@ const T = {
 };
 
 export default function Driver() {
-  const [lang, setLang] = useState(() => localStorage.getItem('bb_dl') || 'en');
+  // One shared key so the driver page and the v1 partner panel always agree.
+  const [lang, setLang] = useState(() => localStorage.getItem('bb_lang') || localStorage.getItem('bb_dl') || 'en');
   const [token, setToken] = useState(() => localStorage.getItem('bb_token') || '');
   const [phone, setPhone] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -22,6 +22,7 @@ export default function Driver() {
   const [photos, setPhotos] = useState({});
   const [epods, setEpods] = useState({});
   const [inputs, setInputs] = useState({});
+  const [role, setRole] = useState(null);
   const t = (k) => T[lang][k];
 
   async function loadBookings(tok = token) {
@@ -30,8 +31,10 @@ export default function Driver() {
       const list = await rawFetch('/api/v1/driver/bookings', 'GET', null, tok);
       setBookings(list);
       setErr('');
+      setRole('DRIVER');
     } catch (e) {
       if (e.status === 401) logout();
+      else if (e.status === 403) setRole('other');
       else setErr(e.message);
     }
   }
@@ -44,6 +47,18 @@ export default function Driver() {
     localStorage.removeItem('bb_token');
     setToken('');
     setBookings([]);
+    setRole(null);
+  }
+
+  async function becomeDriver() {
+    setErr('');
+    try {
+      await rawFetch('/api/v1/onboarding', 'POST', { role: 'driver', name: '', language: lang }, token);
+      setRole('DRIVER');
+      loadBookings();
+    } catch (e) {
+      setErr(e.message);
+    }
   }
 
   async function sendOtp() {
@@ -81,6 +96,8 @@ export default function Driver() {
   async function submitLoading(bid) {
     setErr('');
     const cur = inputs[bid] || {};
+    if ((photos[bid] || []).length < 2 || (photos[bid] || []).length > 4) return setErr(t('photos'));
+    if (!cur.weight || !(+cur.weight > 0)) return setErr(t('weight'));
     try {
       await rawFetch(`/api/v1/driver/bookings/${bid}/load`, 'POST', {
         otp: (cur.otp || '').trim(),
@@ -96,6 +113,7 @@ export default function Driver() {
   async function confirmDelivery(bid) {
     setErr('');
     const cur = inputs[bid] || {};
+    if (!epods[bid]) return setErr(t('epod'));
     try {
       await rawFetch(`/api/v1/driver/bookings/${bid}/deliver`, 'POST', {
         otp: (cur.dotp || '').trim(),
@@ -108,9 +126,31 @@ export default function Driver() {
     }
   }
 
-  if (!token) {
-    return <Navigate to="/app" replace />;
-  }
+  const loginCard = !token && (
+    <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-3">
+      <h1 className="text-lg font-h">{t('title')} login</h1>
+      <input className="bb-input num" maxLength={10} placeholder={t('phone')} value={phone} onChange={(e) => setPhone(e.target.value)} />
+      {!otpSent ? (
+        <button type="button" onClick={sendOtp} className="w-full py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">{t('send')}</button>
+      ) : (
+        <>
+          {devCode && <div className="p-2 rounded bg-[var(--jade-wash)] text-[var(--jade)] text-xs font-semibold">Dev code: {devCode}</div>}
+          <input className="bb-input num" maxLength={6} placeholder={t('code')} value={code} onChange={(e) => setCode(e.target.value)} />
+          <button type="button" onClick={verifyOtp} className="w-full py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">{t('verify')}</button>
+        </>
+      )}
+      {err && <div className="p-2.5 rounded bg-[var(--alarm-wash)] text-[var(--alarm)] text-xs font-semibold">{err}</div>}
+    </div>
+  );
+
+  const notDriverCard = token && role && role !== 'DRIVER' && (
+    <div className="bg-[var(--surface)] border border-[var(--line)] rounded p-5 space-y-3">
+      <p className="text-sm text-[var(--muted)]">This number is signed in, but not as a driver. Driver accounts are free.</p>
+      <button type="button" onClick={becomeDriver} className="w-full py-2.5 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">Continue as a driver</button>
+      <button type="button" onClick={logout} className="w-full py-2.5 rounded border border-[var(--line-2)] text-sm font-semibold cursor-pointer">{t('logout')}</button>
+      {err && <div className="p-2.5 rounded bg-[var(--alarm-wash)] text-[var(--alarm)] text-xs font-semibold">{err}</div>}
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] pb-10">
@@ -123,7 +163,9 @@ export default function Driver() {
               value={lang}
               onChange={(e) => {
                 setLang(e.target.value);
-                localStorage.setItem('bb_dl', e.target.value);
+                localStorage.setItem('bb_lang', e.target.value);
+                localStorage.removeItem('bb_dl');
+                window.dispatchEvent(new Event('bb-lang'));
               }}
               className="bg-[var(--steel-2)] text-white text-xs font-semibold px-2.5 py-1.5 rounded border border-white/20"
             >
@@ -136,7 +178,10 @@ export default function Driver() {
       />
 
       <main className="max-w-[540px] mx-auto p-4 space-y-4">
-        <V1PartnerPanel token={token} />
+        {loginCard}
+        {notDriverCard}
+        {token && (!role || role === 'DRIVER') && (<>
+        <V1PartnerPanel token={token} lang={lang} />
         <>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={() => loadBookings()} className="py-2.5 rounded border border-[var(--line-2)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">{t('refresh')}</button>
@@ -160,9 +205,9 @@ export default function Driver() {
                   {b.status === 'EWAY_VERIFIED' && !b.loading_submitted && (
                     <div className="space-y-2 pt-2">
                       <div className="flex gap-1.5 text-[11px] font-semibold">
-                        <span className="flex-1 text-center py-1 rounded bg-[var(--signal-wash)] text-[var(--signal)]">1. OTP</span>
+                        <span className={`flex-1 text-center py-1 rounded ${inputs[b.id]?.otp ? 'bg-[var(--signal-wash)] text-[var(--signal)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'}`}>1. OTP</span>
                         <span className={`flex-1 text-center py-1 rounded ${(photos[b.id] || []).length >= 2 ? 'bg-[var(--signal-wash)] text-[var(--signal)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'}`}>2. Photos</span>
-                        <span className="flex-1 text-center py-1 rounded bg-[var(--surface-2)] text-[var(--muted)]">3. Weight</span>
+                        <span className={`flex-1 text-center py-1 rounded ${inputs[b.id]?.weight ? 'bg-[var(--signal-wash)] text-[var(--signal)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'}`}>3. Weight</span>
                       </div>
                       <input className="bb-input num" placeholder={t('pickup')} maxLength={4} value={inputs[b.id]?.otp || ''} onChange={(e) => setInputs((p) => ({ ...p, [b.id]: { ...p[b.id], otp: e.target.value } }))} />
                       <div className="flex flex-wrap gap-2">
@@ -175,7 +220,7 @@ export default function Driver() {
                       </div>
                       <button type="button" onClick={() => addPhoto(b.id, false)} className="w-full py-2.5 rounded border border-[var(--line-2)] text-sm font-semibold cursor-pointer">{t('add')}</button>
                       <input className="bb-input num" placeholder={t('weight')} value={inputs[b.id]?.weight || ''} onChange={(e) => setInputs((p) => ({ ...p, [b.id]: { ...p[b.id], weight: e.target.value } }))} />
-                      <button type="button" onClick={() => submitLoading(b.id)} className="w-full py-3 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">{t('submit')}</button>
+                      <button type="button" onClick={() => submitLoading(b.id)} className="w-full py-3 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">{t('submit')}</button>
                     </div>
                   )}
                   {b.status === 'EWAY_VERIFIED' && b.loading_submitted && (
@@ -192,13 +237,14 @@ export default function Driver() {
                         </div>
                       )}
                       <button type="button" onClick={() => addPhoto(b.id, true)} className="w-full py-2.5 rounded border border-[var(--line-2)] text-sm font-semibold cursor-pointer">{t('add')} ({t('epod')})</button>
-                      <button type="button" onClick={() => confirmDelivery(b.id)} className="w-full py-3 rounded bg-[var(--signal)] text-white text-sm font-semibold cursor-pointer">{t('deliver')}</button>
+                      <button type="button" onClick={() => confirmDelivery(b.id)} className="w-full py-3 rounded bg-[var(--signal)] text-[var(--on-signal)] text-sm font-semibold cursor-pointer">{t('deliver')}</button>
                     </div>
                   )}
                 </div>
               ))
             )}
         </>
+        </>)}
       </main>
     </div>
   );

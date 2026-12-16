@@ -1,5 +1,5 @@
 'use strict';
-// BoxBahar v1 Matching, Pricing, Goods Compatibility, and Space Estimation Logic
+// BoxBhar v1 Matching, Pricing, Goods Compatibility, and Space Estimation Logic
 
 function haversineKm(lat1, lng1, lat2, lng2) {
   if ([lat1, lng1, lat2, lng2].some(v => v == null || Number.isNaN(Number(v)))) return 0;

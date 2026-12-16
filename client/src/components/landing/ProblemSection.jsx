@@ -11,7 +11,7 @@ const ACCENT_TEXT = {
 function RoleCard({ role }) {
   const RoleIcon = role.icon;
   return (
-    <div className="flex flex-col bg-[var(--surface)] border border-[var(--line)] rounded-xl p-6">
+    <div className="flex flex-col bg-[var(--surface)] border border-[var(--line)] rounded-[var(--r)] p-6">
       <div className="flex items-center gap-3">
         <span className={`inline-flex ${ACCENT_TEXT[role.accent] || ACCENT_TEXT.signal}`}>
           <RoleIcon className="w-5 h-5" aria-hidden="true" />

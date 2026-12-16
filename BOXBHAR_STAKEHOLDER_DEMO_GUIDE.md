@@ -107,3 +107,12 @@ live_url: https://boxbhar.onrender.com
 | **Transporter (LSP)** | `9888800001` | GSTIN `27AABCU9603R1ZN` · PAN `AABCU9603R` · Reg `MH12AB1234` |
 | **Trader / Exporter** | `9888800002` | GSTIN `27AAACP1234A1Z5` · PAN `AAACP1234A` · IEC `0312345678` |
 | **Driver** | `9888800003` | Assigned on trip; auto-routed to `/driver` |
+
+
+---
+
+## BoxBahar v1 Demo Flow (Dec 2026)
+
+1. **Shipper Quote & Book (`/` or `/app`)**: Enter From/To pincodes, weight, and goods type → view all-in quote & ETA → confirm prohibited-items checklist → pay in full → open `/track/:id` public tracking link.
+2. **Ops Assign (`/app` as Admin)**: Open **Ops Control Tower (v1)** → 1-Click Assign `first_mile`, `line_haul`, and `last_mile` legs to partners, or manage Hubs, Rate Cards, KYC, and Weekly Payouts.
+3. **Partner Execution (`/driver`)**: Switch language (EN/HI/MR) → Accept job → tap step buttons through `HANDED_OVER` / `DELIVERED` with handover OTP & photo.

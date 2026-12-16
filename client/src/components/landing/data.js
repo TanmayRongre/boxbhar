@@ -22,7 +22,7 @@ export const NAV_LINKS = [
 export const HERO_STATS = [
   { value: '25%', label: 'Slot lock token' },
   { value: '15 min', label: 'Guaranteed hold' },
-  { value: '±20%', label: 'Auto variance settle' }
+  { value: '>20%', label: 'Variance goes to Ops review' }
 ];
 
 export const TRUCK = {
@@ -122,6 +122,6 @@ export const FAQS = [
   ],
   [
     'What happens if actual loaded weight differs from declared?',
-    'Up to ±20% variance is automatically recalculated into the 75% balance due before departure. Above 20%, BoxBhar Ops reviews the loading photos and settles fairly.'
+    'Within 5% the balance stays as quoted. Above 5% the booking is repriced and the difference is added to the 75% balance due before departure. Above 20%, BoxBhar Ops reviews the loading photos and settles fairly.'
   ]
 ];
